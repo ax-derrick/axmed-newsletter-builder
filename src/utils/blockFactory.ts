@@ -1,0 +1,106 @@
+import { v4 as uuid } from 'uuid';
+import type {
+  Block,
+  BlockType,
+  ButtonBlock,
+  ColumnsBlock,
+  DividerBlock,
+  FooterBlock,
+  HeaderBlock,
+  ImageBlock,
+  Newsletter,
+  SpacerBlock,
+  TextBlock,
+} from '../types/blocks';
+import { NEWSLETTER_VERSION } from '../types/blocks';
+
+const AXMED_LOGO = 'https://ik.imagekit.io/uxderrick/Axmed%20Email/logo_png.png';
+
+export function createBlock(type: BlockType): Block {
+  switch (type) {
+    case 'text':
+      return { id: uuid(), type: 'text', content: '', align: 'left' } satisfies TextBlock;
+    case 'image':
+      return {
+        id: uuid(),
+        type: 'image',
+        src: '',
+        alt: '',
+        width: 100,
+        align: 'center',
+      } satisfies ImageBlock;
+    case 'button':
+      return {
+        id: uuid(),
+        type: 'button',
+        text: 'Click here',
+        url: '#',
+        bgColor: '#4A25AA',
+        textColor: '#ffffff',
+        borderRadius: 8,
+        align: 'center',
+      } satisfies ButtonBlock;
+    case 'divider':
+      return { id: uuid(), type: 'divider', color: '#e0e0e0', thickness: 1 } satisfies DividerBlock;
+    case 'spacer':
+      return { id: uuid(), type: 'spacer', height: 24 } satisfies SpacerBlock;
+    case 'header':
+      return {
+        id: uuid(),
+        type: 'header',
+        logoUrl: AXMED_LOGO,
+        logoWidth: 120,
+        logoAlt: 'Axmed',
+      } satisfies HeaderBlock;
+    case 'footer':
+      return {
+        id: uuid(),
+        type: 'footer',
+        companyName: '{{ site_settings.company_name }}',
+        address:
+          '{{ site_settings.company_street_address_1 }}, {{ site_settings.company_city }}, {{ site_settings.company_state }}',
+        unsubscribeUrl: '{{ unsubscribe_link }}',
+        socialLinks: [
+          {
+            platform: 'linkedin',
+            url: 'https://www.linkedin.com/company/axmed',
+            iconUrl: 'https://ik.imagekit.io/uxderrick/Axmed%20Email/linkedin.png',
+          },
+          {
+            platform: 'x',
+            url: 'https://twitter.com/axmed',
+            iconUrl: 'https://ik.imagekit.io/uxderrick/Axmed%20Email/x.png',
+          },
+          {
+            platform: 'instagram',
+            url: 'https://www.instagram.com/axmed',
+            iconUrl: 'https://ik.imagekit.io/uxderrick/Axmed%20Email/instagram.png',
+          },
+        ],
+      } satisfies FooterBlock;
+    case 'columns':
+      return {
+        id: uuid(),
+        type: 'columns',
+        gap: 16,
+        columns: [
+          { id: uuid(), width: 50, children: [] },
+          { id: uuid(), width: 50, children: [] },
+        ],
+      } satisfies ColumnsBlock;
+  }
+}
+
+export function createNewsletter(): Newsletter {
+  const now = new Date().toISOString();
+  return {
+    id: uuid(),
+    name: 'Untitled Email',
+    preheader: '',
+    blocks: [createBlock('header'), createBlock('footer')],
+    sampleData: {},
+    version: NEWSLETTER_VERSION,
+    createdAt: now,
+    updatedAt: now,
+  };
+}
