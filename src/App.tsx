@@ -9,11 +9,13 @@ import { BlockPalette } from './components/Palette';
 import { PropertiesPanel } from './components/Properties';
 import { createBlock } from './utils/blockFactory';
 import { findBlock } from './hooks/useBlockTree';
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import type { BlockType } from './types/blocks';
 import './index.css';
 
 function DnDShell({ children }: { children: React.ReactNode }) {
   const { newsletter, moveBlock, addBlockInstance } = useEditor();
+  useKeyboardShortcuts();
   const [activeId, setActiveId] = useState<string | null>(null);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
