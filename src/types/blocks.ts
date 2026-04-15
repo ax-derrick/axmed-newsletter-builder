@@ -9,7 +9,9 @@ export type BlockType =
   | 'spacer'
   | 'header'
   | 'footer'
-  | 'columns';
+  | 'columns'
+  | 'conditional'
+  | 'smart-table';
 
 export type Alignment = 'left' | 'center' | 'right';
 
@@ -97,6 +99,42 @@ export interface ColumnsBlock extends BaseBlock {
   gap: number; // px
 }
 
+export type ConditionOperator = 'equals' | 'not_equals' | 'contains' | 'exists' | 'not_exists';
+
+export interface Condition {
+  variable: string;   // e.g. "contact.product_type"
+  operator: ConditionOperator;
+  value?: string;     // comparison value (omitted for exists / not_exists)
+}
+
+export interface ConditionalBranch {
+  id: string;
+  condition: Condition;
+  blocks: Block[];
+}
+
+export interface ConditionalBlock extends BaseBlock {
+  type: 'conditional';
+  branches: ConditionalBranch[]; // IF + ELSE IF*
+  elseBlocks: Block[];           // ELSE
+}
+
+export interface SmartTableColumn {
+  id: string;
+  header: string;
+  variable: string;    // e.g. "item.name" — resolved against the loop item
+  width?: number;      // percentage; optional
+}
+
+export interface SmartTableBlock extends BaseBlock {
+  type: 'smart-table';
+  dataSource: string;  // e.g. "contact.products" — array variable
+  itemAlias: string;   // e.g. "item" — used inside column.variable
+  columns: SmartTableColumn[];
+  headerBg: string;
+  headerText: string;
+}
+
 export type Block =
   | TextBlock
   | ImageBlock
@@ -105,7 +143,9 @@ export type Block =
   | SpacerBlock
   | HeaderBlock
   | FooterBlock
-  | ColumnsBlock;
+  | ColumnsBlock
+  | ConditionalBlock
+  | SmartTableBlock;
 
 export interface Newsletter {
   id: string;
