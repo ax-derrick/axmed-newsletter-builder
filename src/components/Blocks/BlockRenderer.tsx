@@ -8,6 +8,7 @@ import { ColumnsBlockEditor } from './ColumnsBlockEditor';
 import { HeaderBlockEditor } from './HeaderBlockEditor';
 import { FooterBlockEditor } from './FooterBlockEditor';
 import { ConditionalBlockEditor } from './ConditionalBlockEditor';
+import { SmartTableBlockEditor } from './SmartTableBlockEditor';
 
 export function BlockRenderer({ block }: { block: Block }) {
   switch (block.type) {
@@ -29,5 +30,7 @@ export function BlockRenderer({ block }: { block: Block }) {
       return <FooterBlockEditor block={block} />;
     case 'conditional':
       return <ConditionalBlockEditor block={block} />;
+    case 'smart-table':
+      return <SmartTableBlockEditor block={block} />;
   }
 }

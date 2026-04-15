@@ -688,3 +688,35 @@ body {
   padding: 8px;
   font-size: 12px;
 }
+
+.block-smart-table {
+  border: 1px solid #0891b2;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.block-smart-table__meta {
+  background: #ecfeff;
+  color: #0891b2;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.block-smart-table__preview {
+  width: 100%;
+  border-collapse: collapse;
+}
+.block-smart-table__preview th,
+.block-smart-table__preview td {
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.block-smart-table__cell code {
+  color: #6b7280;
+}
+.block-smart-table__repeat {
+  background: #ecfeff;
+  color: #0891b2;
+  text-align: center;
+  font-size: 11px;
+}
