@@ -527,8 +527,18 @@ body {
 .canvas-block:hover {
   border-color: #e0e0ff;
 }
+.canvas-block:hover:not(.canvas-block--selected) {
+  border-color: #c4b5fd;
+  background: rgba(74, 37, 170, 0.02);
+}
 .canvas-block--selected {
   border-color: var(--color-primary);
+}
+.canvas-block__handle {
+  cursor: grab;
+}
+.canvas-block__handle:active {
+  cursor: grabbing;
 }
 .canvas-block--drop-target::before {
   content: '';
