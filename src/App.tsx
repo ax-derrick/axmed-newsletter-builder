@@ -26,20 +26,40 @@ function DnDShell({ children }: { children: React.ReactNode }) {
       | { type: 'block'; block: import('./types/blocks').Block }
       | { type: 'palette'; blockType: BlockType }
       | undefined;
+    const overData = over.data.current as
+      | { type: 'column'; columnId: string }
+      | undefined;
     if (!activeData) return;
 
+    // Determine destination
+    const destination = (() => {
+      if (overData?.type === 'column') {
+        return { parentId: overData.columnId };
+      }
+      // Otherwise, dropping onto a block — find the parent (root or column id)
+      const overId = String(over.id);
+      // Is it a root-level block?
+      const rootIndex = newsletter.blocks.findIndex((b) => b.id === overId);
+      if (rootIndex !== -1) return { parentId: null, index: rootIndex + 1 };
+      // Otherwise, search inside columns
+      for (const b of newsletter.blocks) {
+        if (b.type !== 'columns') continue;
+        for (const col of b.columns) {
+          const idx = col.children.findIndex((c) => c.id === overId);
+          if (idx !== -1) return { parentId: col.id, index: idx + 1 };
+        }
+      }
+      return null;
+    })();
+
+    if (!destination) return;
+
     if (activeData.type === 'palette') {
-      const overIndex = newsletter.blocks.findIndex((b) => b.id === over.id);
-      addBlockInstance(createBlock(activeData.blockType), {
-        parentId: null,
-        index: overIndex === -1 ? undefined : overIndex + 1,
-      });
+      addBlockInstance(createBlock(activeData.blockType), destination);
       return;
     }
     if (active.id === over.id) return;
-    const targetIndex = newsletter.blocks.findIndex((b) => b.id === over.id);
-    if (targetIndex === -1) return;
-    moveBlock(String(active.id), { parentId: null, index: targetIndex });
+    moveBlock(String(active.id), destination);
   }
 
   const activeBlock = activeId ? findBlock(newsletter.blocks, activeId) : null;

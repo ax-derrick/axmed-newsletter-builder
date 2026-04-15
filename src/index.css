@@ -592,3 +592,8 @@ body {
   font-size: 20px;
   color: var(--color-primary);
 }
+
+.block-columns__col--over {
+  background: rgba(74, 37, 170, 0.08);
+  border-radius: 6px;
+}
