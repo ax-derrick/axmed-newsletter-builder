@@ -73,22 +73,22 @@ export function createBlock(type: BlockType): Block {
         socialLinks: [
           {
             platform: 'linkedin',
-            url: 'https://www.linkedin.com/company/axmed',
+            url: 'https://www.linkedin.com/company/axmedag/posts/?feedView=all',
             iconUrl: 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Linkedin_gq.png',
           },
           {
             platform: 'x',
-            url: 'https://twitter.com/axmed',
+            url: 'https://x.com/axmedrx',
             iconUrl: 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Twitter+X_gq.png',
           },
           {
             platform: 'instagram',
-            url: 'https://www.instagram.com/axmed',
+            url: 'https://www.instagram.com/axmed_ag/',
             iconUrl: 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Instagram_gq.png',
           },
           {
             platform: 'youtube',
-            url: 'https://www.youtube.com/@axmed',
+            url: 'https://www.youtube.com/@Axmed_HealthTech',
             iconUrl: 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Youtube_gq.png',
           },
         ],

@@ -5,7 +5,7 @@ export function renderImage(block: ImageBlock): string {
   const linked = block.linkUrl ? `<a href="${block.linkUrl}" style="text-decoration: none;">${img}</a>` : img;
   return `
 <tr>
-  <td align="${block.align}" style="padding: 8px 40px;">
+  <td align="${block.align}" style="padding: 8px 40px; font-family: Inter, Arial, sans-serif;">
     ${linked}
   </td>
 </tr>`;
