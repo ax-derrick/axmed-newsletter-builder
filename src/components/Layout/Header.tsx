@@ -15,7 +15,7 @@ import { useLocalStorage } from '../../hooks/useLocalStorage';
 import ExportModal from '../Export/ExportModal';
 import LoadDraftsModal from '../Export/LoadDraftsModal';
 import EmailPreview from '../Preview/EmailPreview';
-import { TemplatePickerModal } from '../Templates';
+import { TemplatePickerModal, SaveTemplateModal } from '../Templates';
 import { SampleDataPanel } from '../Properties/SampleDataPanel';
 import type { Newsletter } from '../../types/blocks';
 
@@ -32,6 +32,7 @@ export default function Header() {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [dataOpen, setDataOpen] = useState(false);
+  const [saveTemplateOpen, setSaveTemplateOpen] = useState(false);
 
   const hasContent = newsletter.blocks.length > 0;
 
@@ -162,6 +163,9 @@ export default function Header() {
               Save
             </Button>
           </Tooltip>
+          <Tooltip title="Save as Template">
+            <Button onClick={() => setSaveTemplateOpen(true)}>Save as Template</Button>
+          </Tooltip>
           <Tooltip title="Preview">
             <Button icon={<EyeOutlined />} onClick={() => setPreviewOpen(true)}>
               Preview
@@ -191,6 +195,10 @@ export default function Header() {
         <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
       )}
       <TemplatePickerModal open={templateOpen} onClose={() => setTemplateOpen(false)} />
+      <SaveTemplateModal
+        open={saveTemplateOpen}
+        onClose={() => setSaveTemplateOpen(false)}
+      />
       <Drawer
         title="Sample Data (Preview)"
         open={dataOpen}
