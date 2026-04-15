@@ -29,6 +29,15 @@ import type { Newsletter } from '../../types/blocks';
 const { Header: AntHeader } = Layout;
 const { Title } = Typography;
 
+function shortcutLabel(text: string, shortcut: string) {
+  return (
+    <span style={{ display: 'inline-flex', justifyContent: 'space-between', width: '100%', gap: 32 }}>
+      <span>{text}</span>
+      <span style={{ color: '#999', fontSize: 12 }}>{shortcut}</span>
+    </span>
+  );
+}
+
 export default function Header() {
   const { newsletter, setName, loadNewsletter, undo, redo, canUndo, canRedo } = useEditor();
   const { saveDraft } = useLocalStorage();
@@ -102,7 +111,7 @@ export default function Header() {
       children: [
         { key: 'new', icon: <FileAddOutlined />, label: 'New newsletter' },
         { key: 'load', icon: <FolderOpenOutlined />, label: 'Load draft…' },
-        { key: 'save', icon: <SaveOutlined />, label: 'Save draft', extra: '⌘S' },
+        { key: 'save', icon: <SaveOutlined />, label: shortcutLabel('Save draft', '⌘S') },
         { type: 'divider' },
         { key: 'save-template', icon: <BookOutlined />, label: 'Save as template…' },
         { type: 'divider' },
@@ -114,8 +123,8 @@ export default function Header() {
       key: 'edit',
       label: 'Edit',
       children: [
-        { key: 'undo', icon: <UndoOutlined />, label: 'Undo', extra: '⌘Z', disabled: !canUndo },
-        { key: 'redo', icon: <RedoOutlined />, label: 'Redo', extra: '⌘⇧Z', disabled: !canRedo },
+        { key: 'undo', icon: <UndoOutlined />, label: shortcutLabel('Undo', '⌘Z'), disabled: !canUndo },
+        { key: 'redo', icon: <RedoOutlined />, label: shortcutLabel('Redo', '⌘⇧Z'), disabled: !canRedo },
       ],
     },
     {

@@ -14,8 +14,11 @@ function emailShell(preheader: string, body: string): string {
   <!--[if mso]>
   <style type="text/css">body, table, td, a { font-family: Arial, sans-serif !important; }</style>
   <![endif]-->
+  <!--[if !mso]><!-->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" type="text/css" />
+  <!--<![endif]-->
   <style>
-    body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; font-family: Inter, Arial, sans-serif; }
     img { border: 0; outline: none; text-decoration: none; }
     @media (max-width: 620px) {
       .email-container { width: 100% !important; padding: 0 !important; }

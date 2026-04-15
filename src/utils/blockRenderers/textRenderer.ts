@@ -8,7 +8,7 @@ export function renderText(block: TextBlock, ctx: RenderContext): string {
     : block.content;
   return `
 <tr>
-  <td align="${block.align}" style="padding: 8px 40px; color: #1a1a2e; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.6;">
+  <td align="${block.align}" style="padding: 8px 40px; color: #1a1a2e; font-family: Inter, Arial, sans-serif; font-size: 16px; line-height: 1.6;">
     ${content}
   </td>
 </tr>`;

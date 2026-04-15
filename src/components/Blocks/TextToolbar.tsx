@@ -91,7 +91,7 @@ export function TextToolbar({ editor }: { editor: Editor }) {
     else if (v === 'quote') chain.toggleBlockquote().run();
   };
 
-  const DEFAULT_FONT = 'Arial, sans-serif';
+  const DEFAULT_FONT = 'Inter, sans-serif';
   const DEFAULT_SIZE = '16px';
   const currentFont = (editor.getAttributes('textStyle').fontFamily as string) || DEFAULT_FONT;
   const currentSize = (editor.getAttributes('textStyle').fontSize as string) || DEFAULT_SIZE;

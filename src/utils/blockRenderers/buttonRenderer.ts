@@ -7,7 +7,7 @@ export function renderButton(block: ButtonBlock): string {
     <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="display: inline-table;">
       <tr>
         <td align="center" style="background-color: ${block.bgColor}; border-radius: ${block.borderRadius}px; padding: 14px 32px;">
-          <a href="${block.url}" style="color: ${block.textColor}; text-decoration: none; font-family: Arial, sans-serif; font-weight: 600; font-size: 16px; display: inline-block;">
+          <a href="${block.url}" style="color: ${block.textColor}; text-decoration: none; font-family: Inter, Arial, sans-serif; font-weight: 600; font-size: 16px; display: inline-block;">
             ${block.text}
           </a>
         </td>
