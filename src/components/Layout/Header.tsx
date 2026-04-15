@@ -200,7 +200,15 @@ export default function Header() {
             />
           </div>
         }
-        styles={{ body: { padding: 24, background: '#f5f5f5', display: 'flex', justifyContent: 'center' } }}
+        styles={{
+          body: {
+            padding: 24,
+            background: '#eef1f5',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'flex-start',
+          },
+        }}
       >
         <EmailPreview viewport={previewViewport} />
       </Drawer>

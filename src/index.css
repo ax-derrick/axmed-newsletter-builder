@@ -912,3 +912,137 @@ body {
 .send-test-fab:hover {
   box-shadow: 0 10px 28px rgba(74, 37, 170, 0.35);
 }
+
+/* Preview mockups */
+.preview-mock {
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+.preview-mock--desktop { width: 100%; max-width: 860px; }
+.preview-mock--mobile { width: 100%; max-width: 420px; }
+
+.preview-mock__browser {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.15);
+  overflow: hidden;
+  width: 100%;
+}
+.preview-mock__browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #ececec;
+  border-bottom: 1px solid #dcdcdc;
+}
+.preview-mock__dot {
+  width: 12px; height: 12px; border-radius: 50%;
+}
+.preview-mock__dot--red { background: #ff5f57; }
+.preview-mock__dot--yellow { background: #ffbd2e; }
+.preview-mock__dot--green { background: #28c840; }
+.preview-mock__browser-address {
+  margin-left: 12px;
+  background: #fff;
+  border-radius: 4px;
+  padding: 2px 12px;
+  font-size: 12px;
+  color: #666;
+  flex: 1;
+  max-width: 320px;
+}
+.preview-mock__browser-appbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #eee;
+  background: #fafafa;
+  font-size: 13px;
+  color: #444;
+}
+.preview-mock__browser-back { color: #7c3aed; font-size: 18px; cursor: default; }
+.preview-mock__browser-title { font-weight: 600; }
+.preview-mock__browser-body {
+  background: #f5f5f5;
+  padding: 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Mobile phone frame */
+.preview-mock__phone {
+  background: #0f172a;
+  border-radius: 36px;
+  padding: 12px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.35);
+  width: 100%;
+  max-width: 375px;
+  position: relative;
+}
+.preview-mock__phone-notch {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 26px;
+  background: #0f172a;
+  border-radius: 14px;
+  z-index: 2;
+}
+.preview-mock__phone-screen {
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.preview-mock__phone-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+}
+.preview-mock__phone-appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  color: #444;
+}
+.preview-mock__phone-back { color: #7c3aed; font-size: 18px; }
+.preview-mock__phone-title { font-weight: 600; }
+.preview-mock__phone-action { color: #7c3aed; }
+.preview-mock__phone-body {
+  background: #f5f5f5;
+  padding: 12px;
+  max-height: 62vh;
+  overflow-y: auto;
+}
+.preview-mock__phone-home {
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 6px;
+  background: #fff;
+}
+.preview-mock__phone-home::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 4px;
+  background: #0f172a;
+  border-radius: 2px;
+}
+
+/* Override the Drawer's centered layout so the mockup fills naturally */
+.ant-drawer-content-wrapper [data-testid="preview-drawer-body"] { padding: 0; }
