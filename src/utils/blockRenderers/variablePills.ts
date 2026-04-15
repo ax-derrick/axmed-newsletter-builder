@@ -14,7 +14,7 @@ function extractAttr(attrs: string, name: string): string | null {
 export function serializeVariablesInHtml(html: string, syntax: TemplateSyntax): string {
   return html.replace(
     PILL_REGEX,
-    (_match, pre: string, key: string, mid: string, post: string, _body: string) => {
+    (_match, pre: string, key: string, mid: string, post: string) => {
       const allAttrs = `${pre}${mid}${post}`;
       const defaultValue = extractAttr(allAttrs, 'data-default');
       if (syntax === 'hubl') {

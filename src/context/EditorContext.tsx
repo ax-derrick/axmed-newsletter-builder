@@ -228,6 +228,7 @@ export function EditorProvider({
   return <EditorContext.Provider value={value}>{children}</EditorContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useEditor(): EditorContextValue {
   const ctx = useContext(EditorContext);
   if (!ctx) throw new Error('useEditor must be used inside EditorProvider');
