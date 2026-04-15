@@ -8,7 +8,7 @@ function sample(): Newsletter {
     name: 'Test',
     preheader: 'Peek',
     blocks: [
-      { id: 'h', type: 'header', logoUrl: 'logo.png', logoWidth: 120, logoAlt: 'A' },
+      { id: 'h', type: 'header', logoUrl: 'logo.png', logoWidth: 120, logoAlt: 'A', align: 'left' },
       { id: 't', type: 'text', content: '<p>Hi</p>', align: 'left' },
       { id: 'f', type: 'footer', companyName: 'Acme', address: '1 St', unsubscribeUrl: '#', socialLinks: [], logoUrl: '', logoWidth: 100, copyright: '© Acme' },
     ],

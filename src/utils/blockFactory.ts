@@ -42,7 +42,7 @@ export function createBlock(type: BlockType): Block {
         type: 'button',
         text: 'Click here',
         url: '#',
-        bgColor: '#1e40ff',
+        bgColor: '#302AB0',
         textColor: '#ffffff',
         borderRadius: 32,
         align: 'center',
@@ -58,6 +58,7 @@ export function createBlock(type: BlockType): Block {
         logoUrl: AXMED_LOGO,
         logoWidth: 120,
         logoAlt: 'Axmed',
+        align: 'left',
       } satisfies HeaderBlock;
     case 'footer':
       return {
@@ -128,7 +129,7 @@ export function createBlock(type: BlockType): Block {
           { id: uuid(), header: 'Price', variable: 'item.price' },
         ],
         headerBg: '#F5F3FB',
-        headerText: '#1e40ff',
+        headerText: '#302AB0',
       } satisfies SmartTableBlock;
   }
 }

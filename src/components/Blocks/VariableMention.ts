@@ -25,9 +25,18 @@ export const VariableMention = Mention.extend({
       defaultValue: { default: null, parseHTML: (el) => (el as HTMLElement).getAttribute('data-default'), renderHTML: (attrs) => (attrs.defaultValue ? { 'data-default': attrs.defaultValue } : {}) },
     };
   },
+  renderHTML({ node, HTMLAttributes }) {
+    return [
+      'span',
+      { ...HTMLAttributes, class: 'variable-pill' },
+      `${node.attrs.label ?? node.attrs.id}`,
+    ];
+  },
+  renderText({ node }) {
+    return `${node.attrs.label ?? node.attrs.id}`;
+  },
 }).configure({
   HTMLAttributes: { class: 'variable-pill' },
-  renderText: ({ node }) => `⚡ ${node.attrs.label ?? node.attrs.id}`,
   suggestion: {
     char: '{{',
     items: ({ query }: { query: string }): VariableDefinition[] =>

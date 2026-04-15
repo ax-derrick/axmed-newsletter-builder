@@ -71,6 +71,7 @@ export interface HeaderBlock extends BaseBlock {
   logoUrl: string;
   logoWidth: number; // px
   logoAlt: string;
+  align: Alignment;
   /** Optional "View in browser" link rendered as a pill strip above the logo. */
   browserViewUrl?: string;
   browserViewLabel?: string;

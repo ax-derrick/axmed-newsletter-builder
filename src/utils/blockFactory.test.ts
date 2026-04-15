@@ -26,7 +26,7 @@ describe('createBlock', () => {
       type: 'button',
       text: 'Click here',
       url: '#',
-      bgColor: '#1e40ff',
+      bgColor: '#302AB0',
       textColor: '#ffffff',
       borderRadius: 32,
       align: 'center',

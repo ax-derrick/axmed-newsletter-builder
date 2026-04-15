@@ -16,11 +16,17 @@ export function renderHeader(block: HeaderBlock): string {
 </tr>`
     : '';
 
+  const align = block.align ?? 'left';
+  const marginMap: Record<string, string> = {
+    left: '0',
+    center: '0 auto',
+    right: '0 0 0 auto',
+  };
   const logo = block.logoUrl
     ? `
 <tr>
-  <td align="center" style="padding: 24px 0 32px 0;">
-    <img src="${block.logoUrl}" alt="${block.logoAlt}" width="${block.logoWidth}" style="border: 0; display: block; margin: 0 auto;" />
+  <td align="${align}" style="padding: 24px 40px 32px 40px;">
+    <img src="${block.logoUrl}" alt="${block.logoAlt}" width="${block.logoWidth}" style="border: 0; display: block; margin: ${marginMap[align]};" />
   </td>
 </tr>`
     : '';

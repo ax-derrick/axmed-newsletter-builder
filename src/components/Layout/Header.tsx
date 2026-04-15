@@ -16,6 +16,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { useAutosave } from '../../hooks/useAutosave';
 import ExportModal from '../Export/ExportModal';
 import LoadDraftsModal from '../Export/LoadDraftsModal';
 import EmailPreview from '../Preview/EmailPreview';
@@ -30,6 +31,15 @@ function shortcutLabel(text: string, shortcut: string) {
   return `${text}   ${shortcut}`;
 }
 
+function formatRelativeTime(date: Date): string {
+  const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (seconds < 10) return 'just now';
+  if (seconds < 60) return `${seconds}s ago`;
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
 export default function Header() {
   const { newsletter, loadNewsletter, undo, redo, canUndo, canRedo } = useEditor();
   const { saveDraft } = useLocalStorage();
@@ -40,6 +50,8 @@ export default function Header() {
   const [dataOpen, setDataOpen] = useState(false);
   const [saveTemplateOpen, setSaveTemplateOpen] = useState(false);
   const [previewViewport, setPreviewViewport] = useState<'desktop' | 'mobile'>('desktop');
+
+  const { lastSavedAt } = useAutosave(newsletter);
 
   const hasContent = newsletter.blocks.length > 0;
 
@@ -173,6 +185,11 @@ export default function Header() {
         </Space>
 
         <Space>
+          {lastSavedAt && (
+            <span style={{ fontSize: 12, color: 'var(--color-text-tertiary)' }}>
+              Autosaved {formatRelativeTime(lastSavedAt)}
+            </span>
+          )}
           <Button icon={<EyeOutlined />} onClick={() => setPreviewOpen(true)}>
             Preview
           </Button>

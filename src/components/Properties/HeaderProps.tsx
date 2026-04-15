@@ -1,4 +1,4 @@
-import { Form, Input, InputNumber } from 'antd';
+import { Form, Input, InputNumber, Radio } from 'antd';
 import type { HeaderBlock } from '../../types/blocks';
 import { useEditor } from '../../context/EditorContext';
 
@@ -10,6 +10,16 @@ export function HeaderProps({ block }: { block: HeaderBlock }) {
       <Form.Item label="Alt text"><Input value={block.logoAlt} onChange={(e) => updateBlock(block.id, { logoAlt: e.target.value })} /></Form.Item>
       <Form.Item label="Logo width (px)">
         <InputNumber min={40} max={400} value={block.logoWidth} onChange={(v) => updateBlock(block.id, { logoWidth: v ?? 120 })} />
+      </Form.Item>
+      <Form.Item label="Logo alignment">
+        <Radio.Group
+          value={block.align ?? 'left'}
+          onChange={(e) => updateBlock(block.id, { align: e.target.value } as Partial<HeaderBlock>)}
+        >
+          <Radio.Button value="left">Left</Radio.Button>
+          <Radio.Button value="center">Center</Radio.Button>
+          <Radio.Button value="right">Right</Radio.Button>
+        </Radio.Group>
       </Form.Item>
       <Form.Item label="'View in browser' URL (optional)" help="Renders a pill strip above the logo linking to a hosted version.">
         <Input

@@ -253,7 +253,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           { id: uuid(), header: 'Days', variable: 'order.days' },
         ],
         headerBg: '#F5F3FB',
-        headerText: '#1e40ff',
+        headerText: '#302AB0',
       };
 
       return wrap('Daily Commercial Digest', [
@@ -263,7 +263,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         ),
         createBlock('divider'),
         text(
-          '<p style="font-size:15px;color:#344054;line-height:1.7;">Here is your daily order status digest for <strong style="color:#1e40ff;"><span data-variable="digest.date" data-default="April 15th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
+          '<p style="font-size:15px;color:#344054;line-height:1.7;">Here is your daily order status digest for <strong style="color:#302AB0;"><span data-variable="digest.date" data-default="April 15th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
         ),
         createBlock('spacer'),
         text(

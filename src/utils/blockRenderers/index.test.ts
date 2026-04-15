@@ -15,12 +15,12 @@ describe('renderBlock (email mode, HubL)', () => {
   it('renders a button block as table-based CTA', () => {
     const block: Block = {
       id: 'b1', type: 'button', text: 'Go', url: 'https://x.com',
-      bgColor: '#1e40ff', textColor: '#fff', borderRadius: 32, align: 'center',
+      bgColor: '#302AB0', textColor: '#fff', borderRadius: 32, align: 'center',
     };
     const html = renderBlock(block, ctx);
     expect(html).toContain('<a');
     expect(html).toContain('href="https://x.com"');
-    expect(html).toContain('background-color: #1e40ff');
+    expect(html).toContain('background-color: #302AB0');
   });
 
   it('renders divider as hr row', () => {
@@ -44,7 +44,7 @@ describe('renderBlock (email mode, HubL)', () => {
   });
 
   it('renders header block with logo', () => {
-    const block: Block = { id: 'h1', type: 'header', logoUrl: 'logo.png', logoWidth: 120, logoAlt: 'Brand' };
+    const block: Block = { id: 'h1', type: 'header', logoUrl: 'logo.png', logoWidth: 120, logoAlt: 'Brand', align: 'left' };
     const html = renderBlock(block, ctx);
     expect(html).toContain('src="logo.png"');
     expect(html).toContain('width="120"');
