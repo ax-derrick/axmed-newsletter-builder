@@ -1,7 +1,13 @@
 export type TemplateSyntax = 'hubl' | 'handlebars';
 
-const PILL_REGEX =
-  /<span([^>]*)data-variable="([^"]+)"([^>]*)class="variable-pill"([^>]*)>([\s\S]*?)<\/span>/g;
+// Match <span ...> pills regardless of attribute order, as long as the span has
+// BOTH class="variable-pill" somewhere AND data-variable="..." somewhere.
+const PILL_REGEX = /<span\b([^>]*?\bclass="[^"]*\bvariable-pill\b[^"]*"[^>]*?)>([\s\S]*?)<\/span>/g;
+
+function extractDataVariable(attrs: string): string | null {
+  const m = /data-variable="([^"]+)"/.exec(attrs);
+  return m ? m[1] : null;
+}
 
 function extractAttr(attrs: string, name: string): string | null {
   const m = new RegExp(`${name}="([^"]*)"`).exec(attrs);
@@ -12,21 +18,16 @@ function extractAttr(attrs: string, name: string): string | null {
  * Replace variable pill spans in TipTap HTML with template syntax for the chosen platform.
  */
 export function serializeVariablesInHtml(html: string, syntax: TemplateSyntax): string {
-  return html.replace(
-    PILL_REGEX,
-    (_match, pre: string, key: string, mid: string, post: string) => {
-      const allAttrs = `${pre}${mid}${post}`;
-      const defaultValue = extractAttr(allAttrs, 'data-default');
-      if (syntax === 'hubl') {
-        return defaultValue
-          ? `{{ ${key} | default:"${defaultValue}" }}`
-          : `{{ ${key} }}`;
-      }
-      // handlebars: use the last segment (e.g. contact.firstname → firstname)
-      const lastSeg = key.split('.').pop() ?? key;
-      return `{{${lastSeg}}}`;
+  return html.replace(PILL_REGEX, (match, attrs: string) => {
+    const key = extractDataVariable(attrs);
+    if (!key) return match;
+    const defaultValue = extractAttr(attrs, 'data-default');
+    if (syntax === 'hubl') {
+      return defaultValue ? `{{ ${key} | default:"${defaultValue}" }}` : `{{ ${key} }}`;
     }
-  );
+    const lastSeg = key.split('.').pop() ?? key;
+    return `{{${lastSeg}}}`;
+  });
 }
 
 function resolvePath(path: string, data: Record<string, unknown>): unknown {
@@ -43,19 +44,17 @@ function resolvePath(path: string, data: Record<string, unknown>): unknown {
  * Falls back to the pill's data-default, then to a dim placeholder showing the key.
  */
 export function resolveVariablesInHtml(html: string, data: Record<string, unknown>): string {
-  return html.replace(
-    PILL_REGEX,
-    (_match, pre: string, key: string, mid: string, post: string) => {
-      const allAttrs = `${pre}${mid}${post}`;
-      const defaultValue = extractAttr(allAttrs, 'data-default');
-      const resolved = resolvePath(key, data);
-      if (resolved !== undefined && resolved !== null && resolved !== '') {
-        return String(resolved);
-      }
-      if (defaultValue) return defaultValue;
-      return `<span style="background:#fef3c7;color:#92400e;padding:0 4px;border-radius:3px;font-size:0.9em;" title="No sample value for ${key}">${key}</span>`;
+  return html.replace(PILL_REGEX, (match, attrs: string) => {
+    const key = extractDataVariable(attrs);
+    if (!key) return match;
+    const defaultValue = extractAttr(attrs, 'data-default');
+    const resolved = resolvePath(key, data);
+    if (resolved !== undefined && resolved !== null && resolved !== '') {
+      return String(resolved);
     }
-  );
+    if (defaultValue) return defaultValue;
+    return `<span style="background:#fef3c7;color:#92400e;padding:0 4px;border-radius:3px;font-size:0.9em;" title="No sample value for ${key}">${key}</span>`;
+  });
 }
 
 /**

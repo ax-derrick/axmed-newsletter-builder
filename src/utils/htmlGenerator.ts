@@ -2,6 +2,7 @@ import type { Newsletter } from '../types/blocks';
 import { renderBlocks, type RenderContext } from './blockRenderers';
 import type { TemplateSyntax } from './blockRenderers/variablePills';
 import { serializeVariablesInHtml } from './blockRenderers/variablePills';
+import { DEFAULT_SAMPLE_DATA } from '../data/defaultSampleData';
 
 function emailShell(preheader: string, body: string): string {
   return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -66,11 +67,27 @@ export function generateEmailHtml(
   return emailShell(preheader, body);
 }
 
+function mergeDeep<T extends Record<string, unknown>>(base: T, override: Record<string, unknown>): T {
+  const out: Record<string, unknown> = { ...base };
+  for (const [k, v] of Object.entries(override)) {
+    const existing = out[k];
+    if (v && typeof v === 'object' && !Array.isArray(v) && existing && typeof existing === 'object' && !Array.isArray(existing)) {
+      out[k] = mergeDeep(existing as Record<string, unknown>, v as Record<string, unknown>);
+    } else {
+      out[k] = v;
+    }
+  }
+  return out as T;
+}
+
 export function generatePreviewHtml(newsletter: Newsletter): string {
+  // Merge default sample data with user sample data so the preview always has values
+  // for every common variable. User data wins on conflicts.
+  const mergedSample = mergeDeep(DEFAULT_SAMPLE_DATA, newsletter.sampleData ?? {});
   const ctx: RenderContext = {
     mode: 'preview',
     syntax: 'hubl',
-    sampleData: newsletter.sampleData,
+    sampleData: mergedSample,
     depth: 0,
   };
   const body = renderBlocks(newsletter.blocks, ctx);

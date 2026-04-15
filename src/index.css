@@ -968,7 +968,7 @@ body {
 .preview-mock__browser-body {
   background: #f5f5f5;
   padding: 24px;
-  max-height: 70vh;
+  height: 70vh;
   overflow-y: auto;
 }
 
@@ -1024,7 +1024,7 @@ body {
 .preview-mock__phone-body {
   background: #f5f5f5;
   padding: 12px;
-  max-height: 62vh;
+  height: 62vh;
   overflow-y: auto;
 }
 .preview-mock__phone-home {
