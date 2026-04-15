@@ -19,10 +19,18 @@ function emailShell(preheader: string, body: string): string {
   <!--<![endif]-->
   <style>
     body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; font-family: Inter, Arial, sans-serif; }
-    img { border: 0; outline: none; text-decoration: none; }
-    @media (max-width: 620px) {
-      .email-container { width: 100% !important; padding: 0 !important; }
+    img { border: 0; outline: none; text-decoration: none; max-width: 100%; height: auto; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: inherit !important; }
+    table { border-collapse: collapse; }
+
+    @media only screen and (max-width: 620px) {
+      .email-container { width: 100% !important; max-width: 100% !important; border-radius: 0 !important; }
       .email-col { display: block !important; max-width: 100% !important; width: 100% !important; }
+      .email-stack td { padding-left: 20px !important; padding-right: 20px !important; }
+      .email-btn a { display: block !important; width: 100% !important; box-sizing: border-box !important; }
+      h1 { font-size: 24px !important; line-height: 1.3 !important; }
+      h2 { font-size: 20px !important; line-height: 1.3 !important; }
+      h3 { font-size: 18px !important; }
     }
   </style>
 </head>
@@ -33,7 +41,7 @@ function emailShell(preheader: string, body: string): string {
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background: #f5f5f5;">
     <tr>
       <td align="center" style="padding: 24px 12px;">
-        <table role="presentation" class="email-container" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; background: #ffffff; border-radius: 8px;">
+        <table role="presentation" class="email-container email-stack" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; background: #ffffff; border-radius: 8px;">
           ${body}
         </table>
       </td>
