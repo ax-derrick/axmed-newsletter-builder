@@ -16,7 +16,7 @@ import type {
 } from '../types/blocks';
 import { NEWSLETTER_VERSION } from '../types/blocks';
 
-const AXMED_LOGO = 'https://ik.imagekit.io/uxderrick/Axmed%20Email/logo_png.png';
+const AXMED_LOGO = 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Axmed_logogq.png';
 
 export function createBlock(type: BlockType): Block {
   switch (type) {
@@ -67,21 +67,29 @@ export function createBlock(type: BlockType): Block {
         address:
           '{{ site_settings.company_street_address_1 }}, {{ site_settings.company_city }}, {{ site_settings.company_state }}',
         unsubscribeUrl: '{{ unsubscribe_link }}',
+        logoUrl: AXMED_LOGO,
+        logoWidth: 96,
+        copyright: `Copyright © Axmed ${new Date().getFullYear()}. All rights reserved.`,
         socialLinks: [
           {
             platform: 'linkedin',
             url: 'https://www.linkedin.com/company/axmed',
-            iconUrl: 'https://ik.imagekit.io/uxderrick/Axmed%20Email/linkedin.png',
+            iconUrl: 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Linkedin_gq.png',
           },
           {
             platform: 'x',
             url: 'https://twitter.com/axmed',
-            iconUrl: 'https://ik.imagekit.io/uxderrick/Axmed%20Email/x.png',
+            iconUrl: 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Twitter+X_gq.png',
           },
           {
             platform: 'instagram',
             url: 'https://www.instagram.com/axmed',
-            iconUrl: 'https://ik.imagekit.io/uxderrick/Axmed%20Email/instagram.png',
+            iconUrl: 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Instagram_gq.png',
+          },
+          {
+            platform: 'youtube',
+            url: 'https://www.youtube.com/@axmed',
+            iconUrl: 'https://axmed-stage-static-files.s3.eu-west-1.amazonaws.com/icons/email/Youtube_gq.png',
           },
         ],
       } satisfies FooterBlock;

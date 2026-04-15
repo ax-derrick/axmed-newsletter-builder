@@ -74,7 +74,7 @@ export interface HeaderBlock extends BaseBlock {
 }
 
 export interface FooterSocialLink {
-  platform: 'linkedin' | 'x' | 'instagram';
+  platform: 'linkedin' | 'x' | 'instagram' | 'youtube';
   url: string;
   iconUrl: string;
 }
@@ -85,6 +85,9 @@ export interface FooterBlock extends BaseBlock {
   address: string;
   unsubscribeUrl: string;
   socialLinks: FooterSocialLink[];
+  logoUrl: string;
+  logoWidth: number; // px
+  copyright: string;
 }
 
 export interface Column {

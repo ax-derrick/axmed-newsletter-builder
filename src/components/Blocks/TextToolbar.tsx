@@ -168,7 +168,7 @@ export function TextToolbar({ editor }: { editor: Editor }) {
             <ColorPicker
               size="small"
               value={(editor.getAttributes('textStyle').color as string) ?? '#000000'}
-              onChange={(c) => editor.chain().focus().setColor(c.toHexString()).run()}
+              onChangeComplete={(c) => editor.chain().focus().setColor(c.toHexString()).run()}
             />
           </span>
         </Tooltip>
@@ -178,7 +178,7 @@ export function TextToolbar({ editor }: { editor: Editor }) {
             <ColorPicker
               size="small"
               value={(editor.getAttributes('highlight').color as string) ?? '#ffff00'}
-              onChange={(c) => editor.chain().focus().toggleHighlight({ color: c.toHexString() }).run()}
+              onChangeComplete={(c) => editor.chain().focus().setMark('highlight', { color: c.toHexString() }).run()}
             />
           </span>
         </Tooltip>
