@@ -6,7 +6,7 @@ import {
   insertBlock,
   moveBlock,
 } from './useBlockTree';
-import type { Block, TextBlock, ColumnsBlock } from '../types/blocks';
+import type { Block, TextBlock, ColumnsBlock, ConditionalBlock } from '../types/blocks';
 
 function text(id: string, content = ''): TextBlock {
   return { id, type: 'text', content, align: 'left' };
@@ -21,6 +21,21 @@ function columns(id: string, left: Block[] = [], right: Block[] = []): ColumnsBl
       { id: `${id}-L`, width: 50, children: left },
       { id: `${id}-R`, width: 50, children: right },
     ],
+  };
+}
+
+function cond(id: string, branchBlocks: Block[] = [], elseBlocks: Block[] = []): ConditionalBlock {
+  return {
+    id,
+    type: 'conditional',
+    branches: [
+      {
+        id: `${id}-br1`,
+        condition: { variable: 'x', operator: 'equals', value: 'y' },
+        blocks: branchBlocks,
+      },
+    ],
+    elseBlocks,
   };
 }
 
@@ -114,5 +129,38 @@ describe('moveBlock', () => {
     expect(next.map((b) => b.id)).toEqual(['n1', 'c']);
     const col = next[1] as ColumnsBlock;
     expect(col.columns[0].children).toEqual([]);
+  });
+});
+
+describe('tree operations inside conditional', () => {
+  it('finds blocks in a branch', () => {
+    const tree = [cond('c', [text('nested')])];
+    expect(findBlock(tree, 'nested')).toEqual(text('nested'));
+  });
+
+  it('finds blocks in else', () => {
+    const tree = [cond('c', [], [text('elsey')])];
+    expect(findBlock(tree, 'elsey')).toEqual(text('elsey'));
+  });
+
+  it('deletes from a branch', () => {
+    const tree = [cond('c', [text('n1'), text('n2')])];
+    const next = deleteBlock(tree, 'n1');
+    const cb = next[0] as ConditionalBlock;
+    expect(cb.branches[0].blocks.map((b) => b.id)).toEqual(['n2']);
+  });
+
+  it('inserts into a branch by parentId', () => {
+    const tree = [cond('c', [text('n1')])];
+    const next = insertBlock(tree, text('x'), { parentId: 'c-br1', index: 0 });
+    const cb = next[0] as ConditionalBlock;
+    expect(cb.branches[0].blocks.map((b) => b.id)).toEqual(['x', 'n1']);
+  });
+
+  it('inserts into else by parentId', () => {
+    const tree = [cond('c')];
+    const next = insertBlock(tree, text('x'), { parentId: 'c-else' });
+    const cb = next[0] as ConditionalBlock;
+    expect(cb.elseBlocks.map((b) => b.id)).toEqual(['x']);
   });
 });

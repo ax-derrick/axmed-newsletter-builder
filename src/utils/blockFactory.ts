@@ -4,11 +4,13 @@ import type {
   BlockType,
   ButtonBlock,
   ColumnsBlock,
+  ConditionalBlock,
   DividerBlock,
   FooterBlock,
   HeaderBlock,
   ImageBlock,
   Newsletter,
+  SmartTableBlock,
   SpacerBlock,
   TextBlock,
 } from '../types/blocks';
@@ -88,6 +90,33 @@ export function createBlock(type: BlockType): Block {
           { id: uuid(), width: 50, children: [] },
         ],
       } satisfies ColumnsBlock;
+    case 'conditional':
+      return {
+        id: uuid(),
+        type: 'conditional',
+        branches: [
+          {
+            id: uuid(),
+            condition: { variable: 'contact.product_type', operator: 'equals', value: '' },
+            blocks: [],
+          },
+        ],
+        elseBlocks: [],
+      } satisfies ConditionalBlock;
+    case 'smart-table':
+      return {
+        id: uuid(),
+        type: 'smart-table',
+        dataSource: 'contact.products',
+        itemAlias: 'item',
+        columns: [
+          { id: uuid(), header: 'Name', variable: 'item.name' },
+          { id: uuid(), header: 'Quantity', variable: 'item.quantity' },
+          { id: uuid(), header: 'Price', variable: 'item.price' },
+        ],
+        headerBg: '#4A25AA',
+        headerText: '#ffffff',
+      } satisfies SmartTableBlock;
   }
 }
 

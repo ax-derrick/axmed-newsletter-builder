@@ -1,4 +1,4 @@
-import type { Block, ColumnsBlock } from '../types/blocks';
+import type { Block, ColumnsBlock, ConditionalBlock } from '../types/blocks';
 
 export interface BlockLocation {
   parentId: string | null; // null for root; otherwise the column id (for ColumnsBlock columns)
@@ -15,6 +15,14 @@ export function findBlock(blocks: Block[], id: string): Block | null {
         if (found) return found;
       }
     }
+    if (block.type === 'conditional') {
+      for (const branch of block.branches) {
+        const found = findBlock(branch.blocks, id);
+        if (found) return found;
+      }
+      const elseFound = findBlock(block.elseBlocks, id);
+      if (elseFound) return elseFound;
+    }
   }
   return null;
 }
@@ -29,6 +37,17 @@ function mapBlocks(blocks: Block[], visit: (b: Block) => Block): Block[] {
           ...col,
           children: mapBlocks(col.children, visit),
         })),
+      };
+      return visit(mapped);
+    }
+    if (block.type === 'conditional') {
+      const mapped: ConditionalBlock = {
+        ...block,
+        branches: block.branches.map((br) => ({
+          ...br,
+          blocks: mapBlocks(br.blocks, visit),
+        })),
+        elseBlocks: mapBlocks(block.elseBlocks, visit),
       };
       return visit(mapped);
     }
@@ -58,9 +77,20 @@ export function deleteBlock(blocks: Block[], id: string): Block[] {
           children: deleteBlock(col.children, id),
         })),
       });
-    } else {
-      out.push(block);
+      continue;
     }
+    if (block.type === 'conditional') {
+      out.push({
+        ...block,
+        branches: block.branches.map((br) => ({
+          ...br,
+          blocks: deleteBlock(br.blocks, id),
+        })),
+        elseBlocks: deleteBlock(block.elseBlocks, id),
+      });
+      continue;
+    }
+    out.push(block);
   }
   return out;
 }
@@ -81,16 +111,32 @@ export function insertBlock(
     return insertIntoList(blocks, block, location.index);
   }
   return blocks.map((b) => {
-    if (b.type !== 'columns') return b;
-    return {
-      ...b,
-      columns: b.columns.map((col) => {
-        if (col.id === location.parentId) {
-          return { ...col, children: insertIntoList(col.children, block, location.index) };
-        }
-        return { ...col, children: insertBlock(col.children, block, location) };
-      }),
-    };
+    if (b.type === 'columns') {
+      return {
+        ...b,
+        columns: b.columns.map((col) => {
+          if (col.id === location.parentId) {
+            return { ...col, children: insertIntoList(col.children, block, location.index) };
+          }
+          return { ...col, children: insertBlock(col.children, block, location) };
+        }),
+      };
+    }
+    if (b.type === 'conditional') {
+      return {
+        ...b,
+        branches: b.branches.map((br) =>
+          br.id === location.parentId
+            ? { ...br, blocks: insertIntoList(br.blocks, block, location.index) }
+            : { ...br, blocks: insertBlock(br.blocks, block, location) }
+        ),
+        elseBlocks:
+          location.parentId === `${b.id}-else`
+            ? insertIntoList(b.elseBlocks, block, location.index)
+            : insertBlock(b.elseBlocks, block, location),
+      };
+    }
+    return b;
   });
 }
 
