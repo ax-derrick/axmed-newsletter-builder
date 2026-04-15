@@ -26,15 +26,16 @@ describe('createBlock', () => {
       type: 'button',
       text: 'Click here',
       url: '#',
-      bgColor: '#4A25AA',
+      bgColor: '#1e40ff',
       textColor: '#ffffff',
+      borderRadius: 32,
       align: 'center',
     });
   });
 
   it('creates a divider block', () => {
     const block = createBlock('divider');
-    expect(block).toMatchObject({ type: 'divider', color: '#e0e0e0', thickness: 1 });
+    expect(block).toMatchObject({ type: 'divider', color: '#d9d9d9', thickness: 1 });
   });
 
   it('creates a spacer block', () => {

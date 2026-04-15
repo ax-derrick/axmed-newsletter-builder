@@ -13,7 +13,7 @@ function resolvePath(path: string, data: Record<string, unknown>): string {
 }
 
 function renderCell(content: string, textColor?: string): string {
-  return `<td style="padding: 10px 12px; border-bottom: 1px solid #eee; font-family: Inter, Arial, sans-serif; font-size: 14px; color: ${textColor ?? '#1a1a2e'};">${content}</td>`;
+  return `<td style="padding: 10px 12px; border-bottom: 1px solid #d9d9d9; font-family: Inter, Helvetica, Arial, sans-serif; font-size: 14px; color: ${textColor ?? '#040b22'};">${content}</td>`;
 }
 
 export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): string {

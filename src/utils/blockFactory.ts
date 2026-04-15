@@ -42,13 +42,13 @@ export function createBlock(type: BlockType): Block {
         type: 'button',
         text: 'Click here',
         url: '#',
-        bgColor: '#4A25AA',
+        bgColor: '#1e40ff',
         textColor: '#ffffff',
-        borderRadius: 8,
+        borderRadius: 32,
         align: 'center',
       } satisfies ButtonBlock;
     case 'divider':
-      return { id: uuid(), type: 'divider', color: '#e0e0e0', thickness: 1 } satisfies DividerBlock;
+      return { id: uuid(), type: 'divider', color: '#d9d9d9', thickness: 1 } satisfies DividerBlock;
     case 'spacer':
       return { id: uuid(), type: 'spacer', height: 24 } satisfies SpacerBlock;
     case 'header':
@@ -127,8 +127,8 @@ export function createBlock(type: BlockType): Block {
           { id: uuid(), header: 'Quantity', variable: 'item.quantity' },
           { id: uuid(), header: 'Price', variable: 'item.price' },
         ],
-        headerBg: '#4A25AA',
-        headerText: '#ffffff',
+        headerBg: '#F5F3FB',
+        headerText: '#1e40ff',
       } satisfies SmartTableBlock;
   }
 }

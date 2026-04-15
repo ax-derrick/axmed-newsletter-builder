@@ -15,12 +15,12 @@ describe('renderBlock (email mode, HubL)', () => {
   it('renders a button block as table-based CTA', () => {
     const block: Block = {
       id: 'b1', type: 'button', text: 'Go', url: 'https://x.com',
-      bgColor: '#4A25AA', textColor: '#fff', borderRadius: 8, align: 'center',
+      bgColor: '#1e40ff', textColor: '#fff', borderRadius: 32, align: 'center',
     };
     const html = renderBlock(block, ctx);
     expect(html).toContain('<a');
     expect(html).toContain('href="https://x.com"');
-    expect(html).toContain('background-color: #4A25AA');
+    expect(html).toContain('background-color: #1e40ff');
   });
 
   it('renders divider as hr row', () => {
