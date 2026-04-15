@@ -7,6 +7,7 @@ import { SpacerBlockEditor } from './SpacerBlockEditor';
 import { ColumnsBlockEditor } from './ColumnsBlockEditor';
 import { HeaderBlockEditor } from './HeaderBlockEditor';
 import { FooterBlockEditor } from './FooterBlockEditor';
+import { ConditionalBlockEditor } from './ConditionalBlockEditor';
 
 export function BlockRenderer({ block }: { block: Block }) {
   switch (block.type) {
@@ -26,5 +27,7 @@ export function BlockRenderer({ block }: { block: Block }) {
       return <HeaderBlockEditor block={block} />;
     case 'footer':
       return <FooterBlockEditor block={block} />;
+    case 'conditional':
+      return <ConditionalBlockEditor block={block} />;
   }
 }

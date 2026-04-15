@@ -650,3 +650,41 @@ body {
   color: #999;
   font-size: 13px;
 }
+
+.block-conditional {
+  border-left: 3px solid #7c3aed;
+  background: #faf5ff;
+  padding: 8px 8px 8px 12px;
+  border-radius: 6px;
+}
+.block-conditional__label {
+  font-size: 11px;
+  color: #7c3aed;
+  font-weight: 600;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.block-conditional__hint {
+  text-transform: none;
+  color: #9ca3af;
+  font-weight: 400;
+}
+.cond-dropzone {
+  border: 1px dashed #c4b5fd;
+  border-radius: 4px;
+  padding: 6px;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,0.7);
+  min-height: 32px;
+}
+.cond-dropzone--over {
+  background: rgba(124,58,237,0.08);
+  border-color: #7c3aed;
+}
+.cond-empty {
+  color: #9ca3af;
+  text-align: center;
+  padding: 8px;
+  font-size: 12px;
+}

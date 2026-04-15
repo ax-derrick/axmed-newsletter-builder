@@ -7,3 +7,4 @@ export { SpacerBlockEditor } from './SpacerBlockEditor';
 export { ColumnsBlockEditor } from './ColumnsBlockEditor';
 export { HeaderBlockEditor } from './HeaderBlockEditor';
 export { FooterBlockEditor } from './FooterBlockEditor';
+export { ConditionalBlockEditor } from './ConditionalBlockEditor';
