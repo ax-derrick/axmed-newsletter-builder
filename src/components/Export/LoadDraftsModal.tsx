@@ -81,7 +81,7 @@ export default function LoadDraftsModal({ open, onClose, onLoad }: LoadDraftsMod
                 description={
                   <Space direction="vertical" size={0}>
                     <Text type="secondary" style={{ fontSize: 12 }}>
-                      {draft.headline || 'No headline'}
+                      {draft.blocks.length} block{draft.blocks.length === 1 ? '' : 's'}
                     </Text>
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       Last edited: {formatDate(draft.updatedAt)}
