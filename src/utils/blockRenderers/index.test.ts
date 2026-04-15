@@ -53,7 +53,7 @@ describe('renderBlock (email mode, HubL)', () => {
   it('renders footer block', () => {
     const block: Block = {
       id: 'f1', type: 'footer', companyName: 'Acme', address: '123 St', unsubscribeUrl: '#',
-      socialLinks: [],
+      socialLinks: [], logoUrl: '', logoWidth: 100, copyright: '© Acme',
     };
     const html = renderBlock(block, ctx);
     expect(html).toContain('Acme');
