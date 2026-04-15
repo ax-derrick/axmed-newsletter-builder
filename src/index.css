@@ -688,10 +688,10 @@ body {
 }
 
 .block-conditional {
-  border-left: 3px solid #7c3aed;
   background: #faf5ff;
-  padding: 8px 8px 8px 12px;
-  border-radius: 6px;
+  border: 1px solid #ede9fe;
+  padding: 12px;
+  border-radius: 8px;
 }
 .block-conditional__label {
   font-size: 11px;
