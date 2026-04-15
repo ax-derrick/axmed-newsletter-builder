@@ -25,7 +25,7 @@ export function TextBlockEditor({ block }: { block: TextBlock }) {
 
   useEffect(() => {
     if (tiptap && tiptap.getHTML() !== block.content) {
-      tiptap.commands.setContent(block.content, false);
+      tiptap.commands.setContent(block.content, { emitUpdate: false });
     }
   }, [block.content, tiptap]);
 
