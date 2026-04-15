@@ -11,6 +11,20 @@ export function HeaderProps({ block }: { block: HeaderBlock }) {
       <Form.Item label="Logo width (px)">
         <InputNumber min={40} max={400} value={block.logoWidth} onChange={(v) => updateBlock(block.id, { logoWidth: v ?? 120 })} />
       </Form.Item>
+      <Form.Item label="'View in browser' URL (optional)" help="Renders a pill strip above the logo linking to a hosted version.">
+        <Input
+          placeholder="https://..."
+          value={block.browserViewUrl ?? ''}
+          onChange={(e) => updateBlock(block.id, { browserViewUrl: e.target.value || undefined })}
+        />
+      </Form.Item>
+      <Form.Item label="'View in browser' label">
+        <Input
+          placeholder="View in browser"
+          value={block.browserViewLabel ?? ''}
+          onChange={(e) => updateBlock(block.id, { browserViewLabel: e.target.value || undefined })}
+        />
+      </Form.Item>
     </Form>
   );
 }
