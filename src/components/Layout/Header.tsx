@@ -263,7 +263,7 @@ export default function Header() {
         title="Sample Data (Preview)"
         open={dataOpen}
         onClose={() => setDataOpen(false)}
-        width={480}
+        size={480}
       >
         <SampleDataPanel />
       </Drawer>

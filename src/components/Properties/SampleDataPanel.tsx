@@ -38,7 +38,7 @@ function SampleDataPanelInner() {
         Sample data is used to evaluate conditionals and expand smart tables in the Preview.
         Example: <code>{'{"contact": {"firstname": "Sarah", "products": [{"name": "A"}]}}'}</code>
       </p>
-      <Space direction="vertical" style={{ width: '100%', marginBottom: 12 }} size="small">
+      <Space orientation="vertical" style={{ width: '100%', marginBottom: 12 }} size="small">
         <div style={{ fontSize: 12, color: '#666' }}>Load a preset:</div>
         <Select
           placeholder="Choose a sample customer…"

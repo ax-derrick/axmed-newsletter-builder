@@ -139,7 +139,7 @@ export function TextToolbar({ editor }: { editor: Editor }) {
           options={[{ label: 'Default', value: '' }, ...FONT_SIZES.map((s) => ({ label: s, value: s }))]}
           style={{ width: 80 }}
         />
-        <Divider type="vertical" style={{ margin: '0 2px' }} />
+        <Divider orientation="vertical" style={{ margin: '0 2px' }} />
         <TbBtn title="Bold (⌘B)" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}>
           <BoldOutlined />
         </TbBtn>
@@ -161,7 +161,7 @@ export function TextToolbar({ editor }: { editor: Editor }) {
         <TbBtn title="Subscript" active={editor.isActive('subscript')} onClick={() => editor.chain().focus().toggleSubscript().run()}>
           <span style={{ fontSize: 11, fontWeight: 600 }}>x₂</span>
         </TbBtn>
-        <Divider type="vertical" style={{ margin: '0 2px' }} />
+        <Divider orientation="vertical" style={{ margin: '0 2px' }} />
         <Tooltip title="Text color">
           <span className="tb-color">
             <FontColorsOutlined />
@@ -182,7 +182,7 @@ export function TextToolbar({ editor }: { editor: Editor }) {
             />
           </span>
         </Tooltip>
-        <Divider type="vertical" style={{ margin: '0 2px' }} />
+        <Divider orientation="vertical" style={{ margin: '0 2px' }} />
         <TbBtn title="Bullet list" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()}>
           <UnorderedListOutlined />
         </TbBtn>

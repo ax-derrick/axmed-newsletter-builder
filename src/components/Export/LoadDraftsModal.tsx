@@ -79,7 +79,7 @@ export default function LoadDraftsModal({ open, onClose, onLoad }: LoadDraftsMod
               <List.Item.Meta
                 title={draft.name}
                 description={
-                  <Space direction="vertical" size={0}>
+                  <Space orientation="vertical" size={0}>
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {draft.blocks.length} block{draft.blocks.length === 1 ? '' : 's'}
                     </Text>

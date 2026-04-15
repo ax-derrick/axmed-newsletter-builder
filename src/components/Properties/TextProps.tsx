@@ -121,7 +121,7 @@ export function TextProps({ block }: { block: TextBlock }) {
       <Divider style={{ margin: '12px 0' }} />
 
       <div style={{ fontWeight: 600, marginBottom: 8 }}>Add custom variable</div>
-      <Space direction="vertical" style={{ width: '100%' }} size="small">
+      <Space orientation="vertical" style={{ width: '100%' }} size="small">
         <Input
           placeholder="Variable path (e.g. contact.custom_field)"
           value={newKey}

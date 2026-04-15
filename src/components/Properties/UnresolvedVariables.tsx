@@ -97,7 +97,7 @@ export function UnresolvedVariables() {
         >
           <ThunderboltOutlined style={{ color: '#7c3aed' }} /> Variables in this email
         </div>
-        <Empty description="No variables used yet" imageStyle={{ height: 40 }} />
+        <Empty description="No variables used yet" styles={{ image: { height: 40 } }} />
       </div>
     );
   }
