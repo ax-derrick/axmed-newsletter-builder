@@ -1,3 +1,71 @@
-// TODO(Task 24): reimplement HTML generation against the new block-based Newsletter model.
-export const generateEmailHtml = (_n: unknown) => '';
-export const generatePreviewHtml = (_n: unknown) => '';
+import type { Newsletter } from '../types/blocks';
+import { renderBlocks, type RenderContext } from './blockRenderers';
+import type { TemplateSyntax } from './blockRenderers/variablePills';
+import { serializeVariablesInHtml } from './blockRenderers/variablePills';
+
+function emailShell(preheader: string, body: string): string {
+  return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Email</title>
+  <!--[if mso]>
+  <style type="text/css">body, table, td, a { font-family: Arial, sans-serif !important; }</style>
+  <![endif]-->
+  <style>
+    body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
+    img { border: 0; outline: none; text-decoration: none; }
+    @media (max-width: 620px) {
+      .email-container { width: 100% !important; padding: 0 !important; }
+      .email-col { display: block !important; max-width: 100% !important; width: 100% !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background: #f5f5f5;">
+  <div style="display: none; max-height: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: transparent;">
+    ${preheader}
+  </div>
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background: #f5f5f5;">
+    <tr>
+      <td align="center" style="padding: 24px 12px;">
+        <table role="presentation" class="email-container" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; background: #ffffff; border-radius: 8px;">
+          ${body}
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+export function generateEmailHtml(
+  newsletter: Newsletter,
+  syntax: TemplateSyntax = 'hubl'
+): string {
+  const ctx: RenderContext = {
+    mode: 'email',
+    syntax,
+    sampleData: newsletter.sampleData,
+    depth: 0,
+  };
+  const body = renderBlocks(newsletter.blocks, ctx);
+  const preheader = serializeVariablesInHtml(newsletter.preheader, syntax);
+  return emailShell(preheader, body);
+}
+
+export function generatePreviewHtml(newsletter: Newsletter): string {
+  const ctx: RenderContext = {
+    mode: 'preview',
+    syntax: 'hubl',
+    sampleData: newsletter.sampleData,
+    depth: 0,
+  };
+  const body = renderBlocks(newsletter.blocks, ctx);
+  return `<div class="email-preview" style="max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 0; overflow: hidden;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+    ${body}
+  </table>
+</div>`;
+}
