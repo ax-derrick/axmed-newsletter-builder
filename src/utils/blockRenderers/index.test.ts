@@ -1,0 +1,76 @@
+import { describe, it, expect } from 'vitest';
+import { renderBlock, renderBlocks } from './index';
+import type { Block } from '../../types/blocks';
+
+const ctx = { mode: 'email' as const, syntax: 'hubl' as const, sampleData: {}, depth: 0 };
+
+describe('renderBlock (email mode, HubL)', () => {
+  it('renders a text block wrapped in a table row with inline styles', () => {
+    const block: Block = { id: 't1', type: 'text', content: '<p>Hello</p>', align: 'left' };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('<tr');
+    expect(html).toContain('<p>Hello</p>');
+  });
+
+  it('renders a button block as table-based CTA', () => {
+    const block: Block = {
+      id: 'b1', type: 'button', text: 'Go', url: 'https://x.com',
+      bgColor: '#4A25AA', textColor: '#fff', borderRadius: 8, align: 'center',
+    };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('<a');
+    expect(html).toContain('href="https://x.com"');
+    expect(html).toContain('background-color: #4A25AA');
+  });
+
+  it('renders divider as hr row', () => {
+    const block: Block = { id: 'd1', type: 'divider', color: '#e0e0e0', thickness: 2 };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('border-top: 2px solid #e0e0e0');
+  });
+
+  it('renders spacer as empty td with height', () => {
+    const block: Block = { id: 's1', type: 'spacer', height: 32 };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('height: 32px');
+  });
+
+  it('renders image with width percentage', () => {
+    const block: Block = { id: 'i1', type: 'image', src: 'x.png', alt: 'x', width: 60, align: 'center' };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('src="x.png"');
+    expect(html).toContain('alt="x"');
+    expect(html).toContain('width="60%"');
+  });
+
+  it('renders header block with logo', () => {
+    const block: Block = { id: 'h1', type: 'header', logoUrl: 'logo.png', logoWidth: 120, logoAlt: 'Brand' };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('src="logo.png"');
+    expect(html).toContain('width="120"');
+  });
+
+  it('renders footer block', () => {
+    const block: Block = {
+      id: 'f1', type: 'footer', companyName: 'Acme', address: '123 St', unsubscribeUrl: '#',
+      socialLinks: [],
+    };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('Acme');
+    expect(html).toContain('Unsubscribe');
+  });
+});
+
+describe('renderBlocks', () => {
+  it('renders multiple blocks in order', () => {
+    const blocks: Block[] = [
+      { id: 's', type: 'spacer', height: 8 },
+      { id: 'd', type: 'divider', color: '#000', thickness: 1 },
+    ];
+    const html = renderBlocks(blocks, ctx);
+    const spacerIdx = html.indexOf('height: 8px');
+    const dividerIdx = html.indexOf('border-top: 1px solid #000');
+    expect(spacerIdx).toBeGreaterThan(-1);
+    expect(dividerIdx).toBeGreaterThan(spacerIdx);
+  });
+});
