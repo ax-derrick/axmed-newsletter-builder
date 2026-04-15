@@ -47,58 +47,102 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
   {
     id: 'product-update',
     name: 'Product Update',
-    description: 'Announce a new product feature.',
+    description: 'Announce a new product feature for Axmed customers.',
     category: 'Product Update',
     build: () =>
       wrap('Product Update', [
-        text('<h1>Introducing our new feature</h1>', 'left'),
-        text('<p>Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, we\'re excited to share an update.</p>'),
-        createBlock('image'),
-        text('<p>This improves workflow and saves time. Read more below.</p>'),
-        { ...createBlock('button'), text: 'Learn more' } as Block,
+        text(
+          '<h1>Smarter sourcing, faster quoting.</h1>',
+          'left',
+        ),
+        text(
+          '<p>Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, we\'ve shipped a new update to the Axmed platform that cuts the time between receiving a tender and submitting a competitive quote.</p>',
+        ),
         createBlock('divider'),
+        text('<h2>What\'s new</h2>'),
+        text(
+          '<p>Auto-matched SKUs now surface pending quotations the moment a buyer posts a tender — no more combing through portfolios by hand. Your team sees exactly which products are in scope, with a suggested price band based on recent market activity.</p>',
+        ),
+        createBlock('divider'),
+        text('<h2>Why it matters</h2>'),
+        text(
+          '<p>Suppliers piloting this flow reduced their average response time from 36 hours to under 6. Faster quotes mean more wins — and more reliable supply for the markets that need it most.</p>',
+        ),
+        { ...createBlock('button'), text: 'See the release notes' } as Block,
+        createBlock('spacer'),
+        text('<p>Questions? Reply to this email — the team reads every one.</p>'),
       ]),
   },
   {
     id: 'newsletter',
     name: 'Newsletter',
-    description: 'Monthly update with multiple sections.',
+    description: 'Monthly Axmed update with highlights and team note.',
     category: 'Newsletter',
     build: () =>
       wrap('Monthly Newsletter', [
         text('<h1>This month at Axmed</h1>'),
-        text('<h2>Highlights</h2><p>Here are the key updates…</p>'),
+        text(
+          '<p>Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, here\'s what moved on the platform in <span data-variable="digest.monthName" data-default="this month" class="variable-pill">this month</span> — new markets, new tender activity, and a note from the team.</p>',
+        ),
         createBlock('divider'),
-        text('<h2>From the team</h2><p>A personal note.</p>'),
+        text('<h2>Highlights</h2>'),
+        text(
+          '<p>Over <strong>1,200 SKUs</strong> were quoted across seven African markets. Four new suppliers joined the network, and first-response times dropped 22% compared with last month.</p>',
+        ),
+        createBlock('divider'),
+        text('<h2>From the team</h2>'),
+        text(
+          '<p>We spent the last four weeks in Nairobi and Lagos walking through procurement workflows with our partners. Every improvement we ship starts with those conversations — thank you for making time.</p>',
+        ),
+        { ...createBlock('button'), text: 'Read the full update', align: 'left' } as Block,
         createBlock('spacer'),
-        text('<p>— Axmed team</p>'),
+        text('<p>— The Axmed team</p>'),
       ]),
   },
   {
     id: 'transactional',
     name: 'Transactional',
-    description: 'Order or transaction confirmation.',
+    description: 'Order confirmation with item summary and tracking CTA.',
     category: 'Transactional',
     build: () =>
       wrap('Order Confirmation', [
-        text('<h1>Your order is confirmed</h1>'),
-        text('<p>Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, thanks for your order.</p>'),
+        text('<h1>Your order is confirmed.</h1>'),
+        text(
+          '<p>Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, thanks for your order. We\'ve shared the details with the supplier and will keep you posted as it moves through fulfilment.</p>',
+        ),
         createBlock('divider'),
-        text('<h3>Order details</h3><p>Order placed — you\'ll receive updates shortly.</p>'),
-        { ...createBlock('button'), text: 'View order' } as Block,
+        text('<h3>Order details</h3>'),
+        text(
+          '<p><strong>Order #<span data-variable="order.id" data-default="AX-00421" class="variable-pill">Order ID</span></strong><br>Placed on <span data-variable="order.placedAt" data-default="14 April 2026" class="variable-pill">Date</span><br>Shipping to <span data-variable="order.destination" data-default="Nairobi, KE" class="variable-pill">Destination</span></p>',
+        ),
+        createBlock('divider'),
+        text('<h3>What happens next</h3>'),
+        text(
+          '<p>You\'ll receive a second email once your supplier accepts the order. Tracking updates appear automatically in your Axmed dashboard as soon as the shipment is collected.</p>',
+        ),
+        { ...createBlock('button'), text: 'View order status', align: 'left' } as Block,
+        createBlock('spacer'),
+        text('<p>Need to make a change? Reply to this email within 24 hours and we\'ll help.</p>'),
       ]),
   },
   {
     id: 'announcement',
     name: 'Announcement',
-    description: 'Big news, short email.',
+    description: 'Short, punchy announcement with a single CTA.',
     category: 'Announcement',
     build: () =>
       wrap('Big Announcement', [
-        createBlock('image'),
-        text('<h1>We have news</h1>', 'center'),
-        text('<p>A short, punchy message about the announcement.</p>', 'center'),
-        { ...createBlock('button'), text: 'Read more' } as Block,
+        text('<h1>Axmed is live in Kenya.</h1>', 'center'),
+        text(
+          '<p>Today we\'re opening the platform to procurement teams across Kenya — the first step in our East Africa rollout. Expect faster tender response times, auto-matched SKUs, and a supplier network that keeps growing.</p>',
+          'center',
+        ),
+        { ...createBlock('button'), text: 'Explore the launch', align: 'center' } as Block,
+        createBlock('spacer'),
+        text(
+          '<p style="color:#4a4f5f;font-size:14px;">Already a customer? Your account works with the new markets automatically — no action needed.</p>',
+          'center',
+        ),
       ]),
   },
   {
@@ -209,7 +253,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           { id: uuid(), header: 'Days', variable: 'order.days' },
         ],
         headerBg: '#F5F3FB',
-        headerText: '#4A25AA',
+        headerText: '#1e40ff',
       };
 
       return wrap('Daily Commercial Digest', [
@@ -219,7 +263,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         ),
         createBlock('divider'),
         text(
-          '<p style="font-size:15px;color:#344054;line-height:1.7;">Here is your daily order status digest for <strong style="color:#4A25AA;"><span data-variable="digest.date" data-default="April 15th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
+          '<p style="font-size:15px;color:#344054;line-height:1.7;">Here is your daily order status digest for <strong style="color:#1e40ff;"><span data-variable="digest.date" data-default="April 15th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
         ),
         createBlock('spacer'),
         text(
