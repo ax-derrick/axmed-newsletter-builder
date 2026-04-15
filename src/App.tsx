@@ -6,6 +6,7 @@ import { EditorProvider, useEditor } from './context/EditorContext';
 import Header from './components/Layout/Header';
 import { EditorCanvas } from './components/Canvas';
 import { BlockPalette } from './components/Palette';
+import { PropertiesPanel } from './components/Properties';
 import { createBlock } from './utils/blockFactory';
 import { findBlock } from './hooks/useBlockTree';
 import type { BlockType } from './types/blocks';
@@ -84,7 +85,7 @@ function App() {
             <main className="app__main">
               <aside className="app__palette"><BlockPalette /></aside>
               <section className="app__canvas"><EditorCanvas /></section>
-              <aside className="app__properties"><div style={{padding:16,color:'#999'}}>Properties</div></aside>
+              <aside className="app__properties"><PropertiesPanel /></aside>
             </main>
           </div>
         </DnDShell>
