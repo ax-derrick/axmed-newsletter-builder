@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Newsletter } from '../types/blocks';
+import { migrateNewsletter } from '../utils/migration';
 
 const STORAGE_KEY = 'axmed-newsletter-drafts';
 
@@ -7,15 +8,24 @@ interface StoredDrafts {
   [id: string]: Newsletter;
 }
 
-export function useLocalStorage() {
-  const [drafts, setDrafts] = useState<StoredDrafts>(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      return stored ? JSON.parse(stored) : {};
-    } catch {
-      return {};
+function loadAndMigrate(): StoredDrafts {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return {};
+    const parsed = JSON.parse(stored) as Record<string, unknown>;
+    const migrated: StoredDrafts = {};
+    for (const [id, value] of Object.entries(parsed)) {
+      const newsletter = migrateNewsletter(value as Newsletter);
+      migrated[id] = newsletter;
     }
-  });
+    return migrated;
+  } catch {
+    return {};
+  }
+}
+
+export function useLocalStorage() {
+  const [drafts, setDrafts] = useState<StoredDrafts>(() => loadAndMigrate());
 
   // Persist drafts to localStorage whenever they change
   useEffect(() => {
