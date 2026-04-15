@@ -27,30 +27,50 @@ function DnDShell({ children }: { children: React.ReactNode }) {
       | { type: 'block'; block: import('./types/blocks').Block }
       | { type: 'palette'; blockType: BlockType }
       | undefined;
-    const overData = over.data.current as
-      | { type: 'column'; columnId: string }
-      | undefined;
     if (!activeData) return;
 
     // Determine destination
     const destination = (() => {
-      if (overData?.type === 'column') {
-        return { parentId: overData.columnId };
-      }
-      // Otherwise, dropping onto a block — find the parent (root or column id)
+      const overData = over.data.current as
+        | { type: 'column'; columnId: string }
+        | { type: 'cond-slot'; slotId: string }
+        | undefined;
+      if (overData?.type === 'column') return { parentId: overData.columnId };
+      if (overData?.type === 'cond-slot') return { parentId: overData.slotId };
+
       const overId = String(over.id);
-      // Is it a root-level block?
       const rootIndex = newsletter.blocks.findIndex((b) => b.id === overId);
       if (rootIndex !== -1) return { parentId: null, index: rootIndex + 1 };
-      // Otherwise, search inside columns
-      for (const b of newsletter.blocks) {
-        if (b.type !== 'columns') continue;
-        for (const col of b.columns) {
-          const idx = col.children.findIndex((c) => c.id === overId);
-          if (idx !== -1) return { parentId: col.id, index: idx + 1 };
+
+      // Walk tree to find parent of the over block (column or conditional branch)
+      function search(
+        blocks: typeof newsletter.blocks,
+      ): { parentId: string | null; index: number } | null {
+        for (const b of blocks) {
+          if (b.type === 'columns') {
+            for (const col of b.columns) {
+              const idx = col.children.findIndex((c) => c.id === overId);
+              if (idx !== -1) return { parentId: col.id, index: idx + 1 };
+              const deeper = search(col.children);
+              if (deeper) return deeper;
+            }
+          }
+          if (b.type === 'conditional') {
+            for (const br of b.branches) {
+              const idx = br.blocks.findIndex((c) => c.id === overId);
+              if (idx !== -1) return { parentId: br.id, index: idx + 1 };
+              const deeper = search(br.blocks);
+              if (deeper) return deeper;
+            }
+            const elseIdx = b.elseBlocks.findIndex((c) => c.id === overId);
+            if (elseIdx !== -1) return { parentId: `${b.id}-else`, index: elseIdx + 1 };
+            const deeper = search(b.elseBlocks);
+            if (deeper) return deeper;
+          }
         }
+        return null;
       }
-      return null;
+      return search(newsletter.blocks);
     })();
 
     if (!destination) return;
