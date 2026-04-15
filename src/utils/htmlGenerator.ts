@@ -19,18 +19,25 @@ function emailShell(preheader: string, body: string): string {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" type="text/css" />
   <!--<![endif]-->
   <style>
-    body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; font-family: Inter, Arial, sans-serif; }
+    body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; font-family: Inter, Helvetica, Arial, sans-serif; }
     img { border: 0; outline: none; text-decoration: none; max-width: 100%; height: auto; }
     a[x-apple-data-detectors] { color: inherit !important; text-decoration: inherit !important; }
     table { border-collapse: collapse; }
 
-    @media only screen and (max-width: 620px) {
+    /* Heading defaults — Klera reference */
+    h1, h2, h3 { font-family: Inter, Helvetica, Arial, sans-serif; color: #040b22; letter-spacing: -1px; line-height: 1.2; margin: 0; }
+    h1 { font-size: 32px; font-weight: 700; }
+    h2 { font-size: 24px; font-weight: 700; letter-spacing: -1px; line-height: 1.25; }
+    h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.3; }
+    p  { font-family: Inter, Helvetica, Arial, sans-serif; color: #040b22; font-size: 16px; line-height: 1.3; margin: 0 0 12px 0; }
+
+    @media only screen and (max-width: 720px) {
       .email-container { width: 100% !important; max-width: 100% !important; border-radius: 0 !important; }
       .email-col { display: block !important; max-width: 100% !important; width: 100% !important; }
       .email-stack td { padding-left: 20px !important; padding-right: 20px !important; }
       .email-btn a { display: block !important; width: 100% !important; box-sizing: border-box !important; }
-      h1 { font-size: 24px !important; line-height: 1.3 !important; }
-      h2 { font-size: 20px !important; line-height: 1.3 !important; }
+      h1 { font-size: 24px !important; line-height: 1.2 !important; }
+      h2 { font-size: 20px !important; line-height: 1.25 !important; }
       h3 { font-size: 18px !important; }
     }
   </style>
@@ -42,7 +49,7 @@ function emailShell(preheader: string, body: string): string {
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background: #f5f5f5;">
     <tr>
       <td align="center" style="padding: 24px 12px;">
-        <table role="presentation" class="email-container email-stack" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width: 600px; background: #ffffff; border-radius: 8px;">
+        <table role="presentation" class="email-container email-stack" cellspacing="0" cellpadding="0" border="0" width="700" style="max-width: 700px; background: #ffffff; border-radius: 8px;">
           ${body}
         </table>
       </td>
@@ -91,7 +98,7 @@ export function generatePreviewHtml(newsletter: Newsletter): string {
     depth: 0,
   };
   const body = renderBlocks(newsletter.blocks, ctx);
-  return `<div class="email-preview" style="max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 0; overflow: hidden;">
+  return `<div class="email-preview" style="max-width: 700px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 0; overflow: hidden;">
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
     ${body}
   </table>
