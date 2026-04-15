@@ -16,8 +16,11 @@ export function CanvasBlock({ block }: { block: Block }) {
 
   const style = {
     transform: CSS.Transform.toString(transform),
-    transition,
-    opacity: isDragging ? 0.5 : 1,
+    transition: transition || 'transform 200ms cubic-bezier(0.2, 0, 0, 1)',
+    opacity: isDragging ? 0.4 : 1,
+    zIndex: isDragging ? 100 : 'auto',
+    boxShadow: isDragging ? '0 8px 24px rgba(0,0,0,0.12)' : undefined,
+    cursor: isDragging ? 'grabbing' : undefined,
   };
 
   const onClick = (e: MouseEvent) => {

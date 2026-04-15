@@ -90,8 +90,12 @@ function DnDShell({ children }: { children: React.ReactNode }) {
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragEnd={onDragEnd}>
       {children}
-      <DragOverlay>
-        {activeBlock ? <div className="canvas-block canvas-block--dragging">{activeBlock.type}</div> : null}
+      <DragOverlay dropAnimation={{ duration: 250, easing: 'cubic-bezier(0.2, 0, 0, 1)' }}>
+        {activeBlock ? (
+          <div className="drag-overlay">
+            <div className="drag-overlay__tag">{activeBlock.type}</div>
+          </div>
+        ) : null}
       </DragOverlay>
     </DndContext>
   );
