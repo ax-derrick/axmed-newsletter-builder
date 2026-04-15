@@ -1,6 +1,6 @@
 import { BubbleMenu } from '@tiptap/react/menus';
 import type { Editor } from '@tiptap/react';
-import { Select, ColorPicker, Tooltip, Divider } from 'antd';
+import { Select, Tooltip, Divider } from 'antd';
 import {
   BoldOutlined,
   ItalicOutlined,
@@ -11,8 +11,6 @@ import {
   OrderedListOutlined,
   CodeOutlined,
   ClearOutlined,
-  FontColorsOutlined,
-  HighlightOutlined,
 } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 
@@ -161,27 +159,6 @@ export function TextToolbar({ editor }: { editor: Editor }) {
         <TbBtn title="Subscript" active={editor.isActive('subscript')} onClick={() => editor.chain().focus().toggleSubscript().run()}>
           <span style={{ fontSize: 11, fontWeight: 600 }}>x₂</span>
         </TbBtn>
-        <Divider orientation="vertical" style={{ margin: '0 2px' }} />
-        <Tooltip title="Text color">
-          <span className="tb-color">
-            <FontColorsOutlined />
-            <ColorPicker
-              size="small"
-              value={(editor.getAttributes('textStyle').color as string) ?? '#000000'}
-              onChangeComplete={(c) => editor.chain().focus().setColor(c.toHexString()).run()}
-            />
-          </span>
-        </Tooltip>
-        <Tooltip title="Highlight">
-          <span className="tb-color">
-            <HighlightOutlined />
-            <ColorPicker
-              size="small"
-              value={(editor.getAttributes('highlight').color as string) ?? '#ffff00'}
-              onChangeComplete={(c) => editor.chain().focus().setMark('highlight', { color: c.toHexString() }).run()}
-            />
-          </span>
-        </Tooltip>
         <Divider orientation="vertical" style={{ margin: '0 2px' }} />
         <TbBtn title="Bullet list" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()}>
           <UnorderedListOutlined />
