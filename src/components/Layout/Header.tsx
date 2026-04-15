@@ -1,4 +1,5 @@
-import { Layout, Typography, Space, Button, Tooltip, Input, Modal, Drawer, message, Segmented, Alert } from 'antd';
+import { Layout, Typography, Space, Button, Tooltip, Input, Modal, Drawer, message, Segmented, Alert, Menu } from 'antd';
+import type { MenuProps } from 'antd';
 import {
   SaveOutlined,
   DownloadOutlined,
@@ -11,8 +12,11 @@ import {
   DesktopOutlined,
   MobileOutlined,
   SendOutlined,
+  BookOutlined,
+  UndoOutlined,
+  RedoOutlined,
 } from '@ant-design/icons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import ExportModal from '../Export/ExportModal';
@@ -26,7 +30,7 @@ const { Header: AntHeader } = Layout;
 const { Title } = Typography;
 
 export default function Header() {
-  const { newsletter, setName, loadNewsletter } = useEditor();
+  const { newsletter, setName, loadNewsletter, undo, redo, canUndo, canRedo } = useEditor();
   const { saveDraft } = useLocalStorage();
   const [isEditing, setIsEditing] = useState(false);
   const [tempName, setTempName] = useState(newsletter.name);
@@ -48,18 +52,13 @@ export default function Header() {
   };
 
   const handleSaveName = () => {
-    if (tempName.trim()) {
-      setName(tempName.trim());
-    }
+    if (tempName.trim()) setName(tempName.trim());
     setIsEditing(false);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      handleSaveName();
-    } else if (e.key === 'Escape') {
-      setIsEditing(false);
-    }
+    if (e.key === 'Enter') handleSaveName();
+    else if (e.key === 'Escape') setIsEditing(false);
   };
 
   const handleSave = () => {
@@ -67,9 +66,7 @@ export default function Header() {
     message.success('Draft saved!');
   };
 
-  const handleNew = () => {
-    setTemplateOpen(true);
-  };
+  const handleNew = () => setTemplateOpen(true);
 
   const handleLoad = (loaded: Newsletter) => {
     if (hasContent) {
@@ -82,6 +79,67 @@ export default function Header() {
       });
     } else {
       loadNewsletter(loaded);
+    }
+  };
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const mod = e.metaKey || e.ctrlKey;
+      if (mod && e.key.toLowerCase() === 's' && !e.shiftKey) {
+        e.preventDefault();
+        handleSave();
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [newsletter]);
+
+  const menuItems: MenuProps['items'] = [
+    {
+      key: 'file',
+      label: 'File',
+      children: [
+        { key: 'new', icon: <FileAddOutlined />, label: 'New newsletter' },
+        { key: 'load', icon: <FolderOpenOutlined />, label: 'Load draft…' },
+        { key: 'save', icon: <SaveOutlined />, label: 'Save draft', extra: '⌘S' },
+        { type: 'divider' },
+        { key: 'save-template', icon: <BookOutlined />, label: 'Save as template…' },
+        { type: 'divider' },
+        { key: 'export', icon: <DownloadOutlined />, label: 'Export HTML…' },
+        { key: 'send-test', icon: <SendOutlined />, label: 'Send test email… (beta)' },
+      ],
+    },
+    {
+      key: 'edit',
+      label: 'Edit',
+      children: [
+        { key: 'undo', icon: <UndoOutlined />, label: 'Undo', extra: '⌘Z', disabled: !canUndo },
+        { key: 'redo', icon: <RedoOutlined />, label: 'Redo', extra: '⌘⇧Z', disabled: !canRedo },
+      ],
+    },
+    {
+      key: 'view',
+      label: 'View',
+      children: [
+        { key: 'preview', icon: <EyeOutlined />, label: 'Preview' },
+        { key: 'data', icon: <DatabaseOutlined />, label: 'Sample data…' },
+      ],
+    },
+  ];
+
+  const onMenuClick: MenuProps['onClick'] = ({ key }) => {
+    switch (key) {
+      case 'new': return handleNew();
+      case 'load': return setLoadOpen(true);
+      case 'save': return handleSave();
+      case 'save-template': return setSaveTemplateOpen(true);
+      case 'export': return setExportOpen(true);
+      case 'send-test': return setSendTestOpen(true);
+      case 'undo': return undo();
+      case 'redo': return redo();
+      case 'preview': return setPreviewOpen(true);
+      case 'data': return setDataOpen(true);
     }
   };
 
@@ -99,6 +157,7 @@ export default function Header() {
           position: 'sticky',
           top: 0,
           zIndex: 100,
+          gap: 16,
         }}
       >
         <Space align="center" size="middle">
@@ -124,6 +183,16 @@ export default function Header() {
             </Title>
           </div>
           <div style={{ width: 1, height: 24, background: 'var(--color-border)' }} />
+          <Menu
+            mode="horizontal"
+            selectable={false}
+            items={menuItems}
+            onClick={onMenuClick}
+            style={{ border: 'none', minWidth: 240, background: 'transparent' }}
+          />
+        </Space>
+
+        <Space>
           {isEditing ? (
             <Space.Compact>
               <Input
@@ -137,58 +206,17 @@ export default function Header() {
               <Button icon={<CheckOutlined />} onClick={handleSaveName} type="primary" />
             </Space.Compact>
           ) : (
-            <Space>
+            <Space size={4}>
               <span style={{ color: 'var(--color-text-secondary)', fontWeight: 500 }}>
                 {newsletter.name}
               </span>
-              <Tooltip title="Edit name">
-                <Button
-                  type="text"
-                  size="small"
-                  icon={<EditOutlined />}
-                  onClick={handleEditName}
-                />
+              <Tooltip title="Rename">
+                <Button type="text" size="small" icon={<EditOutlined />} onClick={handleEditName} />
               </Tooltip>
             </Space>
           )}
-        </Space>
-
-        <Space>
-          <Tooltip title="New newsletter">
-            <Button icon={<FileAddOutlined />} onClick={handleNew}>
-              New
-            </Button>
-          </Tooltip>
-          <Tooltip title="Load draft">
-            <Button icon={<FolderOpenOutlined />} onClick={() => setLoadOpen(true)}>
-              Load
-            </Button>
-          </Tooltip>
-          <Tooltip title="Save draft">
-            <Button icon={<SaveOutlined />} onClick={handleSave}>
-              Save
-            </Button>
-          </Tooltip>
-          <Tooltip title="Save as Template">
-            <Button onClick={() => setSaveTemplateOpen(true)}>Save as Template</Button>
-          </Tooltip>
-          <Tooltip title="Preview">
-            <Button icon={<EyeOutlined />} onClick={() => setPreviewOpen(true)}>
-              Preview
-            </Button>
-          </Tooltip>
-          <Tooltip title="Sample data">
-            <Button icon={<DatabaseOutlined />} onClick={() => setDataOpen(true)}>
-              Data
-            </Button>
-          </Tooltip>
-          <Tooltip title="Send test email">
-            <Button icon={<SendOutlined />} onClick={() => setSendTestOpen(true)}>
-              Send test
-            </Button>
-          </Tooltip>
           <Button type="primary" icon={<DownloadOutlined />} onClick={() => setExportOpen(true)}>
-            Export HTML
+            Export
           </Button>
         </Space>
       </AntHeader>

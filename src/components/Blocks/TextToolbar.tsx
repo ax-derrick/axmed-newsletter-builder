@@ -15,7 +15,6 @@ import {
 import { useEffect, useState } from 'react';
 
 const FONT_FAMILIES = [
-  { label: 'Default', value: '' },
   { label: 'Inter', value: 'Inter, sans-serif' },
   { label: 'Arial', value: 'Arial, sans-serif' },
   { label: 'Helvetica', value: 'Helvetica, sans-serif' },
@@ -92,8 +91,10 @@ export function TextToolbar({ editor }: { editor: Editor }) {
     else if (v === 'quote') chain.toggleBlockquote().run();
   };
 
-  const currentFont = (editor.getAttributes('textStyle').fontFamily as string) ?? '';
-  const currentSize = (editor.getAttributes('textStyle').fontSize as string) ?? '';
+  const DEFAULT_FONT = 'Arial, sans-serif';
+  const DEFAULT_SIZE = '16px';
+  const currentFont = (editor.getAttributes('textStyle').fontFamily as string) || DEFAULT_FONT;
+  const currentSize = (editor.getAttributes('textStyle').fontSize as string) || DEFAULT_SIZE;
 
   return (
     <BubbleMenu
@@ -134,7 +135,7 @@ export function TextToolbar({ editor }: { editor: Editor }) {
               ? editor.chain().focus().setMark('textStyle', { fontSize: v }).run()
               : editor.chain().focus().setMark('textStyle', { fontSize: null }).run()
           }
-          options={[{ label: 'Default', value: '' }, ...FONT_SIZES.map((s) => ({ label: s, value: s }))]}
+          options={FONT_SIZES.map((s) => ({ label: s, value: s }))}
           style={{ width: 80 }}
         />
         <Divider orientation="vertical" style={{ margin: '0 2px' }} />
