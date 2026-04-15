@@ -10,7 +10,7 @@ export interface StarterTemplate {
   build: () => Newsletter;
 }
 
-function text(html: string, align: 'left' | 'center' = 'left'): Block {
+function text(html: string, align: 'left' | 'center' | 'right' = 'left'): Block {
   return { id: uuid(), type: 'text', content: html, align };
 }
 
