@@ -140,6 +140,33 @@ export function insertBlock(
   });
 }
 
+/** Find the location (parent + index) of a block in the tree. */
+export function findBlockLocation(
+  blocks: Block[],
+  id: string,
+  parentId: string | null = null
+): { parentId: string | null; index: number } | null {
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (block.id === id) return { parentId, index: i };
+    if (block.type === 'columns') {
+      for (const col of block.columns) {
+        const found = findBlockLocation(col.children, id, col.id);
+        if (found) return found;
+      }
+    }
+    if (block.type === 'conditional') {
+      for (const br of block.branches) {
+        const found = findBlockLocation(br.blocks, id, br.id);
+        if (found) return found;
+      }
+      const elseFound = findBlockLocation(block.elseBlocks, id, `${block.id}-else`);
+      if (elseFound) return elseFound;
+    }
+  }
+  return null;
+}
+
 /** Remove the block with `id` and reinsert it at `destination`. */
 export function moveBlock(
   blocks: Block[],
@@ -148,6 +175,18 @@ export function moveBlock(
 ): Block[] {
   const found = findBlock(blocks, id);
   if (!found) return blocks;
+  const source = findBlockLocation(blocks, id);
+
+  let adjustedIndex = destination.index;
+  if (
+    source &&
+    source.parentId === destination.parentId &&
+    destination.index !== undefined &&
+    source.index < destination.index
+  ) {
+    adjustedIndex = destination.index - 1;
+  }
+
   const pruned = deleteBlock(blocks, id);
-  return insertBlock(pruned, found, destination);
+  return insertBlock(pruned, found, { ...destination, index: adjustedIndex });
 }

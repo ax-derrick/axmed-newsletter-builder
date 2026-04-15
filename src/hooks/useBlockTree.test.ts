@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   findBlock,
+  findBlockLocation,
   updateBlock,
   deleteBlock,
   insertBlock,
@@ -121,6 +122,27 @@ describe('moveBlock', () => {
     expect(next).toHaveLength(1);
     const col = next[0] as ColumnsBlock;
     expect(col.columns[1].children.map((b) => b.id)).toEqual(['x']);
+  });
+
+  it('adjusts destination index when moving down within same parent', () => {
+    // Move 'a' (index 0) to before 'c' (index 2) → expect [b, a, c, d]
+    const tree = [text('a'), text('b'), text('c'), text('d')];
+    const next = moveBlock(tree, 'a', { parentId: null, index: 2 });
+    expect(next.map((b) => b.id)).toEqual(['b', 'a', 'c', 'd']);
+  });
+
+  it('does not adjust index when moving up within same parent', () => {
+    // Move 'd' (index 3) to before 'b' (index 1) → expect [a, d, b, c]
+    const tree = [text('a'), text('b'), text('c'), text('d')];
+    const next = moveBlock(tree, 'd', { parentId: null, index: 1 });
+    expect(next.map((b) => b.id)).toEqual(['a', 'd', 'b', 'c']);
+  });
+
+  it('findBlockLocation returns parent id and index', () => {
+    const tree = [text('a'), columns('c', [text('n1'), text('n2')])];
+    expect(findBlockLocation(tree, 'a')).toEqual({ parentId: null, index: 0 });
+    expect(findBlockLocation(tree, 'n2')).toEqual({ parentId: 'c-L', index: 1 });
+    expect(findBlockLocation(tree, 'missing')).toBeNull();
   });
 
   it('moves a block out of a column to root', () => {
