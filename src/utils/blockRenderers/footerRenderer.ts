@@ -1,6 +1,15 @@
 import type { FooterBlock } from '../../types/blocks';
+import type { RenderContext } from './index';
+import { resolveTemplateString } from './variablePills';
 
-export function renderFooter(block: FooterBlock): string {
+export function renderFooter(block: FooterBlock, ctx: RenderContext): string {
+  const resolve = (s: string) => (ctx.mode === 'preview' ? resolveTemplateString(s, ctx.sampleData) : s);
+
+  const companyName = resolve(block.companyName);
+  const address = resolve(block.address);
+  const unsubscribeUrl = resolve(block.unsubscribeUrl);
+  const copyright = resolve(block.copyright);
+
   const socials = block.socialLinks
     .map(
       (s) =>
@@ -9,9 +18,9 @@ export function renderFooter(block: FooterBlock): string {
     .join('');
 
   const secondaryLine = [
-    block.address ? block.address : '',
-    block.unsubscribeUrl
-      ? `<a href="${block.unsubscribeUrl}" style="color:#999; text-decoration:underline;">Unsubscribe</a>`
+    address ? address : '',
+    unsubscribeUrl
+      ? `<a href="${unsubscribeUrl}" style="color:#999; text-decoration:underline;">Unsubscribe</a>`
       : '',
   ]
     .filter(Boolean)
@@ -23,14 +32,14 @@ export function renderFooter(block: FooterBlock): string {
     <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
       <tr>
         <td align="left" style="vertical-align:middle;">
-          <img src="${block.logoUrl}" alt="${block.companyName}" width="${block.logoWidth}" style="display:block; border:0; height:auto;" />
+          <img src="${block.logoUrl}" alt="${companyName}" width="${block.logoWidth}" style="display:block; border:0; height:auto;" />
         </td>
         <td align="right" style="vertical-align:middle;">
           ${socials}
         </td>
       </tr>
     </table>
-    <div style="margin-top: 20px; font-size: 14px; color: #4a4f5f;">${block.copyright}</div>
+    <div style="margin-top: 20px; font-size: 14px; color: #4a4f5f;">${copyright}</div>
     ${secondaryLine ? `<div style="margin-top: 8px; font-size: 12px; color: #999;">${secondaryLine}</div>` : ''}
   </td>
 </tr>`;

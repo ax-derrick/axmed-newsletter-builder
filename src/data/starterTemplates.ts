@@ -1,4 +1,4 @@
-import type { Newsletter, Block, ColumnsBlock } from '../types/blocks';
+import type { Newsletter, Block, ColumnsBlock, SmartTableBlock } from '../types/blocks';
 import { createBlock, createNewsletter } from '../utils/blockFactory';
 import { v4 as uuid } from 'uuid';
 
@@ -168,5 +168,71 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         createBlock('spacer'),
         text('<p>If you have questions, just hit reply — we\'re here to help.</p>'),
       ]),
+  },
+  {
+    id: 'tender-opportunity',
+    name: 'New Tender Opportunity',
+    description: 'Alert suppliers about a matching tender with pending SKUs.',
+    category: 'Transactional',
+    build: () =>
+      wrap('New Tender Opportunity', [
+        text(
+          '<h2 style="font-size:20px;font-weight:700;color:#101828;margin:0;">New Tender Opportunity: <span data-variable="tender.skuCount" data-default="3" class="variable-pill">3</span> SKU(s) are pending quotation</h2>',
+        ),
+        text('<p>Dear <span data-variable="supplier.name" data-default="Cipla Pharmaceuticals" class="variable-pill">Supplier name</span>,</p>'),
+        text(
+          '<p>A new tender has been created that matches <span data-variable="supplier.name" data-default="your company" class="variable-pill">Supplier name</span>\'s portfolio. <strong><span data-variable="tender.skuCount" data-default="3" class="variable-pill">3</span> SKU(s)</strong> are pending quotations in this tender.</p>',
+        ),
+        text('<p>Submit your quotes for the SKU(s) and don\'t miss this chance to make your best offer!</p>'),
+        { ...createBlock('button'), text: 'Submit quotes', url: 'https://app.axmed.com/dashboard/tenders', align: 'left' } as Block,
+        createBlock('spacer'),
+        text('<p>Best regards,<br>The Axmed Team</p>'),
+      ]),
+  },
+  {
+    id: 'commercial-digest',
+    name: 'Daily Commercial Digest',
+    description: 'Order status digest grouped by organisation.',
+    category: 'Newsletter',
+    build: () => {
+      const digestTable: SmartTableBlock = {
+        id: uuid(),
+        type: 'smart-table',
+        dataSource: 'digest.orders',
+        itemAlias: 'order',
+        columns: [
+          { id: uuid(), header: 'Order', variable: 'order.id' },
+          { id: uuid(), header: 'Last Bids (72h)', variable: 'order.lastBids' },
+          { id: uuid(), header: 'Order Status', variable: 'order.status' },
+          { id: uuid(), header: 'Ready', variable: 'order.ready' },
+          { id: uuid(), header: '% Ready', variable: 'order.percentReady' },
+          { id: uuid(), header: 'Days', variable: 'order.days' },
+        ],
+        headerBg: '#F5F3FB',
+        headerText: '#4A25AA',
+      };
+
+      return wrap('Daily Commercial Digest', [
+        text(
+          '<p style="color:#667085;font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Daily Commercial Digest</p>',
+          'right',
+        ),
+        createBlock('divider'),
+        text(
+          '<p style="font-size:15px;color:#344054;line-height:1.7;">Here is your daily order status digest for <strong style="color:#4A25AA;"><span data-variable="digest.date" data-default="April 15th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
+        ),
+        createBlock('spacer'),
+        text(
+          '<h2 style="font-size:18px;font-weight:700;color:#1D2939;margin:0 0 4px 0;"><span data-variable="org.name" data-default="Organisation name" class="variable-pill">Org name</span> <span style="color:#98A2B3;font-weight:400;font-size:13px;">#<span data-variable="org.id" data-default="000" class="variable-pill">ID</span></span></h2>',
+        ),
+        text(
+          '<p style="font-size:12px;color:#667085;"><strong><span data-variable="org.orderCount" data-default="1" class="variable-pill">1</span> orders</strong> &nbsp; <span style="color:#EF4444;font-weight:700;">● <span data-variable="org.overdue" data-default="0" class="variable-pill">0</span></span> &nbsp; <span style="color:#F79009;font-weight:700;">● <span data-variable="org.atRisk" data-default="0" class="variable-pill">0</span></span> &nbsp; <span style="color:#12B76A;font-weight:700;">● <span data-variable="org.onTrack" data-default="1" class="variable-pill">1</span></span></p>',
+        ),
+        digestTable,
+        createBlock('spacer'),
+        text('<p style="font-size:13px;color:#667085;">Repeat the organisation block above for each org in your digest. Each section takes a <strong>smart table</strong> so rows render dynamically from <code>digest.orders</code>.</p>'),
+        { ...createBlock('button'), text: 'View full dashboard', align: 'left' } as Block,
+      ]);
+    },
   },
 ];

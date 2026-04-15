@@ -26,7 +26,7 @@ export function renderBlock(block: Block, ctx: RenderContext): string {
     case 'divider': return renderDivider(block);
     case 'spacer':  return renderSpacer(block);
     case 'header':  return renderHeader(block);
-    case 'footer':  return renderFooter(block);
+    case 'footer':  return renderFooter(block, ctx);
     case 'columns': return renderColumns(block, ctx);
     case 'conditional': return renderConditional(block, ctx);
     case 'smart-table': return renderSmartTable(block, ctx);
