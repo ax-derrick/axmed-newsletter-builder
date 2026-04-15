@@ -1,12 +1,10 @@
-import { Layout, Typography, Space, Button, Tooltip, Input, Modal, Drawer, message, Segmented, Alert, Menu } from 'antd';
+import { Layout, Typography, Space, Button, Input, Modal, Drawer, message, Segmented, Alert, Menu } from 'antd';
 import type { MenuProps } from 'antd';
 import {
   SaveOutlined,
   DownloadOutlined,
   FolderOpenOutlined,
   FileAddOutlined,
-  EditOutlined,
-  CheckOutlined,
   EyeOutlined,
   DatabaseOutlined,
   DesktopOutlined,
@@ -30,19 +28,12 @@ const { Header: AntHeader } = Layout;
 const { Title } = Typography;
 
 function shortcutLabel(text: string, shortcut: string) {
-  return (
-    <span style={{ display: 'inline-flex', justifyContent: 'space-between', width: '100%', gap: 32 }}>
-      <span>{text}</span>
-      <span style={{ color: '#999', fontSize: 12 }}>{shortcut}</span>
-    </span>
-  );
+  return `${text}   ${shortcut}`;
 }
 
 export default function Header() {
-  const { newsletter, setName, loadNewsletter, undo, redo, canUndo, canRedo } = useEditor();
+  const { newsletter, loadNewsletter, undo, redo, canUndo, canRedo } = useEditor();
   const { saveDraft } = useLocalStorage();
-  const [isEditing, setIsEditing] = useState(false);
-  const [tempName, setTempName] = useState(newsletter.name);
   const [exportOpen, setExportOpen] = useState(false);
   const [loadOpen, setLoadOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -54,21 +45,6 @@ export default function Header() {
   const [testEmail, setTestEmail] = useState('');
 
   const hasContent = newsletter.blocks.length > 0;
-
-  const handleEditName = () => {
-    setTempName(newsletter.name);
-    setIsEditing(true);
-  };
-
-  const handleSaveName = () => {
-    if (tempName.trim()) setName(tempName.trim());
-    setIsEditing(false);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') handleSaveName();
-    else if (e.key === 'Escape') setIsEditing(false);
-  };
 
   const handleSave = () => {
     saveDraft(newsletter);
@@ -202,49 +178,22 @@ export default function Header() {
         </Space>
 
         <Space>
-          {isEditing ? (
-            <Space.Compact>
-              <Input
-                value={tempName}
-                onChange={(e) => setTempName(e.target.value)}
-                onKeyDown={handleKeyDown}
-                onBlur={handleSaveName}
-                autoFocus
-                style={{ width: 200 }}
-              />
-              <Button icon={<CheckOutlined />} onClick={handleSaveName} type="primary" />
-            </Space.Compact>
-          ) : (
-            <Space size={4}>
-              <span style={{ color: 'var(--color-text-secondary)', fontWeight: 500 }}>
-                {newsletter.name}
-              </span>
-              <Tooltip title="Rename">
-                <Button type="text" size="small" icon={<EditOutlined />} onClick={handleEditName} />
-              </Tooltip>
-            </Space>
-          )}
+          <Button icon={<EyeOutlined />} onClick={() => setPreviewOpen(true)}>
+            Preview
+          </Button>
           <Button type="primary" icon={<DownloadOutlined />} onClick={() => setExportOpen(true)}>
             Export
           </Button>
         </Space>
       </AntHeader>
       <ExportModal open={exportOpen} onClose={() => setExportOpen(false)} />
-      <Modal
+      <Drawer
         open={previewOpen}
-        onCancel={() => setPreviewOpen(false)}
-        width={previewViewport === 'mobile' ? 480 : 720}
-        footer={null}
+        onClose={() => setPreviewOpen(false)}
+        placement="bottom"
+        height="90vh"
         title={
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12,
-              paddingRight: 24,
-            }}
-          >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <span>Preview</span>
             <Segmented
               value={previewViewport}
@@ -256,9 +205,10 @@ export default function Header() {
             />
           </div>
         }
+        styles={{ body: { padding: 24, background: '#f5f5f5', display: 'flex', justifyContent: 'center' } }}
       >
         <EmailPreview viewport={previewViewport} />
-      </Modal>
+      </Drawer>
       <Modal
         open={sendTestOpen}
         onCancel={() => setSendTestOpen(false)}

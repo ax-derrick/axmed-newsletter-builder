@@ -1,13 +1,45 @@
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { Input } from 'antd';
+import { useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { CanvasBlock } from './CanvasBlock';
 import { AppendZone } from './AppendZone';
 
 export function EditorCanvas() {
-  const { newsletter, selectBlock } = useEditor();
+  const { newsletter, selectBlock, setName } = useEditor();
+  const [editing, setEditing] = useState(false);
+  const [tempName, setTempName] = useState(newsletter.name);
+
+  function startEdit() {
+    setTempName(newsletter.name);
+    setEditing(true);
+  }
+  function commit() {
+    const v = tempName.trim();
+    if (v) setName(v);
+    setEditing(false);
+  }
 
   return (
     <div className="editor-canvas" onClick={() => selectBlock(null)}>
+      <div className="canvas-title" onClick={(e) => e.stopPropagation()}>
+        {editing ? (
+          <Input
+            autoFocus
+            size="small"
+            value={tempName}
+            onChange={(e) => setTempName(e.target.value)}
+            onBlur={commit}
+            onPressEnter={commit}
+            onKeyDown={(e) => { if (e.key === 'Escape') setEditing(false); }}
+            className="canvas-title__input"
+          />
+        ) : (
+          <button type="button" className="canvas-title__button" onClick={startEdit} title="Click to rename">
+            {newsletter.name}
+          </button>
+        )}
+      </div>
       <div className="editor-canvas__container">
         <SortableContext
           items={newsletter.blocks.map((b) => b.id)}

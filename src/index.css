@@ -830,3 +830,51 @@ body {
   gap: 2px;
   padding: 0 4px;
 }
+
+/* ========================================
+   App Menubar Popup
+   ======================================== */
+.app-menubar-popup .ant-menu-submenu-popup,
+.app-menubar-popup.ant-menu-submenu-popup,
+.app-menubar-popup .ant-menu {
+  min-width: 260px !important;
+}
+
+.app-menubar-popup .ant-menu-item,
+.app-menubar-popup .ant-menu-submenu-title {
+  min-width: 260px;
+  padding-inline: 16px !important;
+}
+
+.app-menubar-popup .ant-menu-item .ant-menu-title-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: nowrap;
+}
+
+.canvas-title {
+  max-width: 640px;
+  margin: 0 auto 12px;
+  text-align: center;
+}
+.canvas-title__button {
+  background: none;
+  border: 1px dashed transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: text;
+  transition: all 150ms ease;
+}
+.canvas-title__button:hover {
+  border-color: var(--color-border);
+  background: #fff;
+}
+.canvas-title__input {
+  max-width: 320px;
+  text-align: center;
+}
