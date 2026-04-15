@@ -1,13 +1,24 @@
 import { Button, Tooltip } from 'antd';
 import { DeleteOutlined, CopyOutlined, HolderOutlined } from '@ant-design/icons';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import type { MouseEvent } from 'react';
 import type { Block } from '../../types/blocks';
 import { useEditor } from '../../context/EditorContext';
 import { BlockRenderer } from '../Blocks/BlockRenderer';
-import type { MouseEvent } from 'react';
 
 export function CanvasBlock({ block }: { block: Block }) {
   const { selectedBlockId, selectBlock, deleteBlock, duplicateBlock } = useEditor();
   const isSelected = selectedBlockId === block.id;
+
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id: block.id, data: { type: 'block', block } });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+  };
 
   const onClick = (e: MouseEvent) => {
     e.stopPropagation();
@@ -16,6 +27,8 @@ export function CanvasBlock({ block }: { block: Block }) {
 
   return (
     <div
+      ref={setNodeRef}
+      style={style}
       className={`canvas-block ${isSelected ? 'canvas-block--selected' : ''}`}
       data-block-id={block.id}
       onClick={onClick}
@@ -27,30 +40,17 @@ export function CanvasBlock({ block }: { block: Block }) {
             size="small"
             icon={<HolderOutlined />}
             className="canvas-block__handle"
+            {...attributes}
+            {...listeners}
           />
         </Tooltip>
         <Tooltip title="Duplicate">
-          <Button
-            type="text"
-            size="small"
-            icon={<CopyOutlined />}
-            onClick={(e) => {
-              e.stopPropagation();
-              duplicateBlock(block.id);
-            }}
-          />
+          <Button type="text" size="small" icon={<CopyOutlined />}
+            onClick={(e) => { e.stopPropagation(); duplicateBlock(block.id); }} />
         </Tooltip>
         <Tooltip title="Delete">
-          <Button
-            type="text"
-            size="small"
-            danger
-            icon={<DeleteOutlined />}
-            onClick={(e) => {
-              e.stopPropagation();
-              deleteBlock(block.id);
-            }}
-          />
+          <Button type="text" size="small" danger icon={<DeleteOutlined />}
+            onClick={(e) => { e.stopPropagation(); deleteBlock(block.id); }} />
         </Tooltip>
       </div>
       <BlockRenderer block={block} />
