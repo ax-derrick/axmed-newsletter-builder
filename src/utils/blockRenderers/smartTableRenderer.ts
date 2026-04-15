@@ -1,0 +1,68 @@
+import type { SmartTableBlock } from '../../types/blocks';
+import type { RenderContext } from './index';
+
+function resolvePath(path: string, data: Record<string, unknown>): string {
+  const parts = path.split('.');
+  let cur: unknown = data;
+  for (const p of parts) {
+    if (cur && typeof cur === 'object' && !Array.isArray(cur)) {
+      cur = (cur as Record<string, unknown>)[p];
+    } else { cur = undefined; break; }
+  }
+  return cur === undefined || cur === null ? '' : String(cur);
+}
+
+function renderCell(content: string, textColor?: string): string {
+  return `<td style="padding: 10px 12px; border-bottom: 1px solid #eee; font-family: Arial, sans-serif; font-size: 14px; color: ${textColor ?? '#1a1a2e'};">${content}</td>`;
+}
+
+export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): string {
+  const headerHtml = `<tr>${block.columns
+    .map(c => `<th style="padding: 10px 12px; background: ${block.headerBg}; color: ${block.headerText}; text-align: left; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600;">${c.header}</th>`)
+    .join('')}</tr>`;
+
+  if (ctx.mode === 'preview') {
+    const source = block.dataSource.split('.').reduce<unknown>((acc, k) => {
+      if (acc && typeof acc === 'object' && !Array.isArray(acc)) return (acc as Record<string, unknown>)[k];
+      return undefined;
+    }, ctx.sampleData as unknown);
+    const items = Array.isArray(source) ? (source as Record<string, unknown>[]) : [];
+    const rowsHtml = items
+      .map(item => {
+        const scoped: Record<string, unknown> = { ...ctx.sampleData, [block.itemAlias]: item };
+        return `<tr>${block.columns.map(c => renderCell(resolvePath(c.variable, scoped))).join('')}</tr>`;
+      })
+      .join('');
+    return `
+<tr><td style="padding: 8px 40px;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
+    ${headerHtml}
+    ${rowsHtml || `<tr><td colspan="${block.columns.length}" style="padding: 16px; text-align: center; color: #999;">(No rows in sample data)</td></tr>`}
+  </table>
+</td></tr>`;
+  }
+
+  const rowPlaceholder = `<tr>${block.columns
+    .map(c => {
+      const tag = ctx.syntax === 'hubl'
+        ? `{{ ${c.variable} }}`
+        : `{{${c.variable.split('.').pop() ?? c.variable}}}`;
+      return renderCell(tag);
+    })
+    .join('')}</tr>`;
+
+  const loopOpen = ctx.syntax === 'hubl'
+    ? `{% for ${block.itemAlias} in ${block.dataSource} %}`
+    : `{{#each ${block.dataSource.split('.').pop() ?? block.dataSource}}}`;
+  const loopClose = ctx.syntax === 'hubl' ? '{% endfor %}' : '{{/each}}';
+
+  return `
+<tr><td style="padding: 8px 40px;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
+    ${headerHtml}
+    ${loopOpen}
+    ${rowPlaceholder}
+    ${loopClose}
+  </table>
+</td></tr>`;
+}

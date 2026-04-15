@@ -9,6 +9,7 @@ import { renderHeader } from './headerRenderer';
 import { renderFooter } from './footerRenderer';
 import { renderColumns } from './columnsRenderer';
 import { renderConditional } from './conditionalRenderer';
+import { renderSmartTable } from './smartTableRenderer';
 
 export interface RenderContext {
   mode: 'email' | 'preview';
@@ -28,7 +29,7 @@ export function renderBlock(block: Block, ctx: RenderContext): string {
     case 'footer':  return renderFooter(block);
     case 'columns': return renderColumns(block, ctx);
     case 'conditional': return renderConditional(block, ctx);
-    case 'smart-table': return '';
+    case 'smart-table': return renderSmartTable(block, ctx);
   }
 }
 
