@@ -5,6 +5,17 @@ import type { Editor } from '@tiptap/react';
 import { DEFAULT_VARIABLES, type VariableDefinition } from '../../data/variableCatalog';
 import { VariableSuggestion, type VariableSuggestionRef } from './VariableSuggestion';
 
+function getAllVariables(): VariableDefinition[] {
+  try {
+    const raw = localStorage.getItem('axmed-custom-variables');
+    const custom: VariableDefinition[] = raw ? JSON.parse(raw) : [];
+    const defaultKeys = new Set(DEFAULT_VARIABLES.map((v) => v.key));
+    return [...DEFAULT_VARIABLES, ...custom.filter((v) => !defaultKeys.has(v.key))];
+  } catch {
+    return DEFAULT_VARIABLES;
+  }
+}
+
 export const VariableMention = Mention.extend({
   name: 'variable',
   addAttributes() {
@@ -20,9 +31,9 @@ export const VariableMention = Mention.extend({
   suggestion: {
     char: '{{',
     items: ({ query }: { query: string }): VariableDefinition[] =>
-      DEFAULT_VARIABLES.filter((v) =>
-        `${v.label} ${v.key}`.toLowerCase().includes(query.toLowerCase())
-      ).slice(0, 20),
+      getAllVariables()
+        .filter((v) => `${v.label} ${v.key}`.toLowerCase().includes(query.toLowerCase()))
+        .slice(0, 20),
     render: () => {
       let component: ReactRenderer<VariableSuggestionRef> | null = null;
       let popup: Instance[] | null = null;
