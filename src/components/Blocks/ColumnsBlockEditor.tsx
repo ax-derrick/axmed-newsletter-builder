@@ -2,6 +2,7 @@ import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import type { ColumnsBlock, Column } from '../../types/blocks';
 import { CanvasBlock } from '../Canvas/CanvasBlock';
+import { AppendZone } from '../Canvas/AppendZone';
 
 function ColumnDropzone({ col }: { col: Column }) {
   const { setNodeRef, isOver } = useDroppable({
@@ -19,7 +20,10 @@ function ColumnDropzone({ col }: { col: Column }) {
         {col.children.length === 0 ? (
           <div className="block-columns__empty">Drop blocks here</div>
         ) : (
-          col.children.map((child) => <CanvasBlock key={child.id} block={child} />)
+          <>
+            {col.children.map((child) => <CanvasBlock key={child.id} block={child} />)}
+            <AppendZone parentId={col.id} />
+          </>
         )}
       </SortableContext>
     </div>

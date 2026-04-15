@@ -36,13 +36,15 @@ function DnDShell({ children }: { children: React.ReactNode }) {
       const overData = over.data.current as
         | { type: 'column'; columnId: string }
         | { type: 'cond-slot'; slotId: string }
+        | { type: 'append'; parentId: string | null }
         | undefined;
       if (overData?.type === 'column') return { parentId: overData.columnId };
       if (overData?.type === 'cond-slot') return { parentId: overData.slotId };
+      if (overData?.type === 'append') return { parentId: overData.parentId, index: undefined };
 
       const overId = String(over.id);
       const rootIndex = newsletter.blocks.findIndex((b) => b.id === overId);
-      if (rootIndex !== -1) return { parentId: null, index: rootIndex + 1 };
+      if (rootIndex !== -1) return { parentId: null, index: rootIndex };
 
       // Walk tree to find parent of the over block (column or conditional branch)
       function search(
@@ -52,7 +54,7 @@ function DnDShell({ children }: { children: React.ReactNode }) {
           if (b.type === 'columns') {
             for (const col of b.columns) {
               const idx = col.children.findIndex((c) => c.id === overId);
-              if (idx !== -1) return { parentId: col.id, index: idx + 1 };
+              if (idx !== -1) return { parentId: col.id, index: idx };
               const deeper = search(col.children);
               if (deeper) return deeper;
             }
@@ -60,12 +62,12 @@ function DnDShell({ children }: { children: React.ReactNode }) {
           if (b.type === 'conditional') {
             for (const br of b.branches) {
               const idx = br.blocks.findIndex((c) => c.id === overId);
-              if (idx !== -1) return { parentId: br.id, index: idx + 1 };
+              if (idx !== -1) return { parentId: br.id, index: idx };
               const deeper = search(br.blocks);
               if (deeper) return deeper;
             }
             const elseIdx = b.elseBlocks.findIndex((c) => c.id === overId);
-            if (elseIdx !== -1) return { parentId: `${b.id}-else`, index: elseIdx + 1 };
+            if (elseIdx !== -1) return { parentId: `${b.id}-else`, index: elseIdx };
             const deeper = search(b.elseBlocks);
             if (deeper) return deeper;
           }

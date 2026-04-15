@@ -1,6 +1,7 @@
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useEditor } from '../../context/EditorContext';
 import { CanvasBlock } from './CanvasBlock';
+import { AppendZone } from './AppendZone';
 
 export function EditorCanvas() {
   const { newsletter, selectBlock } = useEditor();
@@ -16,6 +17,7 @@ export function EditorCanvas() {
             <CanvasBlock key={block.id} block={block} />
           ))}
         </SortableContext>
+        <AppendZone parentId={null} />
       </div>
     </div>
   );

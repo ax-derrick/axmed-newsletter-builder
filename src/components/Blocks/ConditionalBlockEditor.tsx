@@ -5,6 +5,7 @@ import { PlusOutlined } from '@ant-design/icons';
 import { v4 as uuid } from 'uuid';
 import type { ConditionalBlock, Block } from '../../types/blocks';
 import { CanvasBlock } from '../Canvas/CanvasBlock';
+import { AppendZone } from '../Canvas/AppendZone';
 import { useEditor } from '../../context/EditorContext';
 
 function Dropzone({ id, children }: { id: string; children: React.ReactNode }) {
@@ -23,7 +24,10 @@ function BranchBlocks({ id, blocks }: { id: string; blocks: Block[] }) {
         {blocks.length === 0 ? (
           <div className="cond-empty">Drop blocks here</div>
         ) : (
-          blocks.map((child) => <CanvasBlock key={child.id} block={child} />)
+          <>
+            {blocks.map((child) => <CanvasBlock key={child.id} block={child} />)}
+            <AppendZone parentId={id} />
+          </>
         )}
       </SortableContext>
     </Dropzone>

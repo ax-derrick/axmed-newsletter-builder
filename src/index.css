@@ -766,3 +766,21 @@ body {
   text-align: center;
   font-size: 11px;
 }
+
+.append-zone {
+  height: 12px;
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: all 150ms ease;
+}
+.append-zone--active {
+  height: 16px;
+  background: rgba(38, 28, 122, 0.04);
+  border: 1px dashed rgba(38, 28, 122, 0.25);
+}
+.append-zone--over {
+  height: 16px;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  animation: dropPulse 0.6s ease-in-out infinite alternate;
+}
