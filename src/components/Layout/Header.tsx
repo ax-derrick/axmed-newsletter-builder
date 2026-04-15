@@ -14,19 +14,21 @@ import { useLocalStorage } from '../../hooks/useLocalStorage';
 import ExportModal from '../Export/ExportModal';
 import LoadDraftsModal from '../Export/LoadDraftsModal';
 import EmailPreview from '../Preview/EmailPreview';
+import { TemplatePickerModal } from '../Templates';
 import type { Newsletter } from '../../types/blocks';
 
 const { Header: AntHeader } = Layout;
 const { Title } = Typography;
 
 export default function Header() {
-  const { newsletter, setName, clear, loadNewsletter } = useEditor();
+  const { newsletter, setName, loadNewsletter } = useEditor();
   const { saveDraft } = useLocalStorage();
   const [isEditing, setIsEditing] = useState(false);
   const [tempName, setTempName] = useState(newsletter.name);
   const [exportOpen, setExportOpen] = useState(false);
   const [loadOpen, setLoadOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [templateOpen, setTemplateOpen] = useState(false);
 
   const hasContent = newsletter.blocks.length > 0;
 
@@ -56,17 +58,7 @@ export default function Header() {
   };
 
   const handleNew = () => {
-    if (hasContent) {
-      Modal.confirm({
-        title: 'Create new newsletter?',
-        content: 'Any unsaved changes will be lost. Make sure to save your current work first.',
-        okText: 'Create New',
-        cancelText: 'Cancel',
-        onOk: () => clear(),
-      });
-    } else {
-      clear();
-    }
+    setTemplateOpen(true);
   };
 
   const handleLoad = (loaded: Newsletter) => {
@@ -190,6 +182,7 @@ export default function Header() {
       {loadOpen && (
         <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
       )}
+      <TemplatePickerModal open={templateOpen} onClose={() => setTemplateOpen(false)} />
     </>
   );
 }
