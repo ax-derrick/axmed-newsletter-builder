@@ -1,4 +1,4 @@
-import { Layout, Typography, Space, Button, Tooltip, Input, Modal, message } from 'antd';
+import { Layout, Typography, Space, Button, Tooltip, Input, Modal, Drawer, message } from 'antd';
 import {
   SaveOutlined,
   DownloadOutlined,
@@ -7,6 +7,7 @@ import {
   EditOutlined,
   CheckOutlined,
   EyeOutlined,
+  DatabaseOutlined,
 } from '@ant-design/icons';
 import { useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
@@ -15,6 +16,7 @@ import ExportModal from '../Export/ExportModal';
 import LoadDraftsModal from '../Export/LoadDraftsModal';
 import EmailPreview from '../Preview/EmailPreview';
 import { TemplatePickerModal } from '../Templates';
+import { SampleDataPanel } from '../Properties/SampleDataPanel';
 import type { Newsletter } from '../../types/blocks';
 
 const { Header: AntHeader } = Layout;
@@ -29,6 +31,7 @@ export default function Header() {
   const [loadOpen, setLoadOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
+  const [dataOpen, setDataOpen] = useState(false);
 
   const hasContent = newsletter.blocks.length > 0;
 
@@ -164,6 +167,11 @@ export default function Header() {
               Preview
             </Button>
           </Tooltip>
+          <Tooltip title="Sample data">
+            <Button icon={<DatabaseOutlined />} onClick={() => setDataOpen(true)}>
+              Data
+            </Button>
+          </Tooltip>
           <Button type="primary" icon={<DownloadOutlined />} onClick={() => setExportOpen(true)}>
             Export HTML
           </Button>
@@ -183,6 +191,14 @@ export default function Header() {
         <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
       )}
       <TemplatePickerModal open={templateOpen} onClose={() => setTemplateOpen(false)} />
+      <Drawer
+        title="Sample Data (Preview)"
+        open={dataOpen}
+        onClose={() => setDataOpen(false)}
+        width={480}
+      >
+        <SampleDataPanel />
+      </Drawer>
     </>
   );
 }
