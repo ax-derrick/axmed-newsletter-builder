@@ -6,6 +6,7 @@ import Placeholder from '@tiptap/extension-placeholder';
 import { useEffect } from 'react';
 import type { TextBlock } from '../../types/blocks';
 import { useEditor } from '../../context/EditorContext';
+import { VariableMention } from './VariableMention';
 
 export function TextBlockEditor({ block }: { block: TextBlock }) {
   const { updateBlock } = useEditor();
@@ -15,7 +16,8 @@ export function TextBlockEditor({ block }: { block: TextBlock }) {
       StarterKit,
       Link.configure({ openOnClick: false }),
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
-      Placeholder.configure({ placeholder: 'Type text here…' }),
+      Placeholder.configure({ placeholder: 'Type text here… type {{ to insert a variable' }),
+      VariableMention,
     ],
     content: block.content,
     onUpdate: ({ editor }) => {
