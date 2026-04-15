@@ -1,4 +1,4 @@
-import { Layout, Typography, Space, Button, Tooltip, Input, Modal, Drawer, message } from 'antd';
+import { Layout, Typography, Space, Button, Tooltip, Input, Modal, Drawer, message, Segmented } from 'antd';
 import {
   SaveOutlined,
   DownloadOutlined,
@@ -8,6 +8,8 @@ import {
   CheckOutlined,
   EyeOutlined,
   DatabaseOutlined,
+  DesktopOutlined,
+  MobileOutlined,
 } from '@ant-design/icons';
 import { useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
@@ -33,6 +35,7 @@ export default function Header() {
   const [templateOpen, setTemplateOpen] = useState(false);
   const [dataOpen, setDataOpen] = useState(false);
   const [saveTemplateOpen, setSaveTemplateOpen] = useState(false);
+  const [previewViewport, setPreviewViewport] = useState<'desktop' | 'mobile'>('desktop');
 
   const hasContent = newsletter.blocks.length > 0;
 
@@ -185,11 +188,31 @@ export default function Header() {
       <Modal
         open={previewOpen}
         onCancel={() => setPreviewOpen(false)}
-        width={680}
+        width={previewViewport === 'mobile' ? 480 : 720}
         footer={null}
-        title="Preview"
+        title={
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              paddingRight: 24,
+            }}
+          >
+            <span>Preview</span>
+            <Segmented
+              value={previewViewport}
+              onChange={(v) => setPreviewViewport(v as 'desktop' | 'mobile')}
+              options={[
+                { value: 'desktop', label: 'Desktop', icon: <DesktopOutlined /> },
+                { value: 'mobile', label: 'Mobile', icon: <MobileOutlined /> },
+              ]}
+            />
+          </div>
+        }
       >
-        <EmailPreview />
+        <EmailPreview viewport={previewViewport} />
       </Modal>
       {loadOpen && (
         <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
