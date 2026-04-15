@@ -1,15 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Alert, Input } from 'antd';
 import { useEditor } from '../../context/EditorContext';
 
-export function SampleDataPanel() {
+function SampleDataPanelInner() {
   const { newsletter, setSampleData } = useEditor();
   const [text, setText] = useState(JSON.stringify(newsletter.sampleData, null, 2));
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    setText(JSON.stringify(newsletter.sampleData, null, 2));
-  }, [newsletter.id]);
 
   function save(value: string) {
     setText(value);
@@ -41,4 +37,11 @@ export function SampleDataPanel() {
       />
     </div>
   );
+}
+
+export function SampleDataPanel() {
+  // Re-mount inner component when the newsletter changes so local text state resets
+  // without an effect-driven setState (avoids react-hooks/set-state-in-effect lint).
+  const { newsletter } = useEditor();
+  return <SampleDataPanelInner key={newsletter.id} />;
 }
