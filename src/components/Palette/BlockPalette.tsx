@@ -1,0 +1,45 @@
+import { Collapse } from 'antd';
+import {
+  FontSizeOutlined,
+  PictureOutlined,
+  LinkOutlined,
+  ColumnWidthOutlined,
+  LineOutlined,
+  ColumnHeightOutlined,
+} from '@ant-design/icons';
+import { PaletteItem } from './PaletteItem';
+
+export function BlockPalette() {
+  return (
+    <div className="palette">
+      <Collapse
+        defaultActiveKey={['content', 'layout']}
+        ghost
+        items={[
+          {
+            key: 'content',
+            label: 'Content',
+            children: (
+              <div className="palette__grid">
+                <PaletteItem blockType="text" icon={<FontSizeOutlined />} label="Text" />
+                <PaletteItem blockType="image" icon={<PictureOutlined />} label="Image" />
+                <PaletteItem blockType="button" icon={<LinkOutlined />} label="Button" />
+              </div>
+            ),
+          },
+          {
+            key: 'layout',
+            label: 'Layout',
+            children: (
+              <div className="palette__grid">
+                <PaletteItem blockType="columns" icon={<ColumnWidthOutlined />} label="Columns" />
+                <PaletteItem blockType="divider" icon={<LineOutlined />} label="Divider" />
+                <PaletteItem blockType="spacer" icon={<ColumnHeightOutlined />} label="Spacer" />
+              </div>
+            ),
+          },
+        ]}
+      />
+    </div>
+  );
+}
