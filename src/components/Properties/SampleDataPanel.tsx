@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Alert, Input } from 'antd';
+import { Alert, Input, Select, Space } from 'antd';
 import { useEditor } from '../../context/EditorContext';
+import { SAMPLE_DATA_PRESETS } from '../../data/sampleDataPresets';
 
 function SampleDataPanelInner() {
   const { newsletter, setSampleData } = useEditor();
@@ -22,12 +23,34 @@ function SampleDataPanelInner() {
     }
   }
 
+  function applyPreset(id: string) {
+    const preset = SAMPLE_DATA_PRESETS.find((p) => p.id === id);
+    if (!preset) return;
+    const pretty = JSON.stringify(preset.data, null, 2);
+    setText(pretty);
+    setError(null);
+    setSampleData(preset.data);
+  }
+
   return (
     <div>
       <p style={{ fontSize: 12, color: '#666', marginBottom: 8 }}>
         Sample data is used to evaluate conditionals and expand smart tables in the Preview.
         Example: <code>{'{"contact": {"firstname": "Sarah", "products": [{"name": "A"}]}}'}</code>
       </p>
+      <Space direction="vertical" style={{ width: '100%', marginBottom: 12 }} size="small">
+        <div style={{ fontSize: 12, color: '#666' }}>Load a preset:</div>
+        <Select
+          placeholder="Choose a sample customer…"
+          style={{ width: '100%' }}
+          onChange={applyPreset}
+          options={SAMPLE_DATA_PRESETS.map((p) => ({
+            value: p.id,
+            label: p.name,
+            title: p.description,
+          }))}
+        />
+      </Space>
       {error && <Alert type="error" message={error} style={{ marginBottom: 8 }} />}
       <Input.TextArea
         value={text}
