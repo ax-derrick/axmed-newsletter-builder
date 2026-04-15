@@ -6,12 +6,14 @@ import {
   FileAddOutlined,
   EditOutlined,
   CheckOutlined,
+  EyeOutlined,
 } from '@ant-design/icons';
 import { useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import ExportModal from '../Export/ExportModal';
 import LoadDraftsModal from '../Export/LoadDraftsModal';
+import EmailPreview from '../Preview/EmailPreview';
 import type { Newsletter } from '../../types/blocks';
 
 const { Header: AntHeader } = Layout;
@@ -24,6 +26,7 @@ export default function Header() {
   const [tempName, setTempName] = useState(newsletter.name);
   const [exportOpen, setExportOpen] = useState(false);
   const [loadOpen, setLoadOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const hasContent = newsletter.blocks.length > 0;
 
@@ -164,12 +167,26 @@ export default function Header() {
               Save
             </Button>
           </Tooltip>
+          <Tooltip title="Preview">
+            <Button icon={<EyeOutlined />} onClick={() => setPreviewOpen(true)}>
+              Preview
+            </Button>
+          </Tooltip>
           <Button type="primary" icon={<DownloadOutlined />} onClick={() => setExportOpen(true)}>
             Export HTML
           </Button>
         </Space>
       </AntHeader>
       <ExportModal open={exportOpen} onClose={() => setExportOpen(false)} />
+      <Modal
+        open={previewOpen}
+        onCancel={() => setPreviewOpen(false)}
+        width={680}
+        footer={null}
+        title="Preview"
+      >
+        <EmailPreview />
+      </Modal>
       {loadOpen && (
         <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
       )}

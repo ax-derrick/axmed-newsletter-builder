@@ -1,4 +1,14 @@
-// TODO(Task 25): reimplement EmailPreview against the new block-based Newsletter model.
-export default function EmailPreview() {
-  return <div>Preview coming soon</div>;
+import { useEditor } from '../../context/EditorContext';
+import { generatePreviewHtml } from '../../utils/htmlGenerator';
+
+export function EmailPreview() {
+  const { newsletter } = useEditor();
+  return (
+    <div
+      className="email-preview-wrapper"
+      dangerouslySetInnerHTML={{ __html: generatePreviewHtml(newsletter) }}
+    />
+  );
 }
+
+export default EmailPreview;
