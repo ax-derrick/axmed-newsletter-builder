@@ -11,7 +11,7 @@ export function CanvasBlock({ block }: { block: Block }) {
   const { selectedBlockId, selectBlock, deleteBlock, duplicateBlock } = useEditor();
   const isSelected = selectedBlockId === block.id;
 
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } =
     useSortable({ id: block.id, data: { type: 'block', block } });
 
   const style = {
@@ -29,7 +29,7 @@ export function CanvasBlock({ block }: { block: Block }) {
     <div
       ref={setNodeRef}
       style={style}
-      className={`canvas-block ${isSelected ? 'canvas-block--selected' : ''}`}
+      className={`canvas-block ${isSelected ? 'canvas-block--selected' : ''} ${isOver ? 'canvas-block--drop-target' : ''}`}
       data-block-id={block.id}
       onClick={onClick}
     >
