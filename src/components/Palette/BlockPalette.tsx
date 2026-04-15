@@ -6,6 +6,8 @@ import {
   ColumnWidthOutlined,
   LineOutlined,
   ColumnHeightOutlined,
+  BranchesOutlined,
+  TableOutlined,
 } from '@ant-design/icons';
 import { PaletteItem } from './PaletteItem';
 
@@ -35,6 +37,16 @@ export function BlockPalette() {
                 <PaletteItem blockType="columns" icon={<ColumnWidthOutlined />} label="Columns" />
                 <PaletteItem blockType="divider" icon={<LineOutlined />} label="Divider" />
                 <PaletteItem blockType="spacer" icon={<ColumnHeightOutlined />} label="Spacer" />
+              </div>
+            ),
+          },
+          {
+            key: 'dynamic',
+            label: 'Dynamic',
+            children: (
+              <div className="palette__grid">
+                <PaletteItem blockType="conditional" icon={<BranchesOutlined />} label="If/Else" />
+                <PaletteItem blockType="smart-table" icon={<TableOutlined />} label="Smart Table" />
               </div>
             ),
           },

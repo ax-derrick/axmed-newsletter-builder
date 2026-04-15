@@ -8,6 +8,8 @@ import { SpacerProps } from './SpacerProps';
 import { ColumnsProps } from './ColumnsProps';
 import { HeaderProps } from './HeaderProps';
 import { FooterProps } from './FooterProps';
+import { ConditionalProps } from './ConditionalProps';
+import { SmartTableProps } from './SmartTableProps';
 
 export function PropertiesPanel() {
   const { selectedBlock } = useEditor();
@@ -27,6 +29,8 @@ export function PropertiesPanel() {
         {selectedBlock?.type === 'columns' && <ColumnsProps block={selectedBlock} />}
         {selectedBlock?.type === 'header' && <HeaderProps block={selectedBlock} />}
         {selectedBlock?.type === 'footer' && <FooterProps block={selectedBlock} />}
+        {selectedBlock?.type === 'conditional' && <ConditionalProps block={selectedBlock} />}
+        {selectedBlock?.type === 'smart-table' && <SmartTableProps block={selectedBlock} />}
       </div>
     </div>
   );

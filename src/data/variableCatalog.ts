@@ -16,6 +16,7 @@ export const DEFAULT_VARIABLES: VariableDefinition[] = [
   { key: 'contact.company', label: 'Company', category: 'Customer', type: 'string' },
   { key: 'contact.product_type', label: 'Product type', category: 'Customer', type: 'string' },
   { key: 'contact.region', label: 'Region', category: 'Customer', type: 'string' },
+  { key: 'contact.products', label: 'Products', category: 'Customer', type: 'array' },
   // Company
   { key: 'site_settings.company_name', label: 'Company name', category: 'Company', type: 'string', defaultValue: 'Axmed' },
   // System
