@@ -878,3 +878,37 @@ body {
   max-width: 320px;
   text-align: center;
 }
+
+/* Canvas title edit pencil */
+.canvas-title__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.canvas-title__text {
+  flex: 1;
+}
+.canvas-title__edit-icon {
+  opacity: 0.4;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+.canvas-title__button:hover .canvas-title__edit-icon {
+  opacity: 1;
+}
+
+/* Send test email FAB */
+.editor-canvas { position: relative; }
+.send-test-fab {
+  position: fixed !important;
+  right: 304px; /* 280px properties panel + 24px offset */
+  bottom: 24px;
+  height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 20px rgba(74, 37, 170, 0.25);
+  z-index: 50;
+}
+.send-test-fab:hover {
+  box-shadow: 0 10px 28px rgba(74, 37, 170, 0.35);
+}

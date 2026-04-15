@@ -1,4 +1,4 @@
-import { Layout, Typography, Space, Button, Input, Modal, Drawer, message, Segmented, Alert, Menu } from 'antd';
+import { Layout, Typography, Space, Button, Modal, Drawer, message, Segmented, Menu } from 'antd';
 import type { MenuProps } from 'antd';
 import {
   SaveOutlined,
@@ -9,7 +9,6 @@ import {
   DatabaseOutlined,
   DesktopOutlined,
   MobileOutlined,
-  SendOutlined,
   BookOutlined,
   UndoOutlined,
   RedoOutlined,
@@ -41,8 +40,6 @@ export default function Header() {
   const [dataOpen, setDataOpen] = useState(false);
   const [saveTemplateOpen, setSaveTemplateOpen] = useState(false);
   const [previewViewport, setPreviewViewport] = useState<'desktop' | 'mobile'>('desktop');
-  const [sendTestOpen, setSendTestOpen] = useState(false);
-  const [testEmail, setTestEmail] = useState('');
 
   const hasContent = newsletter.blocks.length > 0;
 
@@ -92,7 +89,6 @@ export default function Header() {
         { key: 'save-template', icon: <BookOutlined />, label: 'Save as template…' },
         { type: 'divider' },
         { key: 'export', icon: <DownloadOutlined />, label: 'Export HTML…' },
-        { key: 'send-test', icon: <SendOutlined />, label: 'Send test email… (beta)' },
       ],
     },
     {
@@ -120,7 +116,6 @@ export default function Header() {
       case 'save': return handleSave();
       case 'save-template': return setSaveTemplateOpen(true);
       case 'export': return setExportOpen(true);
-      case 'send-test': return setSendTestOpen(true);
       case 'undo': return undo();
       case 'redo': return redo();
       case 'preview': return setPreviewOpen(true);
@@ -209,35 +204,6 @@ export default function Header() {
       >
         <EmailPreview viewport={previewViewport} />
       </Drawer>
-      <Modal
-        open={sendTestOpen}
-        onCancel={() => setSendTestOpen(false)}
-        title="Send a test email"
-        okText="Send test"
-        onOk={() => {
-          message.info('Test send integration coming soon — this is a placeholder.');
-          setSendTestOpen(false);
-          setTestEmail('');
-        }}
-      >
-        <Alert
-          type="info"
-          showIcon
-          message="Coming soon"
-          description="Integration with HubSpot and SendGrid APIs to send a real test email is planned for a future release. For now, use Preview to check rendering, or Export HTML and send manually."
-          style={{ marginBottom: 16 }}
-        />
-        <div style={{ marginBottom: 6, fontSize: 13 }}>Recipient email (when available):</div>
-        <Input
-          placeholder="you@example.com"
-          value={testEmail}
-          onChange={(e) => setTestEmail(e.target.value)}
-          disabled
-        />
-        <div style={{ marginTop: 12, fontSize: 12, color: '#999' }}>
-          Will use the current sample data as the dynamic payload.
-        </div>
-      </Modal>
       {loadOpen && (
         <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
       )}

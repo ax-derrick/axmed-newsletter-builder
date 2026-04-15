@@ -1,9 +1,11 @@
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { Input } from 'antd';
+import { Input, Button, Tooltip } from 'antd';
+import { EditOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { CanvasBlock } from './CanvasBlock';
 import { AppendZone } from './AppendZone';
+import { SendTestFab } from './SendTestFab';
 
 export function EditorCanvas() {
   const { newsletter, selectBlock, setName } = useEditor();
@@ -35,9 +37,19 @@ export function EditorCanvas() {
             className="canvas-title__input"
           />
         ) : (
-          <button type="button" className="canvas-title__button" onClick={startEdit} title="Click to rename">
-            {newsletter.name}
-          </button>
+          <Tooltip title="Click to rename">
+            <button type="button" className="canvas-title__button" onClick={startEdit}>
+              <span className="canvas-title__text">{newsletter.name}</span>
+              <Button
+                type="text"
+                size="small"
+                icon={<EditOutlined />}
+                className="canvas-title__edit-icon"
+                tabIndex={-1}
+                aria-label="Rename"
+              />
+            </button>
+          </Tooltip>
         )}
       </div>
       <div className="editor-canvas__container">
@@ -51,6 +63,7 @@ export function EditorCanvas() {
         </SortableContext>
         <AppendZone parentId={null} />
       </div>
+      <SendTestFab />
     </div>
   );
 }
