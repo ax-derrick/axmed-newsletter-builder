@@ -6,7 +6,7 @@ describe('createBlock', () => {
     const block = createBlock('text');
     expect(block.type).toBe('text');
     expect(block.id).toMatch(/^[0-9a-f-]{36}$/);
-    expect(block).toMatchObject({ content: '', align: 'left' });
+    expect(block).toMatchObject({ content: '<p>Type your text here…</p>', align: 'left' });
   });
 
   it('creates an image block with defaults', () => {

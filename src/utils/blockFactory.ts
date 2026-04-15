@@ -21,7 +21,12 @@ const AXMED_LOGO = 'https://ik.imagekit.io/uxderrick/Axmed%20Email/logo_png.png'
 export function createBlock(type: BlockType): Block {
   switch (type) {
     case 'text':
-      return { id: uuid(), type: 'text', content: '', align: 'left' } satisfies TextBlock;
+      return {
+        id: uuid(),
+        type: 'text',
+        content: '<p>Type your text here…</p>',
+        align: 'left',
+      } satisfies TextBlock;
     case 'image':
       return {
         id: uuid(),
