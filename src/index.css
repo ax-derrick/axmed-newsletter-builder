@@ -1133,3 +1133,31 @@ body {
 .export-terminal__body::-webkit-scrollbar-track { background: #0d1117; }
 .export-terminal__body::-webkit-scrollbar-thumb { background: #30363d; border-radius: 5px; }
 .export-terminal__body::-webkit-scrollbar-thumb:hover { background: #484f58; }
+
+/* ========================================
+   Repeater Block
+   ======================================== */
+.block-repeater__label {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  background: #fdf4ff;
+  border: 1px dashed #d8b4fe;
+  border-radius: 6px 6px 0 0;
+  padding: 6px 12px;
+}
+
+.block-repeater__label code {
+  background: #f3e8ff;
+  color: #7c3aed;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.block-repeater__body {
+  border: 1px dashed #d8b4fe;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  padding: 8px;
+  min-height: 48px;
+}

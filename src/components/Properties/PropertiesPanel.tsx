@@ -10,6 +10,7 @@ import { HeaderProps } from './HeaderProps';
 import { FooterProps } from './FooterProps';
 import { ConditionalProps } from './ConditionalProps';
 import { SmartTableProps } from './SmartTableProps';
+import { RepeaterProps } from './RepeaterProps';
 
 export function PropertiesPanel() {
   const { selectedBlock } = useEditor();
@@ -31,6 +32,7 @@ export function PropertiesPanel() {
         {selectedBlock?.type === 'footer' && <FooterProps block={selectedBlock} />}
         {selectedBlock?.type === 'conditional' && <ConditionalProps block={selectedBlock} />}
         {selectedBlock?.type === 'smart-table' && <SmartTableProps block={selectedBlock} />}
+        {selectedBlock?.type === 'repeater' && <RepeaterProps block={selectedBlock} />}
       </div>
     </div>
   );

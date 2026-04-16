@@ -9,6 +9,7 @@ import { HeaderBlockEditor } from './HeaderBlockEditor';
 import { FooterBlockEditor } from './FooterBlockEditor';
 import { ConditionalBlockEditor } from './ConditionalBlockEditor';
 import { SmartTableBlockEditor } from './SmartTableBlockEditor';
+import { RepeaterBlockEditor } from './RepeaterBlockEditor';
 
 export function BlockRenderer({ block }: { block: Block }) {
   switch (block.type) {
@@ -32,5 +33,7 @@ export function BlockRenderer({ block }: { block: Block }) {
       return <ConditionalBlockEditor block={block} />;
     case 'smart-table':
       return <SmartTableBlockEditor block={block} />;
+    case 'repeater':
+      return <RepeaterBlockEditor block={block} />;
   }
 }
