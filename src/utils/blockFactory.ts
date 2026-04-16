@@ -10,6 +10,7 @@ import type {
   HeaderBlock,
   ImageBlock,
   Newsletter,
+  RepeaterBlock,
   SmartTableBlock,
   SpacerBlock,
   TextBlock,
@@ -131,6 +132,14 @@ export function createBlock(type: BlockType): Block {
         headerBg: '#F5F3FB',
         headerText: '#302AB0',
       } satisfies SmartTableBlock;
+    case 'repeater':
+      return {
+        id: uuid(),
+        type: 'repeater',
+        dataSource: 'items',
+        itemAlias: 'item',
+        children: [],
+      } satisfies RepeaterBlock;
   }
 }
 

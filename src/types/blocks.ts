@@ -11,7 +11,8 @@ export type BlockType =
   | 'footer'
   | 'columns'
   | 'conditional'
-  | 'smart-table';
+  | 'smart-table'
+  | 'repeater';
 
 export type Alignment = 'left' | 'center' | 'right';
 
@@ -142,6 +143,13 @@ export interface SmartTableBlock extends BaseBlock {
   headerText: string;
 }
 
+export interface RepeaterBlock extends BaseBlock {
+  type: 'repeater';
+  dataSource: string;  // e.g. "digest.organisations"
+  itemAlias: string;   // e.g. "org"
+  children: Block[];
+}
+
 export type Block =
   | TextBlock
   | ImageBlock
@@ -152,7 +160,8 @@ export type Block =
   | FooterBlock
   | ColumnsBlock
   | ConditionalBlock
-  | SmartTableBlock;
+  | SmartTableBlock
+  | RepeaterBlock;
 
 export interface Newsletter {
   id: string;
