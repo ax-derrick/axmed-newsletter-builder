@@ -35,7 +35,7 @@ export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): st
       .join('');
     return `
 <tr><td style="padding: 8px 40px;">
-  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
+  <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
     ${headerHtml}
     ${rowsHtml || `<tr><td colspan="${block.columns.length}" style="padding: 16px; text-align: center; color: #999;">(No rows in sample data)</td></tr>`}
   </table>
@@ -58,7 +58,7 @@ export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): st
 
   return `
 <tr><td style="padding: 8px 40px;">
-  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
+  <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse;">
     ${headerHtml}
     ${loopOpen}
     ${rowPlaceholder}

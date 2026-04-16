@@ -160,18 +160,18 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         twoCols(
           [
             createBlock('divider'),
-            text('<p style="color:#040b22;font-size:17px;font-weight:600;">Focus on what matters.</p>'),
+            text('<p style="color:#040b22;font-size:18px;font-weight:600;">Focus on what matters.</p>'),
             text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;">Prioritize features you actually care about.</p>'),
             createBlock('divider'),
-            text('<p style="color:#040b22;font-size:17px;font-weight:600;">Design with intention.</p>'),
+            text('<p style="color:#040b22;font-size:18px;font-weight:600;">Design with intention.</p>'),
             text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;">Build a better experience for everyone.</p>'),
           ],
           [
             createBlock('divider'),
-            text('<p style="color:#040b22;font-size:17px;font-weight:600;">Work smarter together.</p>'),
+            text('<p style="color:#040b22;font-size:18px;font-weight:600;">Work smarter together.</p>'),
             text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;">Improve your daily workflow.</p>'),
             createBlock('divider'),
-            text('<p style="color:#040b22;font-size:17px;font-weight:600;">Move faster.</p>'),
+            text('<p style="color:#040b22;font-size:18px;font-weight:600;">Move faster.</p>'),
             text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;">Shape what we build next, sooner.</p>'),
           ],
         ),
@@ -259,7 +259,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       return wrap('Daily Commercial Digest', [
         // Top accent label (right-aligned, uppercase)
         text(
-          '<p style="color:#667085;font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Daily Commercial Digest</p>',
+          '<p style="color:#667085;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Daily Commercial Digest</p>',
           'right',
         ),
 
@@ -268,7 +268,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
 
         // Intro paragraph
         text(
-          '<p style="font-size:15px;color:#344054;line-height:1.7;">Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, here is your daily order status digest for <strong style="color:#302AB0;"><span data-variable="digest.date" data-default="April 16th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
+          '<p style="font-size:16px;color:#344054;line-height:1.7;">Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, here is your daily order status digest for <strong style="color:#302AB0;"><span data-variable="digest.date" data-default="April 16th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
         ),
 
         // Dashboard link

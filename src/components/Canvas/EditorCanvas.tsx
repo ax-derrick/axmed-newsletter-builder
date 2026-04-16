@@ -1,5 +1,5 @@
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { Input, Button, Tooltip } from 'antd';
+import { Input, Tooltip } from 'antd';
 import { EditOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
@@ -40,14 +40,9 @@ export function EditorCanvas() {
           <Tooltip title="Click to rename">
             <button type="button" className="canvas-title__button" onClick={startEdit}>
               <span className="canvas-title__text">{newsletter.name}</span>
-              <Button
-                type="text"
-                size="small"
-                icon={<EditOutlined />}
-                className="canvas-title__edit-icon"
-                tabIndex={-1}
-                aria-label="Rename"
-              />
+              <span className="canvas-title__edit-icon" aria-hidden="true">
+                <EditOutlined />
+              </span>
             </button>
           </Tooltip>
         )}
