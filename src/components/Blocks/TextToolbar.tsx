@@ -54,10 +54,8 @@ export function TextToolbar({ editor }: { editor: Editor }) {
     if (!editor) return;
     const rerender = () => force((n) => n + 1);
     editor.on('selectionUpdate', rerender);
-    editor.on('transaction', rerender);
     return () => {
       editor.off('selectionUpdate', rerender);
-      editor.off('transaction', rerender);
     };
   }, [editor]);
 

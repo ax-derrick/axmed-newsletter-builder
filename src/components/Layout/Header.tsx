@@ -203,7 +203,7 @@ export default function Header() {
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}
         placement="bottom"
-        height="90vh"
+        size="large"
         title={
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <span>Preview</span>
