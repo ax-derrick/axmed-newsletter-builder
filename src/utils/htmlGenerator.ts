@@ -47,12 +47,12 @@ function emailShell(preheader: string, body: string): string {
 
     @media (prefers-color-scheme: dark) {
       body { background-color: #1a1a2e !important; }
-      .email-container { background-color: #1e1e2e !important; }
+      .email-container { background-color: #1a1a2e !important; box-shadow: none !important; border: none !important; }
       .email-container td { color: #e0e0e0 !important; }
       .email-container h1, .email-container h2, .email-container h3 { color: #ffffff !important; }
       .email-container p { color: #d0d0d0 !important; }
       .email-container a { color: #7b8aff !important; }
-      .email-container .email-footer-card { background-color: #2a2a3e !important; }
+      .email-container .email-footer-card { background-color: #252538 !important; }
     }
   </style>
 </head>

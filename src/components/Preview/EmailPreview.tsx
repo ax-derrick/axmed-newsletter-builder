@@ -32,6 +32,12 @@ function EmailIframe({ html, colorScheme, className }: { html: string; colorSche
     } else {
       // Replace the @media wrapper with unconditional rules so dark styles always apply
       injected = injected.replace(darkBlockRegex, (_match, innerCss: string) => `${innerCss}\n</style>`);
+      // Strip inline background:#ffffff and background-color:#ffffff on the container
+      // so the dark CSS class rule can take effect
+      injected = injected.replace(/background:\s*#fff(?:fff)?/gi, 'background: transparent');
+      injected = injected.replace(/background-color:\s*#fff(?:fff)?/gi, 'background-color: transparent');
+      // Also darken the outer body background
+      injected = injected.replace(/background:\s*#f5f5f5/gi, 'background: #1a1a2e');
     }
 
     doc.open();
