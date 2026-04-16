@@ -58,6 +58,25 @@ export function resolveVariablesInHtml(html: string, data: Record<string, unknow
 }
 
 /**
+ * Rewrite HubL variable tokens to personalization_token() syntax.
+ * - contact.* tokens → personalization_token("contact.X", "default")
+ * - site_settings.* tokens → pass through unchanged
+ * - {% %} block tags → pass through unchanged
+ */
+export function toHubSpotTokens(html: string): string {
+  return html.replace(
+    /\{\{\s*([^}|\s]+)(?:\s*\|\s*default\s*:\s*"([^"]*)")?\s*\}\}/g,
+    (_match, key: string, def?: string) => {
+      if (key.startsWith('site_settings.')) {
+        return def ? `{{ ${key} | default:"${def}" }}` : `{{ ${key} }}`;
+      }
+      const fallback = def ?? '';
+      return `{{ personalization_token("${key}", "${fallback}") }}`;
+    }
+  );
+}
+
+/**
  * Resolve raw HubL/Handlebars-style tags in a plain string (e.g. footer companyName
  * containing "{{ site_settings.company_name }}") against sampleData for preview mode.
  * Supports both `{{ key }}` and `{{ key | default:"fallback" }}` forms.
