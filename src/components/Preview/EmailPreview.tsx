@@ -22,13 +22,10 @@ function EmailIframe({ html, colorScheme, className }: { html: string; colorSche
     const doc = iframe.contentDocument;
     if (!doc) return;
 
-    // Inject a color-scheme override so the dark mode @media query in the email fires
-    let injected = html;
-    if (colorScheme === 'dark') {
-      // Force the iframe's color-scheme so prefers-color-scheme: dark matches
-      const darkOverride = `<style>:root { color-scheme: dark; }</style>`;
-      injected = html.replace('</head>', `${darkOverride}</head>`);
-    }
+    // Force the iframe's color-scheme so prefers-color-scheme media query
+    // matches our toggle — not the user's OS preference.
+    const schemeOverride = `<style>:root { color-scheme: ${colorScheme} only; }</style>`;
+    const injected = html.replace('</head>', `${schemeOverride}</head>`);
 
     doc.open();
     doc.write(injected);
