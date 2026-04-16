@@ -28,5 +28,17 @@ export const DEFAULT_SAMPLE_DATA: Record<string, unknown> = {
     company_postal_code: 'EC1A 1BB',
     company_country: 'United Kingdom',
   },
+  org: {
+    name: 'Kaduna State Health Supplies Management Agency (KADHSMA)',
+    id: '409',
+    orders: [
+      { id: 'O-20250929000125', lastBids: '0', status: 'under_quotation', ready: '7 / 8', percentReady: '87.5%', days: '198d' },
+      { id: 'O-20260106000182', lastBids: '2', status: 'sourcing', ready: '11 / 15', percentReady: '73.3%', days: '99d' },
+    ],
+  },
+  digest: {
+    date: 'April 16th 2026, 6:00:36 am',
+    monthName: 'April',
+  },
   unsubscribe_link: 'https://axmed.com/unsubscribe?token=sample',
 };

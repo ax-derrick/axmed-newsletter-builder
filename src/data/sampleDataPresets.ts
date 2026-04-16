@@ -102,4 +102,38 @@ export const SAMPLE_DATA_PRESETS: SampleDataPreset[] = [
       },
     },
   },
+  {
+    id: 'commercial-ops',
+    name: 'Commercial Ops (digest)',
+    description: 'Order pipeline data for daily digest emails',
+    data: {
+      contact: {
+        firstname: 'Operations',
+        lastname: 'Team',
+        email: 'ops@axmed.com',
+        company: 'Axmed',
+        product_type: 'internal',
+        region: 'Global',
+        products: [],
+      },
+      org: {
+        name: 'Kaduna State Health Supplies Management Agency (KADHSMA)',
+        id: '409',
+        orders: [
+          { id: 'O-20250929000125', lastBids: '0', status: 'under_quotation', ready: '7 / 8', percentReady: '87.5%', days: '198d' },
+          { id: 'O-20260106000182', lastBids: '2', status: 'sourcing', ready: '11 / 15', percentReady: '73.3%', days: '99d' },
+          { id: 'O-20251117000151', lastBids: '0', status: 'under_quotation', ready: '40 / 152', percentReady: '26.3%', days: '145d' },
+        ],
+      },
+      digest: {
+        date: 'April 16th 2026, 6:00:36 am',
+        monthName: 'April',
+      },
+      site_settings: {
+        company_name: 'Axmed',
+        company_city: 'London',
+        company_state: 'UK',
+      },
+    },
+  },
 ];

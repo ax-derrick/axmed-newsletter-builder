@@ -236,13 +236,13 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
   {
     id: 'commercial-digest',
     name: 'Daily Commercial Digest',
-    description: 'Order status digest grouped by organisation.',
+    description: 'Order status digest grouped by organisation with pipeline table.',
     category: 'Newsletter',
     build: () => {
-      const digestTable: SmartTableBlock = {
+      const ordersTable: SmartTableBlock = {
         id: uuid(),
         type: 'smart-table',
-        dataSource: 'digest.orders',
+        dataSource: 'org.orders',
         itemAlias: 'order',
         columns: [
           { id: uuid(), header: 'Order', variable: 'order.id' },
@@ -257,25 +257,59 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       };
 
       return wrap('Daily Commercial Digest', [
+        // Top accent label (right-aligned, uppercase)
         text(
           '<p style="color:#667085;font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Daily Commercial Digest</p>',
           'right',
         ),
+
+        // Divider
         createBlock('divider'),
+
+        // Intro paragraph
         text(
-          '<p style="font-size:15px;color:#344054;line-height:1.7;">Here is your daily order status digest for <strong style="color:#302AB0;"><span data-variable="digest.date" data-default="April 15th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
+          '<p style="font-size:15px;color:#344054;line-height:1.7;">Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, here is your daily order status digest for <strong style="color:#302AB0;"><span data-variable="digest.date" data-default="April 16th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
         ),
+
+        // Dashboard link
+        text(
+          '<p style="font-size:14px;color:#344054;line-height:1.6;">For a full picture of order status, fulfilment timelines, and supplier activity, visit the <a href="https://app.axmed.com/dashboard/commercial" style="color:#302AB0;font-weight:600;text-decoration:none;">Commercial Operations Dashboard →</a></p>',
+        ),
+
         createBlock('spacer'),
+
+        // Organisation header card
         text(
-          '<h2 style="font-size:18px;font-weight:700;color:#1D2939;margin:0 0 4px 0;"><span data-variable="org.name" data-default="Organisation name" class="variable-pill">Org name</span> <span style="color:#98A2B3;font-weight:400;font-size:13px;">#<span data-variable="org.id" data-default="000" class="variable-pill">ID</span></span></h2>',
+          '<div style="background:#F8FAFF;border-radius:8px;padding:16px 20px;margin-bottom:8px;">'
+          + '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+          + '<td style="vertical-align:middle;">'
+          + '<span style="font-size:16px;font-weight:700;color:#1D2939;"><span data-variable="org.name" data-default="Organisation name" class="variable-pill">Org name</span></span><br>'
+          + '<span style="font-size:12px;color:#98A2B3;">ID #<span data-variable="org.id" data-default="000" class="variable-pill">ID</span></span>'
+          + '</td>'
+          + '<td style="text-align:right;vertical-align:middle;">'
+          + '<span style="font-size:12px;color:#667085;font-weight:600;"><span data-variable="org.orderCount" data-default="3" class="variable-pill">3</span> orders</span>&nbsp;&nbsp;'
+          + '<span style="color:#EF4444;font-weight:700;">●&thinsp;<span data-variable="org.overdue" data-default="0" class="variable-pill">0</span></span>&nbsp;'
+          + '<span style="color:#F79009;font-weight:700;">●&thinsp;<span data-variable="org.atRisk" data-default="1" class="variable-pill">1</span></span>&nbsp;'
+          + '<span style="color:#12B76A;font-weight:700;">●&thinsp;<span data-variable="org.onTrack" data-default="2" class="variable-pill">2</span></span>'
+          + '</td>'
+          + '</tr></table>'
+          + '</div>',
         ),
-        text(
-          '<p style="font-size:12px;color:#667085;"><strong><span data-variable="org.orderCount" data-default="1" class="variable-pill">1</span> orders</strong> &nbsp; <span style="color:#EF4444;font-weight:700;">● <span data-variable="org.overdue" data-default="0" class="variable-pill">0</span></span> &nbsp; <span style="color:#F79009;font-weight:700;">● <span data-variable="org.atRisk" data-default="0" class="variable-pill">0</span></span> &nbsp; <span style="color:#12B76A;font-weight:700;">● <span data-variable="org.onTrack" data-default="1" class="variable-pill">1</span></span></p>',
-        ),
-        digestTable,
+
+        // Orders table
+        ordersTable,
+
         createBlock('spacer'),
-        text('<p style="font-size:13px;color:#667085;">Repeat the organisation block above for each org in your digest. Each section takes a <strong>smart table</strong> so rows render dynamically from <code>digest.orders</code>.</p>'),
-        { ...createBlock('button'), text: 'View full dashboard', align: 'left' } as Block,
+
+        // Color legend
+        text(
+          '<div style="background:#F9FAFB;border-radius:6px;padding:12px 16px;font-size:12px;color:#667085;line-height:1.8;">'
+          + '<strong style="color:#344054;">Status legend</strong><br>'
+          + '<span style="color:#EF4444;font-weight:700;">●</span> Overdue — order has exceeded its expected delivery window<br>'
+          + '<span style="color:#F79009;font-weight:700;">●</span> At risk — approaching deadline with incomplete fulfilment<br>'
+          + '<span style="color:#12B76A;font-weight:700;">●</span> On track — progressing within expected timelines'
+          + '</div>',
+        ),
       ]);
     },
   },
