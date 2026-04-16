@@ -8,6 +8,7 @@ import {
   ColumnHeightOutlined,
   BranchesOutlined,
   TableOutlined,
+  RetweetOutlined,
 } from '@ant-design/icons';
 import { PaletteItem } from './PaletteItem';
 
@@ -47,6 +48,7 @@ export function BlockPalette() {
               <div className="palette__grid">
                 <PaletteItem blockType="conditional" icon={<BranchesOutlined />} label="If/Else" />
                 <PaletteItem blockType="smart-table" icon={<TableOutlined />} label="Smart Table" />
+                <PaletteItem blockType="repeater" icon={<RetweetOutlined />} label="Repeater" />
               </div>
             ),
           },
