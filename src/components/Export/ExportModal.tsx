@@ -49,6 +49,7 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
   const html = useMemo(() => generateEmailHtml(newsletter, syntax), [newsletter, syntax]);
   const highlighted = useMemo(() => highlightHtml(html), [html]);
   const lines = useMemo(() => html.split('\n').length, [html]);
+  const sizeKB = useMemo(() => new Blob([html]).size / 1024, [html]);
 
   async function copy() {
     await navigator.clipboard.writeText(html);
@@ -98,6 +99,12 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
             dangerouslySetInnerHTML={{ __html: highlighted }}
           />
         </pre>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontSize: 12 }}>
+          <span style={{ color: sizeKB > 80 ? '#ef4444' : '#999' }}>
+            {sizeKB.toFixed(1)} KB {sizeKB > 80 ? '⚠️ Gmail may clip emails over 102KB' : ''}
+          </span>
+          <span style={{ color: '#999' }}>Target: under 80 KB</span>
+        </div>
       </div>
     </Modal>
   );
