@@ -22,10 +22,17 @@ function EmailIframe({ html, colorScheme, className }: { html: string; colorSche
     const doc = iframe.contentDocument;
     if (!doc) return;
 
-    // Force the iframe's color-scheme so prefers-color-scheme media query
-    // matches our toggle — not the user's OS preference.
-    const schemeOverride = `<style>:root { color-scheme: ${colorScheme} only; }</style>`;
-    const injected = html.replace('</head>', `${schemeOverride}</head>`);
+    // prefers-color-scheme always follows OS — we can't override it via CSS.
+    // Instead: strip the dark-mode @media block for light, or unwrap it for dark.
+    const darkBlockRegex = /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{([\s\S]*?)\}\s*\n?\s*<\/style>/;
+    let injected = html;
+    if (colorScheme === 'light') {
+      // Remove the entire dark mode @media block so it never applies
+      injected = injected.replace(darkBlockRegex, '</style>');
+    } else {
+      // Replace the @media wrapper with unconditional rules so dark styles always apply
+      injected = injected.replace(darkBlockRegex, (_match, innerCss: string) => `${innerCss}\n</style>`);
+    }
 
     doc.open();
     doc.write(injected);
