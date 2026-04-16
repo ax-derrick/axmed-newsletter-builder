@@ -1,8 +1,11 @@
-import { Modal, Button, Radio, message } from 'antd';
+import { Modal, Button, Segmented, message, Alert } from 'antd';
 import { useState, useMemo } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { generateEmailHtml } from '../../utils/htmlGenerator';
-import type { TemplateSyntax } from '../../utils/blockRenderers/variablePills';
+import { toHubSpot, toSendGrid } from '../../utils/exportTransformers';
+import { scanExportWarnings } from '../../utils/exportWarnings';
+
+type ExportTab = 'standalone' | 'hubspot' | 'sendgrid';
 
 interface ExportModalProps {
   open: boolean;
@@ -10,10 +13,7 @@ interface ExportModalProps {
 }
 
 function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function highlightHtml(html: string): string {
@@ -45,11 +45,32 @@ function highlightHtml(html: string): string {
 
 export function ExportModal({ open, onClose }: ExportModalProps) {
   const { newsletter } = useEditor();
-  const [syntax, setSyntax] = useState<TemplateSyntax>('hubl');
-  const html = useMemo(() => generateEmailHtml(newsletter, syntax), [newsletter, syntax]);
+  const [tab, setTab] = useState<ExportTab>('standalone');
+
+  const standaloneHubl = useMemo(
+    () => generateEmailHtml(newsletter, 'hubl'),
+    [newsletter],
+  );
+  const standaloneHb = useMemo(
+    () => generateEmailHtml(newsletter, 'handlebars'),
+    [newsletter],
+  );
+
+  const outputs = useMemo(() => ({
+    standalone: standaloneHubl,
+    hubspot: toHubSpot(standaloneHubl),
+    sendgrid: toSendGrid(standaloneHb),
+  }), [standaloneHubl, standaloneHb]);
+
+  const html = outputs[tab];
   const highlighted = useMemo(() => highlightHtml(html), [html]);
   const lines = useMemo(() => html.split('\n').length, [html]);
   const sizeKB = useMemo(() => new Blob([html]).size / 1024, [html]);
+
+  const warnings = useMemo(
+    () => (tab !== 'standalone' ? scanExportWarnings(newsletter.blocks) : []),
+    [newsletter.blocks, tab],
+  );
 
   async function copy() {
     await navigator.clipboard.writeText(html);
@@ -78,11 +99,24 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
       ]}
     >
       <div style={{ marginBottom: 12 }}>
-        <Radio.Group value={syntax} onChange={(e) => setSyntax(e.target.value)}>
-          <Radio.Button value="hubl">HubSpot (HubL)</Radio.Button>
-          <Radio.Button value="handlebars">SendGrid (Handlebars)</Radio.Button>
-        </Radio.Group>
+        <Segmented
+          value={tab}
+          onChange={(v) => setTab(v as ExportTab)}
+          options={[
+            { label: 'Standalone', value: 'standalone' },
+            { label: 'HubSpot', value: 'hubspot' },
+            { label: 'SendGrid', value: 'sendgrid' },
+          ]}
+        />
       </div>
+
+      {warnings.length > 0 && (
+        <div style={{ marginBottom: 12, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {warnings.map((w, i) => (
+            <Alert key={i} type="warning" showIcon message={w.message} style={{ fontSize: 13 }} />
+          ))}
+        </div>
+      )}
 
       <div className="export-terminal">
         <div className="export-terminal__titlebar">
