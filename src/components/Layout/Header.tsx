@@ -50,6 +50,7 @@ export default function Header() {
   const [dataOpen, setDataOpen] = useState(false);
   const [saveTemplateOpen, setSaveTemplateOpen] = useState(false);
   const [previewViewport, setPreviewViewport] = useState<'desktop' | 'mobile'>('desktop');
+  const [previewColorScheme, setPreviewColorScheme] = useState<'light' | 'dark'>('light');
 
   const { lastSavedAt } = useAutosave(newsletter);
 
@@ -207,14 +208,24 @@ export default function Header() {
         title={
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <span>Preview</span>
-            <Segmented
-              value={previewViewport}
-              onChange={(v) => setPreviewViewport(v as 'desktop' | 'mobile')}
-              options={[
-                { value: 'desktop', label: 'Desktop', icon: <DesktopOutlined /> },
-                { value: 'mobile', label: 'Mobile', icon: <MobileOutlined /> },
-              ]}
-            />
+            <Space size="middle">
+              <Segmented
+                value={previewViewport}
+                onChange={(v) => setPreviewViewport(v as 'desktop' | 'mobile')}
+                options={[
+                  { value: 'desktop', label: 'Desktop', icon: <DesktopOutlined /> },
+                  { value: 'mobile', label: 'Mobile', icon: <MobileOutlined /> },
+                ]}
+              />
+              <Segmented
+                value={previewColorScheme}
+                onChange={(v) => setPreviewColorScheme(v as 'light' | 'dark')}
+                options={[
+                  { value: 'light', label: '☀️ Light' },
+                  { value: 'dark', label: '🌙 Dark' },
+                ]}
+              />
+            </Space>
           </div>
         }
         styles={{
@@ -227,7 +238,7 @@ export default function Header() {
           },
         }}
       >
-        <EmailPreview viewport={previewViewport} />
+        <EmailPreview viewport={previewViewport} colorScheme={previewColorScheme} />
       </Drawer>
       {loadOpen && (
         <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
