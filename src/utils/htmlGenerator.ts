@@ -11,6 +11,8 @@ function emailShell(preheader: string, body: string): string {
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
   <title>Email</title>
   <!--[if mso]>
   <style type="text/css">body, table, td, a { font-family: Arial, sans-serif !important; }</style>
@@ -42,11 +44,22 @@ function emailShell(preheader: string, body: string): string {
       h2 { font-size: 20px !important; line-height: 1.25 !important; }
       h3 { font-size: 18px !important; }
     }
+
+    @media (prefers-color-scheme: dark) {
+      body { background-color: #1a1a2e !important; }
+      .email-container { background-color: #1e1e2e !important; }
+      .email-container td { color: #e0e0e0 !important; }
+      .email-container h1, .email-container h2, .email-container h3 { color: #ffffff !important; }
+      .email-container p { color: #d0d0d0 !important; }
+      .email-container a { color: #7b8aff !important; }
+      .email-container .email-footer-card { background-color: #2a2a3e !important; }
+    }
   </style>
 </head>
 <body style="margin: 0; padding: 0; background: #f5f5f5;">
   <div style="display: none; max-height: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: transparent;">
     ${preheader}
+    ${'&zwnj;&nbsp;'.repeat(80)}
   </div>
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background: #f5f5f5;">
     <tr>

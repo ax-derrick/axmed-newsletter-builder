@@ -29,7 +29,7 @@ export function renderFooter(block: FooterBlock, ctx: RenderContext): string {
   return `
 <tr>
   <td style="padding: 24px 0 0 0;">
-    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background: #f5f5f7; border-radius: 24px 24px 0 0;">
+    <table role="presentation" class="email-footer-card" width="100%" border="0" cellpadding="0" cellspacing="0" style="background: #f5f5f7; border-radius: 24px 24px 0 0;">
       <tr>
         <td style="padding: 44px 40px; font-family: Inter, Helvetica, Arial, sans-serif; color: #4a4f5f;">
           <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
