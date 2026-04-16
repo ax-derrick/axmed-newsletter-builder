@@ -35,7 +35,7 @@ function emailShell(preheader: string, body: string): string {
 
     a { text-decoration: underline; color: #302AB0; }
 
-    @media only screen and (max-width: 720px) {
+    @media only screen and (max-width: 620px) {
       .email-container { width: 100% !important; max-width: 100% !important; border-radius: 0 !important; }
       .email-col { display: block !important; max-width: 100% !important; width: 100% !important; }
       .email-stack td { padding-left: 20px !important; padding-right: 20px !important; }
@@ -64,7 +64,7 @@ function emailShell(preheader: string, body: string): string {
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background: #f5f5f5;">
     <tr>
       <td align="center" style="padding: 24px 12px;">
-        <table role="presentation" class="email-container email-stack" cellspacing="0" cellpadding="0" border="0" width="700" style="max-width: 700px; background: #ffffff; border-radius: 8px;">
+        <table role="presentation" class="email-container email-stack" cellspacing="0" cellpadding="0" border="0" width="600" style="width: 100%; max-width: 600px; table-layout: fixed; background: #ffffff; border-radius: 8px;">
           ${body}
         </table>
       </td>
