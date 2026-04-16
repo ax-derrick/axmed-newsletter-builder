@@ -10,6 +10,7 @@ import { renderFooter } from './footerRenderer';
 import { renderColumns } from './columnsRenderer';
 import { renderConditional } from './conditionalRenderer';
 import { renderSmartTable } from './smartTableRenderer';
+import { renderRepeater } from './repeaterRenderer';
 
 export interface RenderContext {
   mode: 'email' | 'preview';
@@ -30,6 +31,7 @@ export function renderBlock(block: Block, ctx: RenderContext): string {
     case 'columns': return renderColumns(block, ctx);
     case 'conditional': return renderConditional(block, ctx);
     case 'smart-table': return renderSmartTable(block, ctx);
+    case 'repeater': return renderRepeater(block, ctx);
   }
 }
 
