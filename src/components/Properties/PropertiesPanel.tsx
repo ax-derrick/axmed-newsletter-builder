@@ -15,6 +15,7 @@ import { RepeaterProps } from './RepeaterProps';
 import { HtmlProps } from './HtmlProps';
 import { UnresolvedVariables } from './UnresolvedVariables';
 import { AccessibilityPanel } from './AccessibilityPanel';
+import { StyleFields } from './StyleFields';
 
 export function PropertiesPanel() {
   const { selectedBlock } = useEditor();
@@ -48,6 +49,7 @@ export function PropertiesPanel() {
         {selectedBlock?.type === 'smart-table' && <SmartTableProps block={selectedBlock} />}
         {selectedBlock?.type === 'repeater' && <RepeaterProps block={selectedBlock} />}
         {selectedBlock?.type === 'html' && <HtmlProps block={selectedBlock} />}
+        {selectedBlock && <StyleFields block={selectedBlock} />}
       </div>
     </div>
   );
