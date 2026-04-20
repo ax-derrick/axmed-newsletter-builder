@@ -185,6 +185,10 @@ export interface Newsletter {
   version: number;
   createdAt: string;
   updatedAt: string;
+  /** True for a newly-created newsletter that the user hasn't touched yet.
+   *  Cleared by any edit action. When true, the canvas shows the EmptyCanvas
+   *  start screen instead of the block list. */
+  isFresh?: boolean;
 }
 
 export const NEWSLETTER_VERSION = 1;

@@ -72,12 +72,13 @@ describe('createBlock', () => {
 });
 
 describe('createNewsletter', () => {
-  it('creates a newsletter with header and footer', () => {
+  it('creates a newsletter with header and footer, marked as fresh', () => {
     const newsletter = createNewsletter();
     expect(newsletter.id).toMatch(/^[0-9a-f-]{36}$/);
     expect(newsletter.version).toBe(1);
     expect(newsletter.blocks).toHaveLength(2);
     expect(newsletter.blocks[0].type).toBe('header');
     expect(newsletter.blocks[1].type).toBe('footer');
+    expect(newsletter.isFresh).toBe(true);
   });
 });

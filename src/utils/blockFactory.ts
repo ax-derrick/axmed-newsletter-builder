@@ -165,5 +165,6 @@ export function createNewsletter(): Newsletter {
     version: NEWSLETTER_VERSION,
     createdAt: now,
     updatedAt: now,
+    isFresh: true,
   };
 }

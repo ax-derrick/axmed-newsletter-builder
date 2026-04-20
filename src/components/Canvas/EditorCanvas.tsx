@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { CanvasBlock } from './CanvasBlock';
 import { AppendZone } from './AppendZone';
+import { EmptyCanvas } from './EmptyCanvas';
 
 export function EditorCanvas() {
   const { newsletter, selectBlock, setName } = useEditor();
@@ -19,6 +20,14 @@ export function EditorCanvas() {
     const v = tempName.trim();
     if (v) setName(v);
     setEditing(false);
+  }
+
+  if (newsletter.isFresh) {
+    return (
+      <div className="editor-canvas" onClick={() => selectBlock(null)}>
+        <EmptyCanvas />
+      </div>
+    );
   }
 
   return (

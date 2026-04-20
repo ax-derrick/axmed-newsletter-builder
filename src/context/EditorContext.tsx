@@ -42,7 +42,7 @@ type Action =
 const HISTORY_CAP = 50;
 
 function touch(n: Newsletter): Newsletter {
-  return { ...n, updatedAt: new Date().toISOString() };
+  return { ...n, updatedAt: new Date().toISOString(), isFresh: false };
 }
 
 function pushHistory(state: State, next: Newsletter): State {
