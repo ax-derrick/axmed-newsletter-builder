@@ -12,6 +12,7 @@ import { FooterProps } from './FooterProps';
 import { ConditionalProps } from './ConditionalProps';
 import { SmartTableProps } from './SmartTableProps';
 import { RepeaterProps } from './RepeaterProps';
+import { HtmlProps } from './HtmlProps';
 import { UnresolvedVariables } from './UnresolvedVariables';
 import { AccessibilityPanel } from './AccessibilityPanel';
 
@@ -46,6 +47,7 @@ export function PropertiesPanel() {
         {selectedBlock?.type === 'conditional' && <ConditionalProps block={selectedBlock} />}
         {selectedBlock?.type === 'smart-table' && <SmartTableProps block={selectedBlock} />}
         {selectedBlock?.type === 'repeater' && <RepeaterProps block={selectedBlock} />}
+        {selectedBlock?.type === 'html' && <HtmlProps block={selectedBlock} />}
       </div>
     </div>
   );

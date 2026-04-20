@@ -11,6 +11,7 @@ import { renderColumns } from './columnsRenderer';
 import { renderConditional } from './conditionalRenderer';
 import { renderSmartTable } from './smartTableRenderer';
 import { renderRepeater } from './repeaterRenderer';
+import { renderHtml } from './htmlRenderer';
 
 export interface RenderContext {
   mode: 'email' | 'preview';
@@ -32,6 +33,7 @@ export function renderBlock(block: Block, ctx: RenderContext): string {
     case 'conditional': return renderConditional(block, ctx);
     case 'smart-table': return renderSmartTable(block, ctx);
     case 'repeater': return renderRepeater(block, ctx);
+    case 'html': return renderHtml(block);
   }
 }
 

@@ -9,3 +9,4 @@ export { HeaderBlockEditor } from './HeaderBlockEditor';
 export { FooterBlockEditor } from './FooterBlockEditor';
 export { ConditionalBlockEditor } from './ConditionalBlockEditor';
 export { SmartTableBlockEditor } from './SmartTableBlockEditor';
+export { HtmlBlockEditor } from './HtmlBlockEditor';

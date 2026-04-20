@@ -1,4 +1,4 @@
-import { Form, Input, Slider, Radio } from 'antd';
+import { Form, Input, Slider, Radio, InputNumber, Switch } from 'antd';
 import type { ImageBlock } from '../../types/blocks';
 import { useEditor } from '../../context/EditorContext';
 import { PRESET_IMAGES } from '../../data/presetImages';
@@ -41,6 +41,31 @@ export function ImageProps({ block }: { block: ImageBlock }) {
         </Radio.Group>
       </Form.Item>
       <Form.Item label="Link URL (optional)"><Input value={block.linkUrl ?? ''} onChange={(e) => set({ linkUrl: e.target.value })} /></Form.Item>
+      <Form.Item label="Cap image height" help="Prevents tall images from pushing content down.">
+        <Switch
+          checked={typeof block.maxHeight === 'number' && block.maxHeight > 0}
+          onChange={(on) => set({ maxHeight: on ? 240 : undefined })}
+        />
+      </Form.Item>
+      {typeof block.maxHeight === 'number' && block.maxHeight > 0 && (
+        <>
+          <Form.Item label={`Max height: ${block.maxHeight}px`}>
+            <InputNumber
+              min={60}
+              max={800}
+              step={20}
+              value={block.maxHeight}
+              onChange={(v) => set({ maxHeight: v ?? 240 })}
+            />
+          </Form.Item>
+          <Form.Item label="Fit">
+            <Radio.Group value={block.fit ?? 'cover'} onChange={(e) => set({ fit: e.target.value })}>
+              <Radio.Button value="cover">Crop (fill)</Radio.Button>
+              <Radio.Button value="contain">Fit (letterbox)</Radio.Button>
+            </Radio.Group>
+          </Form.Item>
+        </>
+      )}
     </Form>
   );
 }

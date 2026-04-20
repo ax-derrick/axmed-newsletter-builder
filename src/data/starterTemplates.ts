@@ -21,6 +21,10 @@ function text(html: string, align: 'left' | 'center' | 'right' = 'left'): Block 
   return { id: uuid(), type: 'text', content: html, align };
 }
 
+function html(content: string, label?: string): Block {
+  return { id: uuid(), type: 'html', content, label };
+}
+
 // Hero / article images for the Weekly Digest editorial layout — sourced from the preset catalog.
 const HERO_IMAGE = preset('medicine-access');
 const ARTICLE_IMAGE_1 = preset('nurse-lifenet');
@@ -87,7 +91,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
     build: () =>
       wrap('Axmed Weekly', [
         // === SECTION 1: Dark green hero wrapper with yellow nav, hero image, and featured cards ===
-        text(
+        html(
           '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#022c06;margin-top:-8px;">'
           // Yellow nav strip
           + '<tr><td align="center" bgcolor="#fff30c" style="background-color:#fff30c;padding:10px 46px;">'
@@ -139,10 +143,11 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           + '</tr></table>'
           + '</td></tr>'
           + '</table>',
+          'Hero cards',
         ),
 
         // === SECTION 2: Cream "Weekly Highlight" section with inner white cards ===
-        text(
+        html(
           '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f3ee" style="background-color:#f5f3ee;">'
           // Heading
           + '<tr><td style="padding:24px 20px 20px;">'
@@ -175,10 +180,11 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           + '</td></tr></table>'
           + '</td></tr>'
           + '</table>',
+          'Weekly Highlight',
         ),
 
         // === SECTION 3: Cream "Top Headlines" section with 3-column grid ===
-        text(
+        html(
           '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f3ee" style="background-color:#f5f3ee;">'
           // Heading
           + '<tr><td style="padding:0 20px 20px;">'
@@ -214,6 +220,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           + '</tr></table>'
           + '</td></tr>'
           + '</table>',
+          'Top Headlines',
         ),
       ]),
   },

@@ -8,6 +8,7 @@ import type {
   DividerBlock,
   FooterBlock,
   HeaderBlock,
+  HtmlBlock,
   ImageBlock,
   Newsletter,
   RepeaterBlock,
@@ -140,6 +141,13 @@ export function createBlock(type: BlockType): Block {
         itemAlias: 'item',
         children: [],
       } satisfies RepeaterBlock;
+    case 'html':
+      return {
+        id: uuid(),
+        type: 'html',
+        content: '<!-- Paste raw HTML here -->',
+        label: 'HTML',
+      } satisfies HtmlBlock;
   }
 }
 

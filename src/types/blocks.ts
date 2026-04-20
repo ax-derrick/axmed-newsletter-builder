@@ -12,7 +12,8 @@ export type BlockType =
   | 'columns'
   | 'conditional'
   | 'smart-table'
-  | 'repeater';
+  | 'repeater'
+  | 'html';
 
 export type Alignment = 'left' | 'center' | 'right';
 
@@ -154,6 +155,12 @@ export interface RepeaterBlock extends BaseBlock {
   children: Block[];
 }
 
+export interface HtmlBlock extends BaseBlock {
+  type: 'html';
+  content: string; // Raw email HTML, rendered as-is in canvas/preview/export
+  label?: string;  // Optional user-friendly label shown as a small tag on the canvas block
+}
+
 export type Block =
   | TextBlock
   | ImageBlock
@@ -165,7 +172,8 @@ export type Block =
   | ColumnsBlock
   | ConditionalBlock
   | SmartTableBlock
-  | RepeaterBlock;
+  | RepeaterBlock
+  | HtmlBlock;
 
 export interface Newsletter {
   id: string;
