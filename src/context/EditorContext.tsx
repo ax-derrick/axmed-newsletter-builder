@@ -20,6 +20,7 @@ interface State {
 
 type Action =
   | { type: 'SET_NAME'; name: string }
+  | { type: 'SET_SUBJECT'; subject: string }
   | { type: 'SET_PREHEADER'; preheader: string }
   | { type: 'SET_SAMPLE_DATA'; sampleData: Record<string, unknown> }
   | { type: 'ADD_BLOCK'; block: Block; location: BlockLocation }
@@ -55,6 +56,8 @@ function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'SET_NAME':
       return pushHistory(state, touch({ ...state.newsletter, name: action.name }));
+    case 'SET_SUBJECT':
+      return pushHistory(state, touch({ ...state.newsletter, subject: action.subject }));
     case 'SET_PREHEADER':
       return pushHistory(state, touch({ ...state.newsletter, preheader: action.preheader }));
     case 'SET_SAMPLE_DATA':
@@ -136,6 +139,7 @@ interface EditorContextValue {
   canUndo: boolean;
   canRedo: boolean;
   setName: (name: string) => void;
+  setSubject: (s: string) => void;
   setPreheader: (p: string) => void;
   setSampleData: (data: Record<string, unknown>) => void;
   addBlock: (type: BlockType, location?: BlockLocation) => void;
@@ -181,6 +185,7 @@ export function EditorProvider({
     canUndo: state.historyIndex > 0,
     canRedo: state.historyIndex < state.history.length - 1,
     setName: useCallback((name: string) => dispatch({ type: 'SET_NAME', name }), []),
+    setSubject: useCallback((subject: string) => dispatch({ type: 'SET_SUBJECT', subject }), []),
     setPreheader: useCallback(
       (preheader: string) => dispatch({ type: 'SET_PREHEADER', preheader }),
       []

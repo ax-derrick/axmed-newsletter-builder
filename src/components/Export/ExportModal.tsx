@@ -1,4 +1,5 @@
-import { Modal, Button, Segmented, message, Alert } from 'antd';
+import { Modal, Button, Segmented, message, Alert, Tooltip } from 'antd';
+import { CopyOutlined } from '@ant-design/icons';
 import { useState, useMemo } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { generateEmailHtml } from '../../utils/htmlGenerator';
@@ -68,8 +69,14 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
   const sizeKB = useMemo(() => new Blob([html]).size / 1024, [html]);
 
   const warnings = useMemo(
-    () => (tab !== 'standalone' ? scanExportWarnings(newsletter.blocks) : []),
-    [newsletter.blocks, tab],
+    () =>
+      tab !== 'standalone'
+        ? scanExportWarnings(newsletter.blocks, {
+            subject: newsletter.subject,
+            preheader: newsletter.preheader,
+          })
+        : [],
+    [newsletter.blocks, newsletter.subject, newsletter.preheader, tab],
   );
 
   async function copy() {
@@ -109,6 +116,45 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
           ]}
         />
       </div>
+
+      {(newsletter.subject || newsletter.preheader) && (
+        <div style={{ marginBottom: 12, padding: '10px 12px', background: '#fafafa', border: '1px solid #eee', borderRadius: 6, fontSize: 13 }}>
+          {newsletter.subject && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: newsletter.preheader ? 6 : 0 }}>
+              <span style={{ color: '#999', minWidth: 70 }}>Subject:</span>
+              <span style={{ flex: 1, color: '#040b22' }}>{newsletter.subject}</span>
+              <Tooltip title="Copy subject">
+                <Button
+                  size="small"
+                  type="text"
+                  icon={<CopyOutlined />}
+                  onClick={() => {
+                    navigator.clipboard.writeText(newsletter.subject);
+                    message.success('Subject copied');
+                  }}
+                />
+              </Tooltip>
+            </div>
+          )}
+          {newsletter.preheader && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ color: '#999', minWidth: 70 }}>Preheader:</span>
+              <span style={{ flex: 1, color: '#040b22' }}>{newsletter.preheader}</span>
+              <Tooltip title="Copy preheader">
+                <Button
+                  size="small"
+                  type="text"
+                  icon={<CopyOutlined />}
+                  onClick={() => {
+                    navigator.clipboard.writeText(newsletter.preheader);
+                    message.success('Preheader copied');
+                  }}
+                />
+              </Tooltip>
+            </div>
+          )}
+        </div>
+      )}
 
       {warnings.length > 0 && (
         <div style={{ marginBottom: 12, display: 'flex', flexDirection: 'column', gap: 6 }}>

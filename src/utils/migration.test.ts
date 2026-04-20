@@ -33,6 +33,7 @@ describe('migrateNewsletter', () => {
     const newFormat: Newsletter = {
       id: 'new-id',
       name: 'New Email',
+      subject: 'Sub',
       preheader: 'x',
       blocks: [],
       sampleData: {},
@@ -41,6 +42,21 @@ describe('migrateNewsletter', () => {
       updatedAt: 'now',
     };
     expect(migrateNewsletter(newFormat)).toEqual(newFormat);
+  });
+
+  it('adds subject field to older newsletters missing it', () => {
+    const missingSubject = {
+      id: 'x',
+      name: 'X',
+      preheader: '',
+      blocks: [],
+      sampleData: {},
+      version: 1,
+      createdAt: 'now',
+      updatedAt: 'now',
+    } as unknown as Newsletter;
+    const migrated = migrateNewsletter(missingSubject);
+    expect(migrated.subject).toBe('');
   });
 
   it('converts old format into block-based format', () => {

@@ -1,4 +1,4 @@
-import type { SmartTableBlock } from '../../types/blocks';
+import type { SmartTableBlock, SmartTableColumn } from '../../types/blocks';
 import type { RenderContext } from './index';
 
 function resolvePath(path: string, data: Record<string, unknown>): string {

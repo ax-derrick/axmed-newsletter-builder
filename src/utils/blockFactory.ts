@@ -148,6 +148,7 @@ export function createNewsletter(): Newsletter {
   return {
     id: uuid(),
     name: 'Untitled Email',
+    subject: '',
     preheader: '',
     blocks: [createBlock('header'), createBlock('footer')],
     sampleData: {},

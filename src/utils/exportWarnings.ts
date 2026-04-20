@@ -1,10 +1,12 @@
-import type { Block } from '../types/blocks';
+import type { Block, Newsletter } from '../types/blocks';
 
 export interface ExportWarning {
   blockId: string;
   severity: 'warning' | 'info';
   message: string;
 }
+
+const RAW_TOKEN_REGEX = /\{\{\s*([^}|\s]+)(?:\s*\|\s*default\s*:\s*"([^"]*)")?\s*\}\}/g;
 
 const PILL_REGEX = /<span\b([^>]*?\bclass="[^"]*\bvariable-pill\b[^"]*"[^>]*?)>[^<]*<\/span>/g;
 
@@ -58,8 +60,30 @@ function scanBlock(block: Block, warnings: ExportWarning[]): void {
   }
 }
 
-export function scanExportWarnings(blocks: Block[]): ExportWarning[] {
+function scanRawString(field: string, label: string, warnings: ExportWarning[]): void {
+  let match: RegExpExecArray | null;
+  RAW_TOKEN_REGEX.lastIndex = 0;
+  while ((match = RAW_TOKEN_REGEX.exec(field)) !== null) {
+    const key = match[1];
+    const def = match[2];
+    if (key.startsWith('site_settings.')) continue;
+    if (!def) {
+      warnings.push({
+        blockId: `__${label}__`,
+        severity: 'warning',
+        message: `${label} uses \`${key}\` without a fallback — it will send blank if unset`,
+      });
+    }
+  }
+}
+
+export function scanExportWarnings(
+  blocks: Block[],
+  newsletter?: Pick<Newsletter, 'subject' | 'preheader'>,
+): ExportWarning[] {
   const warnings: ExportWarning[] = [];
   blocks.forEach((block) => scanBlock(block, warnings));
+  if (newsletter?.subject) scanRawString(newsletter.subject, 'Subject', warnings);
+  if (newsletter?.preheader) scanRawString(newsletter.preheader, 'Preheader', warnings);
   return warnings;
 }

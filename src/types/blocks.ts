@@ -166,6 +166,7 @@ export type Block =
 export interface Newsletter {
   id: string;
   name: string;
+  subject: string;
   preheader: string;
   blocks: Block[];
   sampleData: Record<string, unknown>;

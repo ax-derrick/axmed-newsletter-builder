@@ -32,7 +32,10 @@ function makeText(content: string, align: TextBlock['align'] = 'left'): TextBloc
 
 export function migrateNewsletter(input: Newsletter): Newsletter {
   if (!isLegacy(input)) {
-    return input;
+    return {
+      ...input,
+      subject: input.subject ?? '',
+    };
   }
   const legacy = input as unknown as LegacyNewsletter;
   const blocks: Block[] = [createBlock('header')];
@@ -58,6 +61,7 @@ export function migrateNewsletter(input: Newsletter): Newsletter {
   return {
     id: legacy.id,
     name: legacy.name,
+    subject: '',
     preheader: legacy.preheader,
     blocks,
     sampleData: {},

@@ -1,4 +1,4 @@
-import type { Newsletter, Block, ColumnsBlock, SmartTableBlock } from '../types/blocks';
+import type { Newsletter, Block, ColumnsBlock, SmartTableBlock, RepeaterBlock } from '../types/blocks';
 import { createBlock, createNewsletter } from '../utils/blockFactory';
 import { v4 as uuid } from 'uuid';
 
@@ -278,26 +278,33 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
 
         createBlock('spacer'),
 
-        // Organisation header card
-        text(
-          '<div style="background:#F8FAFF;border-radius:8px;padding:16px 20px;margin-bottom:8px;">'
-          + '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-          + '<td style="vertical-align:middle;">'
-          + '<span style="font-size:16px;font-weight:700;color:#1D2939;"><span data-variable="org.name" data-default="Organisation name" class="variable-pill">Org name</span></span><br>'
-          + '<span style="font-size:12px;color:#98A2B3;">ID #<span data-variable="org.id" data-default="000" class="variable-pill">ID</span></span>'
-          + '</td>'
-          + '<td style="text-align:right;vertical-align:middle;">'
-          + '<span style="font-size:12px;color:#667085;font-weight:600;"><span data-variable="org.orderCount" data-default="3" class="variable-pill">3</span> orders</span>&nbsp;&nbsp;'
-          + '<span style="color:#EF4444;font-weight:700;">●&thinsp;<span data-variable="org.overdue" data-default="0" class="variable-pill">0</span></span>&nbsp;'
-          + '<span style="color:#F79009;font-weight:700;">●&thinsp;<span data-variable="org.atRisk" data-default="1" class="variable-pill">1</span></span>&nbsp;'
-          + '<span style="color:#12B76A;font-weight:700;">●&thinsp;<span data-variable="org.onTrack" data-default="2" class="variable-pill">2</span></span>'
-          + '</td>'
-          + '</tr></table>'
-          + '</div>',
-        ),
-
-        // Orders table
-        ordersTable,
+        // Per-org repeating section — header card + orders table
+        {
+          id: uuid(),
+          type: 'repeater',
+          dataSource: 'digest.organisations',
+          itemAlias: 'org',
+          children: [
+            text(
+              '<div style="background:#F8FAFF;border-radius:8px;padding:16px 20px;margin-bottom:8px;">'
+              + '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+              + '<td style="vertical-align:middle;">'
+              + '<span style="font-size:16px;font-weight:700;color:#1D2939;"><span data-variable="org.name" data-default="Organisation name" class="variable-pill">Org name</span></span><br>'
+              + '<span style="font-size:12px;color:#98A2B3;">ID #<span data-variable="org.id" data-default="000" class="variable-pill">ID</span></span>'
+              + '</td>'
+              + '<td style="text-align:right;vertical-align:middle;">'
+              + '<span style="font-size:12px;color:#667085;font-weight:600;"><span data-variable="org.orderCount" data-default="3" class="variable-pill">3</span> orders</span>&nbsp;&nbsp;'
+              + '<span style="color:#EF4444;font-weight:700;">●&thinsp;<span data-variable="org.overdue" data-default="0" class="variable-pill">0</span></span>&nbsp;'
+              + '<span style="color:#F79009;font-weight:700;">●&thinsp;<span data-variable="org.atRisk" data-default="1" class="variable-pill">1</span></span>&nbsp;'
+              + '<span style="color:#12B76A;font-weight:700;">●&thinsp;<span data-variable="org.onTrack" data-default="2" class="variable-pill">2</span></span>'
+              + '</td>'
+              + '</tr></table>'
+              + '</div>',
+            ),
+            ordersTable,
+            createBlock('spacer'),
+          ],
+        } satisfies RepeaterBlock,
 
         createBlock('spacer'),
 

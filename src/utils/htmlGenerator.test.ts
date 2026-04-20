@@ -6,6 +6,7 @@ function sample(): Newsletter {
   return {
     id: 'n1',
     name: 'Test',
+    subject: 'Test',
     preheader: 'Peek',
     blocks: [
       { id: 'h', type: 'header', logoUrl: 'logo.png', logoWidth: 120, logoAlt: 'A', align: 'left' },
