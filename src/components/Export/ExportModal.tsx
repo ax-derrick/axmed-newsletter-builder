@@ -1,12 +1,13 @@
-import { Modal, Button, Segmented, message, Alert, Tooltip } from 'antd';
+import { Modal, Button, Segmented, Select, message, Alert, Tooltip } from 'antd';
 import { CopyOutlined } from '@ant-design/icons';
 import { useState, useMemo } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { generateEmailHtml } from '../../utils/htmlGenerator';
 import { toHubSpot, toSendGrid } from '../../utils/exportTransformers';
 import { scanExportWarnings } from '../../utils/exportWarnings';
+import { buildAgentPrompt, type AgentPlatform } from '../../utils/agentPromptBuilder';
 
-type ExportTab = 'standalone' | 'hubspot' | 'sendgrid';
+type ExportTab = 'standalone' | 'hubspot' | 'sendgrid' | 'agent';
 
 interface ExportModalProps {
   open: boolean;
@@ -47,6 +48,7 @@ function highlightHtml(html: string): string {
 export function ExportModal({ open, onClose }: ExportModalProps) {
   const { newsletter } = useEditor();
   const [tab, setTab] = useState<ExportTab>('standalone');
+  const [agentPlatform, setAgentPlatform] = useState<AgentPlatform>('hubspot');
 
   const standaloneHubl = useMemo(
     () => generateEmailHtml(newsletter, 'hubl'),
@@ -57,11 +59,19 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
     [newsletter],
   );
 
-  const outputs = useMemo(() => ({
-    standalone: standaloneHubl,
-    hubspot: toHubSpot(standaloneHubl),
-    sendgrid: toSendGrid(standaloneHb),
-  }), [standaloneHubl, standaloneHb]);
+  const outputs = useMemo(() => {
+    const hubspotHtml = toHubSpot(standaloneHubl);
+    const sendgridHtml = toSendGrid(standaloneHb);
+    return {
+      standalone: standaloneHubl,
+      hubspot: hubspotHtml,
+      sendgrid: sendgridHtml,
+      agent: buildAgentPrompt(
+        agentPlatform === 'hubspot' ? hubspotHtml : sendgridHtml,
+        agentPlatform,
+      ),
+    };
+  }, [standaloneHubl, standaloneHb, agentPlatform]);
 
   const html = outputs[tab];
   const highlighted = useMemo(() => highlightHtml(html), [html]);
@@ -85,11 +95,14 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
   }
 
   function download() {
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const isAgent = tab === 'agent';
+    const mime = isAgent ? 'text/markdown;charset=utf-8' : 'text/html;charset=utf-8';
+    const ext = isAgent ? 'md' : 'html';
+    const blob = new Blob([html], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${newsletter.name || 'email'}.html`;
+    a.download = `${newsletter.name || 'email'}.${ext}`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -100,10 +113,30 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
       onCancel={onClose}
       title="Export HTML"
       width={820}
-      footer={[
-        <Button key="copy" onClick={copy}>Copy</Button>,
-        <Button key="download" type="primary" onClick={download}>Download .html</Button>,
-      ]}
+      footer={
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>
+            {tab === 'agent' && (
+              <Select
+                size="middle"
+                value={agentPlatform}
+                onChange={(v) => setAgentPlatform(v as AgentPlatform)}
+                style={{ width: 180 }}
+                options={[
+                  { label: 'Target: HubSpot', value: 'hubspot' },
+                  { label: 'Target: SendGrid', value: 'sendgrid' },
+                ]}
+              />
+            )}
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <Button onClick={copy}>Copy</Button>
+            <Button type="primary" onClick={download}>
+              Download .{tab === 'agent' ? 'md' : 'html'}
+            </Button>
+          </div>
+        </div>
+      }
     >
       <div style={{ marginBottom: 12 }}>
         <Segmented
@@ -113,9 +146,46 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
             { label: 'Standalone', value: 'standalone' },
             { label: 'HubSpot', value: 'hubspot' },
             { label: 'SendGrid', value: 'sendgrid' },
+            { label: '🤖 AI Agent', value: 'agent' },
           ]}
         />
       </div>
+
+      {tab === 'hubspot' && (
+        <Alert
+          type="info"
+          showIcon
+          style={{ marginBottom: 12, fontSize: 12 }}
+          message="Paste this into a HubSpot Module"
+          description={
+            <span>
+              HubSpot → Marketing → Email → Design Manager → <strong>New Custom Module</strong>.
+              Don't paste into a full template — module fragments don't include <code>standard_header_includes</code>.
+              Custom variables like <code>tender.*</code> and <code>digest.*</code> must be declared as Module fields or pre-rendered server-side.
+            </span>
+          }
+        />
+      )}
+
+      {tab === 'standalone' && (
+        <Alert
+          type="info"
+          showIcon
+          style={{ marginBottom: 12, fontSize: 12 }}
+          message="For browser preview or other platforms"
+          description="This is the full HTML document with <head>, fonts, and <style> blocks. Most email clients strip these — use the HubSpot or SendGrid tab for production sends."
+        />
+      )}
+
+      {tab === 'agent' && (
+        <Alert
+          type="success"
+          showIcon
+          style={{ marginBottom: 12, fontSize: 12 }}
+          message="Paste into Cursor, Claude Code, or any AI coding agent"
+          description="This output includes both a ready-made prompt and the exported HTML. The agent will guide you through creating HubSpot module fields (or SendGrid dynamic template data) for all custom variables."
+        />
+      )}
 
       {(newsletter.subject || newsletter.preheader) && (
         <div style={{ marginBottom: 12, padding: '10px 12px', background: '#fafafa', border: '1px solid #eee', borderRadius: 6, fontSize: 13 }}>
