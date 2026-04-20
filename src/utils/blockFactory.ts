@@ -37,6 +37,8 @@ export function createBlock(type: BlockType): Block {
         alt: '',
         width: 100,
         align: 'center',
+        maxHeight: 240,
+        fit: 'cover',
       } satisfies ImageBlock;
     case 'button':
       return {
