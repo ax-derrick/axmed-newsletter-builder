@@ -44,6 +44,10 @@ export interface ImageBlock extends BaseBlock {
   width: number; // percentage (1–100)
   align: Alignment;
   linkUrl?: string;
+  /** Optional maximum height in px. Tall images clip to this height. */
+  maxHeight?: number;
+  /** How the image fills the container when maxHeight is set. Defaults to 'cover'. */
+  fit?: 'cover' | 'contain';
 }
 
 export interface ButtonBlock extends BaseBlock {

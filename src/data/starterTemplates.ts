@@ -1,4 +1,4 @@
-import type { Newsletter, Block, ColumnsBlock, SmartTableBlock, RepeaterBlock } from '../types/blocks';
+import type { Newsletter, Block, SmartTableBlock, RepeaterBlock } from '../types/blocks';
 import { createBlock, createNewsletter } from '../utils/blockFactory';
 import { PRESET_IMAGES } from './presetImages';
 import { v4 as uuid } from 'uuid';
@@ -19,35 +19,6 @@ export interface StarterTemplate {
 
 function text(html: string, align: 'left' | 'center' | 'right' = 'left'): Block {
   return { id: uuid(), type: 'text', content: html, align };
-}
-
-function image(src: string, alt = '', width = 100, align: 'left' | 'center' | 'right' = 'center'): Block {
-  return { id: uuid(), type: 'image', src, alt, width, align };
-}
-
-function twoCols(left: Block[], right: Block[], gap = 48): ColumnsBlock {
-  return {
-    id: uuid(),
-    type: 'columns',
-    gap,
-    columns: [
-      { id: uuid(), width: 50, children: left },
-      { id: uuid(), width: 50, children: right },
-    ],
-  };
-}
-
-function threeCols(a: Block[], b: Block[], c: Block[], gap = 16): ColumnsBlock {
-  return {
-    id: uuid(),
-    type: 'columns',
-    gap,
-    columns: [
-      { id: uuid(), width: 33, children: a },
-      { id: uuid(), width: 33, children: b },
-      { id: uuid(), width: 34, children: c },
-    ],
-  };
 }
 
 // Hero / article images for the Weekly Digest editorial layout — sourced from the preset catalog.
