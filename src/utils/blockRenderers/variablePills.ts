@@ -58,17 +58,59 @@ export function resolveVariablesInHtml(html: string, data: Record<string, unknow
 }
 
 /**
+ * HubSpot-native tokens that HubL understands directly without needing
+ * personalization_token(). These must pass through as bare {{ X }}.
+ * Source: https://developers.hubspot.com/docs/cms/hubl/variables
+ */
+const HUBSPOT_NATIVE_TOKENS = new Set([
+  'unsubscribe_link',
+  'hs_content_name',
+  'email_body_padding',
+  'email_body_background_color',
+  'email_subscription_section',
+  'hubspot_unsubscribe_section',
+  'hubspot_subscription_section',
+  'hubspot_view_as_webpage_link',
+  'hs_manage_preferences_link',
+  'hs_unsubscribe_link',
+  'language_switcher',
+  'standard_header_includes',
+  'standard_footer_includes',
+  'content.subject',
+  'content.from_name',
+  'content.reply_to',
+  'content.absolute_url',
+  'content.physical_mailing_address',
+  'content.created',
+  'content.publish_date',
+]);
+
+function isHubSpotNativeNamespace(key: string): boolean {
+  if (HUBSPOT_NATIVE_TOKENS.has(key)) return true;
+  // Namespaces HubL resolves directly
+  return (
+    key.startsWith('site_settings.') ||
+    key.startsWith('hs_') ||
+    key.startsWith('content.') ||
+    key.startsWith('module.') ||
+    key.startsWith('request_') ||
+    key.startsWith('local_dt')
+  );
+}
+
+/**
  * Rewrite HubL variable tokens to personalization_token() syntax.
- * - contact.* tokens → personalization_token("contact.X", "default")
- * - site_settings.* tokens → pass through unchanged
+ * - HubSpot-native tokens (unsubscribe_link, site_settings.*, hs_*, content.*, module.*)
+ *   pass through unchanged (but switch `|default:"x"` → `|default("x")` for HubL compliance)
+ * - All other tokens → personalization_token("key", "default")
  * - {% %} block tags → pass through unchanged
  */
 export function toHubSpotTokens(html: string): string {
   return html.replace(
     /\{\{\s*([^}|\s]+)(?:\s*\|\s*default\s*:\s*"([^"]*)")?\s*\}\}/g,
     (_match, key: string, def?: string) => {
-      if (key.startsWith('site_settings.')) {
-        return def ? `{{ ${key} | default:"${def}" }}` : `{{ ${key} }}`;
+      if (isHubSpotNativeNamespace(key)) {
+        return def ? `{{ ${key}|default("${def}") }}` : `{{ ${key} }}`;
       }
       const fallback = def ?? '';
       return `{{ personalization_token("${key}", "${fallback}") }}`;

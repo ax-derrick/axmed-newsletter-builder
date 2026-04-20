@@ -44,6 +44,31 @@ describe('toHubSpotTokens', () => {
     expect(toHubSpotTokens(input)).toBe('{{ site_settings.company_name }}');
   });
 
+  it('passes through unsubscribe_link unchanged', () => {
+    const input = '{{ unsubscribe_link }}';
+    expect(toHubSpotTokens(input)).toBe('{{ unsubscribe_link }}');
+  });
+
+  it('passes through hubspot_unsubscribe_section', () => {
+    const input = '{{ hubspot_unsubscribe_section }}';
+    expect(toHubSpotTokens(input)).toBe('{{ hubspot_unsubscribe_section }}');
+  });
+
+  it('passes through standard_header_includes', () => {
+    const input = '{{ standard_header_includes }}';
+    expect(toHubSpotTokens(input)).toBe('{{ standard_header_includes }}');
+  });
+
+  it('passes through content.* and module.* tokens', () => {
+    expect(toHubSpotTokens('{{ content.subject }}')).toBe('{{ content.subject }}');
+    expect(toHubSpotTokens('{{ module.headline }}')).toBe('{{ module.headline }}');
+  });
+
+  it('converts legacy pipe-default syntax to HubL parentheses form on native tokens', () => {
+    const input = '{{ site_settings.company_name | default:"Acme" }}';
+    expect(toHubSpotTokens(input)).toBe('{{ site_settings.company_name|default("Acme") }}');
+  });
+
   it('passes through for/endfor loop tags', () => {
     const input = '{% for org in digest.organisations %}{% endfor %}';
     expect(toHubSpotTokens(input)).toBe('{% for org in digest.organisations %}{% endfor %}');
