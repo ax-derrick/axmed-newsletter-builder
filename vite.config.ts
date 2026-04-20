@@ -10,14 +10,35 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          if (id.includes('node_modules')) {
-            if (id.includes('@tiptap') || id.includes('prosemirror')) return 'vendor-tiptap';
-            if (id.includes('antd') || id.includes('@ant-design')) return 'vendor-antd';
-            if (id.includes('@dnd-kit')) return 'vendor-dnd';
-            if (id.includes('juice') || id.includes('cheerio') || id.includes('parse5')) return 'vendor-juice';
-            if (id.includes('react') || id.includes('scheduler')) return 'vendor-react';
-            return 'vendor';
+          if (!id.includes('node_modules')) return;
+
+          // Keep juice + its parsing deps separate — only pulled by ExportModal (lazy)
+          if (
+            id.includes('/juice/') ||
+            id.includes('/cheerio/') ||
+            id.includes('/parse5/') ||
+            id.includes('/css-select/') ||
+            id.includes('/css-what/') ||
+            id.includes('/domhandler/') ||
+            id.includes('/domutils/') ||
+            id.includes('/htmlparser2/') ||
+            id.includes('/domelementtype/') ||
+            id.includes('/entities/') ||
+            id.includes('/mensch/') ||
+            id.includes('/slick/') ||
+            id.includes('/web-resource-inliner/')
+          ) {
+            return 'vendor-juice';
           }
+
+          // Keep tiptap + prosemirror together — always loaded (used in canvas)
+          if (id.includes('/@tiptap/') || id.includes('/prosemirror-')) {
+            return 'vendor-tiptap';
+          }
+
+          // Everything else (antd + rc-* + dayjs + react + dnd-kit + misc) in one
+          // vendor chunk to avoid temporal-dead-zone errors from split deps.
+          return 'vendor';
         },
       },
     },
