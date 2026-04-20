@@ -11,8 +11,8 @@ function emailShell(preheader: string, body: string): string {
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="supported-color-schemes" content="light dark" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
   <title>Email</title>
   <!--[if mso]>
   <style type="text/css">body, table, td, a { font-family: Arial, sans-serif !important; }</style>
@@ -45,15 +45,9 @@ function emailShell(preheader: string, body: string): string {
       h3 { font-size: 18px !important; }
     }
 
-    @media (prefers-color-scheme: dark) {
-      body { background-color: #1a1a2e !important; }
-      .email-container { background-color: #1a1a2e !important; box-shadow: none !important; border: none !important; }
-      .email-container td { color: #e0e0e0 !important; }
-      .email-container h1, .email-container h2, .email-container h3 { color: #ffffff !important; }
-      .email-container p { color: #d0d0d0 !important; }
-      .email-container a { color: #7b8aff !important; }
-      .email-container .email-footer-card { background-color: #252538 !important; }
-    }
+    /* Force light rendering in clients that honor color-scheme (Apple Mail, iOS Mail).
+       Other clients (Gmail mobile, Outlook.com) apply their own transforms regardless. */
+    :root { color-scheme: light; supported-color-schemes: light; }
   </style>
 </head>
 <body style="margin: 0; padding: 0; background: #f5f5f5;">
