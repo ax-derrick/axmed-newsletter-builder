@@ -74,3 +74,41 @@ describe('renderBlocks', () => {
     expect(dividerIdx).toBeGreaterThan(spacerIdx);
   });
 });
+
+describe('block.style applied by renderers', () => {
+  it('applies backgroundColor and padding to a text block td', () => {
+    const block: Block = {
+      id: 't1',
+      type: 'text',
+      content: '<p>Hi</p>',
+      align: 'left',
+      style: { backgroundColor: '#022c06', paddingTop: 20, paddingBottom: 20 },
+    };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('background-color:#022c06');
+    expect(html).toContain('padding:20px 0px 20px 0px');
+  });
+
+  it('applies backgroundColor, borderRadius, padding to a columns wrapper', () => {
+    const block: Block = {
+      id: 'c1',
+      type: 'columns',
+      gap: 12,
+      columns: [
+        { id: 'col1', width: 100, children: [] },
+      ],
+      style: { backgroundColor: '#f5f3ee', borderRadius: 8, paddingLeft: 20, paddingRight: 20 },
+    };
+    const html = renderBlock(block, ctx);
+    expect(html).toContain('background-color:#f5f3ee');
+    expect(html).toContain('border-radius:8px');
+    expect(html).toContain('padding:0px 20px 0px 20px');
+  });
+
+  it('does not emit a style block when no block.style is set', () => {
+    const block: Block = { id: 'd', type: 'divider', color: '#000', thickness: 1 };
+    const html = renderBlock(block, ctx);
+    expect(html).not.toContain('background-color:');
+    expect(html).not.toContain('border-radius:');
+  });
+});

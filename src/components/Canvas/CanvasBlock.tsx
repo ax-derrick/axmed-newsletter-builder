@@ -2,7 +2,7 @@ import { Button, Tooltip } from 'antd';
 import { DeleteOutlined, CopyOutlined, HolderOutlined } from '@ant-design/icons';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { MouseEvent } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import type { Block } from '../../types/blocks';
 import { useEditor } from '../../context/EditorContext';
 import { BlockRenderer } from '../Blocks/BlockRenderer';
@@ -27,6 +27,20 @@ export function CanvasBlock({ block }: { block: Block }) {
     e.stopPropagation();
     selectBlock(block.id);
   };
+
+  // WYSIWYG — reflect block.style visually on the canvas via an inner wrapper so it doesn't
+  // interfere with selection borders, drag handles, or toolbars.
+  const contentStyle: CSSProperties = {};
+  const s = block.style;
+  if (s) {
+    if (s.backgroundColor) contentStyle.backgroundColor = s.backgroundColor;
+    if (s.borderRadius != null) contentStyle.borderRadius = s.borderRadius;
+    if (s.paddingTop != null) contentStyle.paddingTop = s.paddingTop;
+    if (s.paddingBottom != null) contentStyle.paddingBottom = s.paddingBottom;
+    if (s.paddingLeft != null) contentStyle.paddingLeft = s.paddingLeft;
+    if (s.paddingRight != null) contentStyle.paddingRight = s.paddingRight;
+  }
+  const hasCustomStyle = Object.keys(contentStyle).length > 0;
 
   return (
     <div
@@ -56,7 +70,13 @@ export function CanvasBlock({ block }: { block: Block }) {
             onClick={(e) => { e.stopPropagation(); deleteBlock(block.id); }} />
         </Tooltip>
       </div>
-      <BlockRenderer block={block} />
+      {hasCustomStyle ? (
+        <div style={contentStyle}>
+          <BlockRenderer block={block} />
+        </div>
+      ) : (
+        <BlockRenderer block={block} />
+      )}
     </div>
   );
 }

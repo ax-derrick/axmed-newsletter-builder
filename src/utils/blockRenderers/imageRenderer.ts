@@ -1,4 +1,5 @@
 import type { ImageBlock } from '../../types/blocks';
+import { styleCss } from './styleAttrs';
 
 export function renderImage(block: ImageBlock): string {
   const hasCap = typeof block.maxHeight === 'number' && block.maxHeight > 0;
@@ -18,9 +19,12 @@ export function renderImage(block: ImageBlock): string {
     ? `<a href="${block.linkUrl}" style="text-decoration: none;">${inner}</a>`
     : inner;
 
+  const defaultStyle = `padding: 8px 40px; font-family: Inter, Arial, sans-serif;`;
+  const customStyle = styleCss(block);
+
   return `
 <tr>
-  <td align="${block.align}" style="padding: 8px 40px; font-family: Inter, Arial, sans-serif;">
+  <td align="${block.align}" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
     ${linked}
   </td>
 </tr>`;

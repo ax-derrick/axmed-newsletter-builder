@@ -1,6 +1,7 @@
 import type { FooterBlock } from '../../types/blocks';
 import type { RenderContext } from './index';
 import { resolveTemplateString } from './variablePills';
+import { styleCss } from './styleAttrs';
 
 export function renderFooter(block: FooterBlock, ctx: RenderContext): string {
   const resolve = (s: string) => (ctx.mode === 'preview' ? resolveTemplateString(s, ctx.sampleData) : s);
@@ -26,9 +27,11 @@ export function renderFooter(block: FooterBlock, ctx: RenderContext): string {
     .filter(Boolean)
     .join(' · ');
 
+  const defaultStyle = `padding: 32px 40px 24px; border-top: 1px solid #e8e8e8; font-family: Inter, Helvetica, Arial, sans-serif; color: #4a4f5f;`;
+  const customStyle = styleCss(block);
   return `
 <tr>
-  <td style="padding: 32px 40px 24px; border-top: 1px solid #e8e8e8; font-family: Inter, Helvetica, Arial, sans-serif; color: #4a4f5f;">
+  <td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
     <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
       <tr>
         <td align="left" style="vertical-align:middle;">

@@ -1,5 +1,6 @@
 import type { ColumnsBlock } from '../../types/blocks';
 import { renderBlocks, type RenderContext } from './index';
+import { styleCss } from './styleAttrs';
 
 export function renderColumns(block: ColumnsBlock, ctx: RenderContext): string {
   const totalWidth = 560; // 600 container - 40 total padding
@@ -23,9 +24,11 @@ export function renderColumns(block: ColumnsBlock, ctx: RenderContext): string {
     })
     .join('\n');
 
+  const defaultStyle = `padding: 8px 20px;`;
+  const customStyle = styleCss(block);
   return `
 <tr>
-  <td style="padding: 8px 20px;">
+  <td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
     ${columnHtml}
     <!--[if mso]></td></tr></table><![endif]-->
   </td>

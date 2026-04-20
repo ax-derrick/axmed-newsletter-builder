@@ -1,5 +1,6 @@
 import type { SmartTableBlock, SmartTableColumn } from '../../types/blocks';
 import type { RenderContext } from './index';
+import { styleCss } from './styleAttrs';
 
 function resolvePath(path: string, data: Record<string, unknown>): string {
   const parts = path.split('.');
@@ -39,8 +40,10 @@ export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): st
         return `<tr>${block.columns.map(c => renderCell(resolvePath(c.variable, scoped), undefined, colWidthStyle(c, totalCols))).join('')}</tr>`;
       })
       .join('');
+    const defaultStylePreview = `padding: 8px 40px;`;
+    const customStylePreview = styleCss(block);
     return `
-<tr><td style="padding: 8px 40px;">
+<tr><td style="${defaultStylePreview}${customStylePreview ? ';' + customStylePreview : ''}">
   <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse; table-layout: fixed;">
     ${headerHtml}
     ${rowsHtml || `<tr><td colspan="${block.columns.length}" style="padding: 16px; text-align: center; color: #999;">(No rows in sample data)</td></tr>`}
@@ -62,8 +65,10 @@ export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): st
     : `{{#each ${block.dataSource.split('.').pop() ?? block.dataSource}}}`;
   const loopClose = ctx.syntax === 'hubl' ? '{% endfor %}' : '{{/each}}';
 
+  const defaultStyle = `padding: 8px 40px;`;
+  const customStyle = styleCss(block);
   return `
-<tr><td style="padding: 8px 40px;">
+<tr><td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
   <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse; table-layout: fixed;">
     ${headerHtml}
     ${loopOpen}
