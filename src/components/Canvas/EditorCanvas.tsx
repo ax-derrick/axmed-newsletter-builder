@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { CanvasBlock } from './CanvasBlock';
 import { AppendZone } from './AppendZone';
-import { SendTestFab } from './SendTestFab';
 
 export function EditorCanvas() {
   const { newsletter, selectBlock, setName } = useEditor();
@@ -58,7 +57,6 @@ export function EditorCanvas() {
         </SortableContext>
         <AppendZone parentId={null} />
       </div>
-      <SendTestFab />
     </div>
   );
 }

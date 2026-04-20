@@ -30,11 +30,41 @@ function makeText(content: string, align: TextBlock['align'] = 'left'): TextBloc
   return { id: uuid(), type: 'text', content, align };
 }
 
+function applyImageDefaults(blocks: Block[]): Block[] {
+  return blocks.map((b) => {
+    if (b.type === 'image') {
+      return {
+        ...b,
+        maxHeight: b.maxHeight ?? 240,
+        fit: b.fit ?? 'cover',
+      };
+    }
+    if (b.type === 'columns') {
+      return {
+        ...b,
+        columns: b.columns.map((c) => ({ ...c, children: applyImageDefaults(c.children) })),
+      };
+    }
+    if (b.type === 'conditional') {
+      return {
+        ...b,
+        branches: b.branches.map((br) => ({ ...br, blocks: applyImageDefaults(br.blocks) })),
+        elseBlocks: applyImageDefaults(b.elseBlocks),
+      };
+    }
+    if (b.type === 'repeater') {
+      return { ...b, children: applyImageDefaults(b.children) };
+    }
+    return b;
+  });
+}
+
 export function migrateNewsletter(input: Newsletter): Newsletter {
   if (!isLegacy(input)) {
     return {
       ...input,
       subject: input.subject ?? '',
+      blocks: applyImageDefaults(input.blocks),
     };
   }
   const legacy = input as unknown as LegacyNewsletter;

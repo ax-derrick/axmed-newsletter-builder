@@ -195,7 +195,7 @@ export default function Header() {
               A
             </div>
             <Title level={4} style={{ margin: 0, color: 'var(--color-primary)' }}>
-              Newsletter Builder
+              Email Builder
             </Title>
           </div>
           <div style={{ width: 1, height: 24, background: 'var(--color-border)' }} />

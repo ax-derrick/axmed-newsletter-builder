@@ -124,13 +124,13 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         ),
         // Big editorial headline
         textBlockStyled(
-          '<h1 style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:40px;font-weight:700;line-height:1.1;letter-spacing:-1.2px;">This week in pharmaceutical supply chains.</h1>',
+          '<h1 style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-1.2px;">This week in pharmaceutical supply chains.</h1>',
           { paddingTop: 0, paddingBottom: 20, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
         // Intro paragraph
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#4a4f5f;font-size:17px;line-height:1.6;">Tender volumes in East Africa are at a three-year high, WHO prequalification just cleared 12 new SKUs, and Nigeria\'s regulator has redrawn the bar for quality assurance. Here\'s what moved, and why it matters.</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#4a4f5f;font-size:18px;line-height:1.6;">Tender volumes in East Africa are at a three-year high, WHO prequalification just cleared 12 new SKUs, and Nigeria\'s regulator has redrawn the bar for quality assurance. Here\'s what moved, and why it matters.</p>',
           { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
@@ -145,7 +145,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           'left',
         ),
         textBlockStyled(
-          '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-0.5px;">East African tender volumes hit a three-year high</h2>',
+          '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-0.5px;">East African tender volumes hit a three-year high</h2>',
           { paddingTop: 0, paddingBottom: 10, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
@@ -156,7 +156,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         ),
         imageBlock(HERO_IMAGE, 'East Africa tender activity', 100, 'center', { paddingTop: 0, paddingBottom: 16, paddingLeft: 40, paddingRight: 40 }),
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:17px;line-height:1.7;">Public and faith-based buyers across Kenya, Uganda, Tanzania and Rwanda posted a combined <strong>1,240 tenders</strong> in Q1 — up 38% year-over-year. What\'s driving it, and what suppliers need to prepare for next quarter.</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:18px;line-height:1.7;">Public and faith-based buyers across Kenya, Uganda, Tanzania and Rwanda posted a combined <strong>1,240 tenders</strong> in Q1 — up 38% year-over-year. What\'s driving it, and what suppliers need to prepare for next quarter.</p>',
           { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
@@ -220,17 +220,17 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         textBlockStyled(
           '<div style="padding:16px 0;border-top:1px solid #e5e7eb;">'
           + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:12px;font-weight:500;">Albert Ndlovu &nbsp;·&nbsp; 3 min read</p>'
-          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:17px;font-weight:600;line-height:1.35;">Axmed expands to Francophone West Africa</p>'
+          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:18px;font-weight:600;line-height:1.35;">Axmed expands to Francophone West Africa</p>'
           + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
           + '</div>'
           + '<div style="padding:16px 0;border-top:1px solid #e5e7eb;">'
           + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:12px;font-weight:500;">James Okafor &nbsp;·&nbsp; 2 min read</p>'
-          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:17px;font-weight:600;line-height:1.35;">New supplier dashboard released this week</p>'
+          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:18px;font-weight:600;line-height:1.35;">New supplier dashboard released this week</p>'
           + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
           + '</div>'
           + '<div style="padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">'
           + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:12px;font-weight:500;">Sarah Chen &nbsp;·&nbsp; 7 min read</p>'
-          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:17px;font-weight:600;line-height:1.35;">Interview: cold chain challenges in 2026</p>'
+          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:18px;font-weight:600;line-height:1.35;">Interview: cold chain challenges in 2026</p>'
           + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
           + '</div>',
           { paddingTop: 0, paddingBottom: 32, paddingLeft: 40, paddingRight: 40 },
