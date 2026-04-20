@@ -13,6 +13,7 @@ import {
   UndoOutlined,
   RedoOutlined,
   DeleteOutlined,
+  AppstoreOutlined,
 } from '@ant-design/icons';
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
@@ -128,8 +129,6 @@ export default function Header() {
         { key: 'load', icon: <FolderOpenOutlined />, label: 'Load draft…' },
         { key: 'save', icon: <SaveOutlined />, label: shortcutLabel('Save draft', '⌘S') },
         { type: 'divider' },
-        { key: 'save-template', icon: <BookOutlined />, label: 'Save as template…' },
-        { type: 'divider' },
         { key: 'export', icon: <DownloadOutlined />, label: 'Export HTML…' },
         { type: 'divider' },
         { key: 'clear-draft', icon: <DeleteOutlined />, label: 'Clear draft…', danger: true },
@@ -141,6 +140,14 @@ export default function Header() {
       children: [
         { key: 'undo', icon: <UndoOutlined />, label: shortcutLabel('Undo', '⌘Z'), disabled: !canUndo },
         { key: 'redo', icon: <RedoOutlined />, label: shortcutLabel('Redo', '⌘⇧Z'), disabled: !canRedo },
+      ],
+    },
+    {
+      key: 'templates',
+      label: 'Templates',
+      children: [
+        { key: 'browse-templates', icon: <AppstoreOutlined />, label: 'Browse templates…' },
+        { key: 'save-template', icon: <BookOutlined />, label: 'Save current as template…' },
       ],
     },
     {
@@ -158,6 +165,7 @@ export default function Header() {
       case 'new': return handleNew();
       case 'load': return setLoadOpen(true);
       case 'save': return handleSave();
+      case 'browse-templates': return setTemplateOpen(true);
       case 'save-template': return setSaveTemplateOpen(true);
       case 'export': return setExportOpen(true);
       case 'clear-draft': return handleClearDraft();
@@ -213,7 +221,8 @@ export default function Header() {
             selectable={false}
             items={menuItems}
             onClick={onMenuClick}
-            style={{ border: 'none', minWidth: 240, background: 'transparent' }}
+            disabledOverflow
+            style={{ border: 'none', minWidth: 360, background: 'transparent' }}
           />
         </Space>
 
@@ -238,7 +247,6 @@ export default function Header() {
             open
             onClose={() => setPreviewOpen(false)}
             placement="bottom"
-            size="large"
             title={
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                 <span>Preview</span>
@@ -263,6 +271,7 @@ export default function Header() {
               </div>
             }
             styles={{
+              wrapper: { height: '80vh' },
               body: {
                 padding: 24,
                 background: '#eef1f5',
