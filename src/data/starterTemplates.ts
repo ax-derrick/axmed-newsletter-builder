@@ -1,6 +1,13 @@
 import type { Newsletter, Block, ColumnsBlock, SmartTableBlock, RepeaterBlock } from '../types/blocks';
 import { createBlock, createNewsletter } from '../utils/blockFactory';
+import { PRESET_IMAGES } from './presetImages';
 import { v4 as uuid } from 'uuid';
+
+function preset(id: string): string {
+  const p = PRESET_IMAGES.find((p) => p.id === id);
+  if (!p) throw new Error(`Missing preset image: ${id}`);
+  return p.src;
+}
 
 export interface StarterTemplate {
   id: string;
@@ -43,11 +50,16 @@ function threeCols(a: Block[], b: Block[], c: Block[], gap = 16): ColumnsBlock {
   };
 }
 
-// Helper for consistent "read more" inline link styling used in editorial templates.
-// Placeholder hero / article images for the Weekly Digest editorial layout.
-const HERO_IMAGE = 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=600&fit=crop';
-const ARTICLE_IMAGE_2 = 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&h=400&fit=crop';
-const ARTICLE_IMAGE_3 = 'https://images.unsplash.com/photo-1554734867-bf3c00a49371?w=600&h=400&fit=crop';
+// Hero / article images for the Weekly Digest editorial layout — sourced from the preset catalog.
+const HERO_IMAGE = preset('medicine-access');
+const ARTICLE_IMAGE_1 = preset('nurse-lifenet');
+const ARTICLE_IMAGE_2 = preset('hero-healthcare-pro');
+const ARTICLE_IMAGE_3 = preset('maternal-africa');
+const HIGHLIGHT_IMAGE_1 = preset('financing');
+const HIGHLIGHT_IMAGE_2 = preset('every-pregnancy');
+const HEADLINE_IMAGE_1 = preset('family-care');
+const HEADLINE_IMAGE_2 = preset('hero-mother-child');
+const HEADLINE_IMAGE_3 = preset('grant-6m');
 
 function wrap(name: string, middle: Block[]): Newsletter {
   const n = createNewsletter();
@@ -99,134 +111,139 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
   {
     id: 'weekly-digest',
     name: 'Weekly Digest',
-    description: 'Editorial weekly — single-column, typography-led, modeled on Morning Brew / Stratechery.',
+    description: 'Editorial weekly — dark hero, yellow accent nav, featured + highlights + 3-col headlines.',
     category: 'Newsletter',
     build: () =>
       wrap('Axmed Weekly', [
-        // 1. Masthead — small-caps issue line.
+        // === SECTION 1: Dark green hero wrapper with yellow nav, hero image, and featured cards ===
         text(
-          '<p style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin:0;">Axmed Weekly &nbsp;·&nbsp; Issue 42 &nbsp;·&nbsp; April 20, 2026</p>',
-          'center',
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#022c06;margin-top:-8px;">'
+          // Yellow nav strip
+          + '<tr><td align="center" bgcolor="#fff30c" style="background-color:#fff30c;padding:10px 46px;">'
+          + '<span style="font-family:Inter,Arial,Helvetica,sans-serif;color:#080808;font-weight:700;font-size:14px;line-height:90%;letter-spacing:0;text-transform:uppercase;">MARKETS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TENDERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUPPLIERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INSIGHTS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AXMED LAB</span>'
+          + '</td></tr>'
+          // Top divider under nav
+          + '<tr><td style="padding:20px 20px 10px;"><div style="border-bottom:1px solid rgba(255,255,255,0.25);font-size:1px;line-height:1px;">&nbsp;</div></td></tr>'
+          // Hero image
+          + `<tr><td style="padding:0 20px;"><img src="${HERO_IMAGE}" alt="Axmed Weekly hero" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:0;"/></td></tr>`
+          // Divider under hero
+          + '<tr><td style="padding:10px 20px 20px;"><div style="border-bottom:1px solid rgba(255,255,255,0.25);font-size:1px;line-height:1px;">&nbsp;</div></td></tr>'
+          // "Weekly Picks" label
+          + '<tr><td align="left" style="padding:0 20px 16px;"><span style="font-family:Inter,Arial,Helvetica,sans-serif;color:#ffffff;font-weight:400;font-size:16px;line-height:110%;">Weekly Picks</span></td></tr>'
+          // Feature cards: 2-col (lead left, 2 stacked right)
+          + '<tr><td style="padding:0 20px 20px;">'
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+          // Left column — big lead card
+          + '<td valign="top" width="58%" style="padding-right:6px;">'
+          + `<img src="${ARTICLE_IMAGE_1}" alt="Lead story" width="345" style="display:block;width:100%;height:auto;border:0;"/>`
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#011703" style="background-color:#011703;"><tr><td style="padding:24px 18px;">'
+          + '<p style="margin:0 0 8px;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:100%;letter-spacing:-0.02em;">'
+          + '<span style="color:#fff30c;">Tenders&nbsp;&nbsp;</span><span style="color:#ffffff;">•</span><span style="color:#fff30c;">&nbsp;&nbsp;</span><span style="color:#ffffff;">10 min read</span>'
+          + '</p>'
+          + '<p style="margin:0 0 8px;"><span style="font-family:Inter,Arial,sans-serif;color:#ffffff;font-weight:700;font-size:24px;line-height:122%;letter-spacing:-0.03em;text-decoration:underline;">East African Tender Volumes Hit 3-Year High</span></p>'
+          + '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#ffffff;font-weight:400;font-size:14px;line-height:120%;">Dr. Aisha Mohammed</p>'
+          + '</td></tr></table>'
+          + '</td>'
+          // Right column — 2 stacked small cards
+          + '<td valign="top" width="42%" style="padding-left:6px;">'
+          // Small card 1
+          + `<img src="${ARTICLE_IMAGE_2}" alt="WHO Prequalification" width="203" style="display:block;width:100%;height:auto;border:0;"/>`
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#011703" style="background-color:#011703;"><tr><td style="padding:12px;">'
+          + '<p style="margin:0 0 8px;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:100%;letter-spacing:-0.02em;">'
+          + '<span style="color:#fff30c;">Suppliers&nbsp;&nbsp;</span><span style="color:#ffffff;">•</span><span style="color:#fff30c;">&nbsp;&nbsp;</span><span style="color:#ffffff;">16 min read</span>'
+          + '</p>'
+          + '<p style="margin:0;"><span style="font-family:Inter,Arial,sans-serif;color:#ffffff;font-weight:400;font-size:14px;line-height:120%;letter-spacing:-0.03em;text-decoration:underline;">WHO Prequalification Fast-Tracks 12 New SKUs</span></p>'
+          + '</td></tr></table>'
+          // Spacer between small cards
+          + '<div style="height:12px;font-size:1px;line-height:1px;">&nbsp;</div>'
+          // Small card 2
+          + `<img src="${ARTICLE_IMAGE_3}" alt="FMHACA standards" width="203" style="display:block;width:100%;height:auto;border:0;"/>`
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#011703" style="background-color:#011703;"><tr><td style="padding:12px;">'
+          + '<p style="margin:0 0 8px;font-family:Inter,Arial,sans-serif;font-size:12px;line-height:100%;letter-spacing:-0.02em;">'
+          + '<span style="color:#fff30c;">Regulatory&nbsp;&nbsp;</span><span style="color:#ffffff;">•</span><span style="color:#fff30c;">&nbsp;&nbsp;</span><span style="color:#ffffff;">12 min read</span>'
+          + '</p>'
+          + '<p style="margin:0;"><span style="font-family:Inter,Arial,sans-serif;color:#ffffff;font-weight:400;font-size:14px;line-height:120%;letter-spacing:-0.03em;text-decoration:underline;">Nigeria\'s FMHACA Tightens Quality Standards</span></p>'
+          + '</td></tr></table>'
+          + '</td>'
+          + '</tr></table>'
+          + '</td></tr>'
+          + '</table>',
         ),
-        createBlock('spacer'),
 
-        // 2. Editorial headline — big, tight, no ornament.
+        // === SECTION 2: Cream "Weekly Highlight" section with inner white cards ===
         text(
-          '<h1 style="color:#0a1929;font-size:40px;font-weight:700;line-height:1.1;letter-spacing:-1.2px;margin:0;">This week in pharmaceutical supply chains.</h1>',
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f3ee" style="background-color:#f5f3ee;">'
+          // Heading
+          + '<tr><td style="padding:24px 20px 20px;">'
+          + '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#080808;font-weight:700;font-size:40px;line-height:42px;letter-spacing:-0.03em;">Weekly Highlight</h2>'
+          + '</td></tr>'
+          // Inner card 1
+          + '<tr><td style="padding:0 20px 16px;">'
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;"><tr><td style="padding:20px;">'
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+          + `<td valign="middle" width="50%" style="padding-right:6px;"><img src="${HIGHLIGHT_IMAGE_1}" alt="Pharmacy network growth" width="227" style="display:block;width:100%;height:auto;border:0;"/></td>`
+          + '<td valign="middle" width="50%" style="padding-left:6px;">'
+          + '<p style="margin:0 0 8px;"><span style="font-family:Inter,Arial,sans-serif;color:#080808;font-weight:700;font-size:24px;line-height:120%;letter-spacing:-0.04em;">How 400 Pharmacies Joined the Axmed Network in Q1</span></p>'
+          + '<p style="margin:0 0 16px;font-family:Inter,Arial,sans-serif;color:rgba(8,8,8,0.702);font-weight:400;font-size:14px;line-height:140%;">A look behind the onboarding push that brought hundreds of independent pharmacies onto the platform across three new countries...</p>'
+          + '<a href="#" style="display:inline-block;border:1px solid rgba(2,44,6,0.3);background-color:transparent;padding:8px 15px;text-decoration:none;font-family:Inter,Arial,sans-serif;color:#022c06;font-weight:400;font-size:16px;line-height:120%;">Read More</a>'
+          + '</td>'
+          + '</tr></table>'
+          + '</td></tr></table>'
+          + '</td></tr>'
+          // Inner card 2
+          + '<tr><td style="padding:0 20px 24px;">'
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;"><tr><td style="padding:20px;">'
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+          + `<td valign="middle" width="50%" style="padding-right:6px;"><img src="${HIGHLIGHT_IMAGE_2}" alt="Supplier response times" width="227" style="display:block;width:100%;height:auto;border:0;"/></td>`
+          + '<td valign="middle" width="50%" style="padding-left:6px;">'
+          + '<p style="margin:0 0 8px;"><span style="font-family:Inter,Arial,sans-serif;color:#080808;font-weight:700;font-size:24px;line-height:120%;letter-spacing:-0.04em;">Why Supplier Response Time Matters More Than Price</span></p>'
+          + '<p style="margin:0 0 16px;font-family:Inter,Arial,sans-serif;color:rgba(8,8,8,0.702);font-weight:400;font-size:14px;line-height:140%;">New data from across the network shows buyers consistently favour suppliers who respond within six hours — even at a 3-5% premium.</p>'
+          + '<a href="#" style="display:inline-block;border:1px solid rgba(2,44,6,0.3);background-color:transparent;padding:8px 15px;text-decoration:none;font-family:Inter,Arial,sans-serif;color:#022c06;font-weight:400;font-size:16px;line-height:120%;">Read More</a>'
+          + '</td>'
+          + '</tr></table>'
+          + '</td></tr></table>'
+          + '</td></tr>'
+          + '</table>',
         ),
-        createBlock('spacer'),
 
-        // 3. Editor's note.
+        // === SECTION 3: Cream "Top Headlines" section with 3-column grid ===
         text(
-          '<p style="color:#4a4f5f;font-size:17px;line-height:1.6;margin:0;">Tender volumes in East Africa are at a three-year high, WHO prequalification just cleared 12 new SKUs for African markets, and Nigeria\'s regulator has redrawn the bar for quality assurance. Here\'s what moved, and why it matters.</p>',
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f3ee" style="background-color:#f5f3ee;">'
+          // Heading
+          + '<tr><td style="padding:0 20px 20px;">'
+          + '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#080808;font-weight:700;font-size:40px;line-height:42px;letter-spacing:-0.03em;">Top Headlines</h2>'
+          + '</td></tr>'
+          // 3-column grid
+          + '<tr><td style="padding:0 20px 24px;">'
+          + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+          // Column 1
+          + '<td valign="top" width="33%" style="padding-right:6px;">'
+          + `<img src="${HEADLINE_IMAGE_1}" alt="Francophone West Africa" width="170" style="display:block;width:100%;height:130px;object-fit:cover;border:0;"/>`
+          + '<p style="margin:10px 0;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:100%;"><span style="color:#080808;">Albert Ndlovu&nbsp;&nbsp;</span><span style="color:#838383;font-size:12px;">•</span><span style="color:#080808;">&nbsp;&nbsp;</span><span style="color:rgba(8,8,8,0.702);">13 min read</span></p>'
+          + '<p style="margin:0 0 10px;font-family:Inter,Arial,sans-serif;color:#080808;font-weight:700;font-size:16px;line-height:120%;letter-spacing:-0.02em;">Axmed Expands to Francophone West Africa</p>'
+          + '<p style="margin:0 0 10px;font-family:Inter,Arial,sans-serif;color:rgba(8,8,8,0.702);font-size:14px;line-height:130%;">Senegal and Côte d\'Ivoire lead the regional rollout.</p>'
+          + '<a href="#" style="display:inline-block;border:1px solid rgba(2,44,6,0.3);background-color:transparent;padding:8px 15px;text-decoration:none;font-family:Inter,Arial,sans-serif;color:#022c06;font-weight:400;font-size:16px;line-height:120%;">Read More</a>'
+          + '</td>'
+          // Column 2
+          + '<td valign="top" width="33%" style="padding:0 6px;">'
+          + `<img src="${HEADLINE_IMAGE_2}" alt="Supplier dashboard" width="170" style="display:block;width:100%;height:130px;object-fit:cover;border:0;"/>`
+          + '<p style="margin:10px 0;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:100%;"><span style="color:#080808;">James Okafor&nbsp;&nbsp;</span><span style="color:#838383;font-size:12px;">•</span><span style="color:#080808;">&nbsp;&nbsp;</span><span style="color:rgba(8,8,8,0.702);">15 min read</span></p>'
+          + '<p style="margin:0 0 10px;font-family:Inter,Arial,sans-serif;color:#080808;font-weight:700;font-size:16px;line-height:120%;letter-spacing:-0.02em;">New Supplier Dashboard Released This Week</p>'
+          + '<p style="margin:0 0 10px;font-family:Inter,Arial,sans-serif;color:rgba(8,8,8,0.702);font-size:14px;line-height:130%;">Tender activity, quote performance, and fulfilment metrics in one view.</p>'
+          + '<a href="#" style="display:inline-block;border:1px solid rgba(2,44,6,0.3);background-color:transparent;padding:8px 15px;text-decoration:none;font-family:Inter,Arial,sans-serif;color:#022c06;font-weight:400;font-size:16px;line-height:120%;">Read More</a>'
+          + '</td>'
+          // Column 3
+          + '<td valign="top" width="34%" style="padding-left:6px;">'
+          + `<img src="${HEADLINE_IMAGE_3}" alt="Cold chain challenges" width="170" style="display:block;width:100%;height:130px;object-fit:cover;border:0;"/>`
+          + '<p style="margin:10px 0;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:100%;"><span style="color:#080808;">Sarah Chen&nbsp;&nbsp;</span><span style="color:#838383;font-size:12px;">•</span><span style="color:#080808;">&nbsp;&nbsp;</span><span style="color:rgba(8,8,8,0.702);">20 min read</span></p>'
+          + '<p style="margin:0 0 10px;font-family:Inter,Arial,sans-serif;color:#080808;font-weight:700;font-size:16px;line-height:120%;letter-spacing:-0.02em;">Interview: Cold Chain Challenges in 2026</p>'
+          + '<p style="margin:0 0 10px;font-family:Inter,Arial,sans-serif;color:rgba(8,8,8,0.702);font-size:14px;line-height:130%;">Logistics leads on the infrastructure gaps still slowing sensitive shipments.</p>'
+          + '<a href="#" style="display:inline-block;border:1px solid rgba(2,44,6,0.3);background-color:transparent;padding:8px 15px;text-decoration:none;font-family:Inter,Arial,sans-serif;color:#022c06;font-weight:400;font-size:16px;line-height:120%;">Read More</a>'
+          + '</td>'
+          + '</tr></table>'
+          + '</td></tr>'
+          + '</table>',
         ),
-        createBlock('spacer'),
-
-        // Thin accent rule — single brand color accent, not a hard gray line.
-        text(
-          '<div style="border-top:2px solid #302AB0;width:48px;margin:0;"></div>',
-        ),
-        createBlock('spacer'),
-
-        // 4. FEATURED story.
-        text(
-          '<p style="color:#302AB0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0 0 16px;">Featured</p>'
-          + '<h2 style="color:#0a1929;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-0.5px;margin:0 0 12px;">East African tender volumes hit a three-year high</h2>'
-          + '<p style="color:#6b7280;font-size:13px;margin:0 0 16px;">By Dr. Aisha Mohammed &nbsp;·&nbsp; 8 min read</p>',
-        ),
-        image(HERO_IMAGE, 'East Africa tender activity', 100, 'center'),
-        text(
-          '<p style="color:#0a1929;font-size:17px;line-height:1.7;margin:16px 0 0;">Public and faith-based buyers across Kenya, Uganda, Tanzania and Rwanda posted a combined <strong>1,240 tenders</strong> in Q1 — up 38% year-over-year. What\'s driving it, and what suppliers need to prepare for next quarter.</p>'
-          + '<p style="margin:16px 0 0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:600;font-size:15px;">Read the full story →</a></p>',
-        ),
-        createBlock('spacer'),
-        createBlock('divider'),
-        createBlock('spacer'),
-
-        // 5. By the numbers — editorial data block.
-        text(
-          '<p style="color:#302AB0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px;">By the numbers</p>',
-        ),
-        threeCols(
-          [
-            text(
-              '<p style="color:#0a1929;font-size:36px;font-weight:700;line-height:1;letter-spacing:-1px;margin:0 0 8px;">400</p>'
-              + '<p style="color:#4a4f5f;font-size:14px;line-height:1.5;margin:0;">New independent pharmacies onboarded in Q1 across three countries.</p>',
-            ),
-          ],
-          [
-            text(
-              '<p style="color:#0a1929;font-size:36px;font-weight:700;line-height:1;letter-spacing:-1px;margin:0 0 8px;">6h</p>'
-              + '<p style="color:#4a4f5f;font-size:14px;line-height:1.5;margin:0;">Response window separating winning suppliers from the rest.</p>',
-            ),
-          ],
-          [
-            text(
-              '<p style="color:#0a1929;font-size:36px;font-weight:700;line-height:1;letter-spacing:-1px;margin:0 0 8px;">12</p>'
-              + '<p style="color:#4a4f5f;font-size:14px;line-height:1.5;margin:0;">New SKUs cleared WHO prequalification for African markets this week.</p>',
-            ),
-          ],
-          24,
-        ),
-        createBlock('spacer'),
-        createBlock('divider'),
-        createBlock('spacer'),
-
-        // 6. Also this week — two stories side-by-side, clean.
-        text(
-          '<p style="color:#302AB0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px;">Also this week</p>',
-        ),
-        twoCols(
-          [
-            image(ARTICLE_IMAGE_2, 'WHO Prequalification', 100, 'left'),
-            text(
-              '<p style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin:12px 0 6px;">Suppliers</p>'
-              + '<h3 style="color:#0a1929;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-0.3px;margin:0 0 8px;">WHO prequalification fast-tracks 12 new SKUs</h3>'
-              + '<p style="color:#4a4f5f;font-size:14px;line-height:1.6;margin:0 0 12px;">The acceleration signals a shift in how the WHO is working with regional regulators to reduce bottlenecks.</p>'
-              + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:600;font-size:14px;">Read more →</a></p>',
-            ),
-          ],
-          [
-            image(ARTICLE_IMAGE_3, 'FMHACA standards', 100, 'left'),
-            text(
-              '<p style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin:12px 0 6px;">Regulatory</p>'
-              + '<h3 style="color:#0a1929;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-0.3px;margin:0 0 8px;">Nigeria\'s FMHACA tightens quality standards</h3>'
-              + '<p style="color:#4a4f5f;font-size:14px;line-height:1.6;margin:0 0 12px;">What the new GMP requirements mean for local manufacturers and registered importers through 2026.</p>'
-              + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:600;font-size:14px;">Read more →</a></p>',
-            ),
-          ],
-          32,
-        ),
-        createBlock('spacer'),
-        createBlock('divider'),
-        createBlock('spacer'),
-
-        // 7. In case you missed it — text-only list, editorial TOC style.
-        text(
-          '<p style="color:#302AB0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px;">In case you missed it</p>'
-          + '<div style="padding:14px 0;border-top:1px solid #e5e7eb;">'
-          + '<p style="color:#6b7280;font-size:12px;font-weight:500;margin:0 0 4px;">Albert Ndlovu &nbsp;·&nbsp; 3 min read</p>'
-          + '<p style="color:#0a1929;font-size:17px;font-weight:600;line-height:1.35;margin:0 0 4px;">Axmed expands to Francophone West Africa</p>'
-          + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
-          + '</div>'
-          + '<div style="padding:14px 0;border-top:1px solid #e5e7eb;">'
-          + '<p style="color:#6b7280;font-size:12px;font-weight:500;margin:0 0 4px;">James Okafor &nbsp;·&nbsp; 2 min read</p>'
-          + '<p style="color:#0a1929;font-size:17px;font-weight:600;line-height:1.35;margin:0 0 4px;">New supplier dashboard released this week</p>'
-          + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
-          + '</div>'
-          + '<div style="padding:14px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">'
-          + '<p style="color:#6b7280;font-size:12px;font-weight:500;margin:0 0 4px;">Sarah Chen &nbsp;·&nbsp; 7 min read</p>'
-          + '<p style="color:#0a1929;font-size:17px;font-weight:600;line-height:1.35;margin:0 0 4px;">Interview: cold chain challenges in 2026</p>'
-          + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
-          + '</div>',
-        ),
-        createBlock('spacer'),
-
-        // 8. Editor's sign-off.
-        text(
-          '<p style="color:#4a4f5f;font-size:15px;line-height:1.6;font-style:italic;margin:0;">— Thanks for reading. If a colleague would benefit from this, forward it on. If this was forwarded to you, you can <a href="#" style="color:#302AB0;text-decoration:underline;">subscribe here</a>.</p>',
-        ),
-        createBlock('spacer'),
       ]),
   },
   {
