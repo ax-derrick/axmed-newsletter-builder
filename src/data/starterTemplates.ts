@@ -26,14 +26,18 @@ function textBlockStyled(content: string, style: BlockStyle, align: 'left' | 'ce
   return { id: uuid(), type: 'text', content, align, style };
 }
 
-/** Image block with optional style. */
+/**
+ * Image block with optional style.
+ * `maxHeight` defaults to 240 (Cap image height ON) so templates never push layouts
+ * out of shape with tall assets. Pass `null` to explicitly opt out of the cap.
+ */
 function imageBlock(
   src: string,
   alt = '',
   width = 100,
   align: 'left' | 'center' | 'right' = 'center',
   style?: BlockStyle,
-  maxHeight?: number,
+  maxHeight: number | null = 240,
 ): ImageBlock {
   const b: ImageBlock = { id: uuid(), type: 'image', src, alt, width, align };
   if (style) b.style = style;
@@ -69,6 +73,7 @@ function wrap(name: string, middle: Block[]): Newsletter {
     name,
     blocks: [n.blocks[0], ...middle, n.blocks[1]],
     updatedAt: new Date().toISOString(),
+    isFresh: false,
   };
 }
 
@@ -78,7 +83,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
     name: 'Blank',
     description: 'Start with just a header and footer.',
     category: 'Blank',
-    build: () => createNewsletter(),
+    build: () => ({ ...createNewsletter(), isFresh: false }),
   },
   {
     id: 'product-update',
@@ -118,19 +123,19 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       wrap('Axmed Weekly', [
         // Masthead
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;">Axmed Weekly &nbsp;·&nbsp; Issue 42 &nbsp;·&nbsp; April 20, 2026</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#667085;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;">Axmed Weekly &nbsp;·&nbsp; Issue 42 &nbsp;·&nbsp; April 20, 2026</p>',
           { paddingTop: 8, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
           'center',
         ),
         // Big editorial headline
         textBlockStyled(
-          '<h1 style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-1.2px;">This week in pharmaceutical supply chains.</h1>',
+          '<h1 style="margin:0;font-family:Inter,Arial,sans-serif;color:#101828;font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-1.2px;">This week in pharmaceutical supply chains.</h1>',
           { paddingTop: 0, paddingBottom: 20, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
         // Intro paragraph
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#4a4f5f;font-size:18px;line-height:1.6;">Tender volumes in East Africa are at a three-year high, WHO prequalification just cleared 12 new SKUs, and Nigeria\'s regulator has redrawn the bar for quality assurance. Here\'s what moved, and why it matters.</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#475467;font-size:18px;line-height:1.6;">Tender volumes in East Africa are at a three-year high, WHO prequalification just cleared 12 new SKUs, and Nigeria\'s regulator has redrawn the bar for quality assurance. Here\'s what moved, and why it matters.</p>',
           { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
@@ -145,18 +150,18 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           'left',
         ),
         textBlockStyled(
-          '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-0.5px;">East African tender volumes hit a three-year high</h2>',
+          '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#101828;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-0.5px;">East African tender volumes hit a three-year high</h2>',
           { paddingTop: 0, paddingBottom: 10, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:13px;">By Dr. Aisha Mohammed &nbsp;·&nbsp; 8 min read</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#667085;font-size:13px;">By Dr. Aisha Mohammed &nbsp;·&nbsp; 8 min read</p>',
           { paddingTop: 0, paddingBottom: 16, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
         imageBlock(HERO_IMAGE, 'East Africa tender activity', 100, 'center', { paddingTop: 0, paddingBottom: 16, paddingLeft: 40, paddingRight: 40 }),
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:18px;line-height:1.7;">Public and faith-based buyers across Kenya, Uganda, Tanzania and Rwanda posted a combined <strong>1,240 tenders</strong> in Q1 — up 38% year-over-year. What\'s driving it, and what suppliers need to prepare for next quarter.</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#101828;font-size:18px;line-height:1.7;">Public and faith-based buyers across Kenya, Uganda, Tanzania and Rwanda posted a combined <strong>1,240 tenders</strong> in Q1 — up 38% year-over-year. What\'s driving it, and what suppliers need to prepare for next quarter.</p>',
           { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
@@ -181,9 +186,9 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
               children: [
                 imageBlock(ARTICLE_IMAGE_2, 'WHO Prequalification', 100, 'left', { paddingTop: 0, paddingBottom: 12, paddingLeft: 0, paddingRight: 0 }),
                 textBlockStyled(
-                  '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Suppliers</p>'
-                  + '<h3 style="margin:0 0 8px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-0.3px;">WHO prequalification fast-tracks 12 new SKUs</h3>'
-                  + '<p style="margin:0 0 12px;font-family:Inter,Arial,sans-serif;color:#4a4f5f;font-size:14px;line-height:1.6;">A shift in how WHO is working with regional regulators to reduce bottlenecks.</p>'
+                  '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#667085;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Suppliers</p>'
+                  + '<h3 style="margin:0 0 8px;font-family:Inter,Arial,sans-serif;color:#101828;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-0.3px;">WHO prequalification fast-tracks 12 new SKUs</h3>'
+                  + '<p style="margin:0 0 12px;font-family:Inter,Arial,sans-serif;color:#475467;font-size:14px;line-height:1.6;">A shift in how WHO is working with regional regulators to reduce bottlenecks.</p>'
                   + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:600;font-size:14px;">Read more →</a></p>',
                   { paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 },
                   'left',
@@ -195,9 +200,9 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
               children: [
                 imageBlock(ARTICLE_IMAGE_3, 'FMHACA standards', 100, 'left', { paddingTop: 0, paddingBottom: 12, paddingLeft: 0, paddingRight: 0 }),
                 textBlockStyled(
-                  '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Regulatory</p>'
-                  + '<h3 style="margin:0 0 8px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-0.3px;">Nigeria\'s FMHACA tightens quality standards</h3>'
-                  + '<p style="margin:0 0 12px;font-family:Inter,Arial,sans-serif;color:#4a4f5f;font-size:14px;line-height:1.6;">What the new GMP requirements mean for local manufacturers and importers through 2026.</p>'
+                  '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#667085;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Regulatory</p>'
+                  + '<h3 style="margin:0 0 8px;font-family:Inter,Arial,sans-serif;color:#101828;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-0.3px;">Nigeria\'s FMHACA tightens quality standards</h3>'
+                  + '<p style="margin:0 0 12px;font-family:Inter,Arial,sans-serif;color:#475467;font-size:14px;line-height:1.6;">What the new GMP requirements mean for local manufacturers and importers through 2026.</p>'
                   + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:600;font-size:14px;">Read more →</a></p>',
                   { paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 },
                   'left',
@@ -219,18 +224,18 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         ),
         textBlockStyled(
           '<div style="padding:16px 0;border-top:1px solid #e5e7eb;">'
-          + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:12px;font-weight:500;">Albert Ndlovu &nbsp;·&nbsp; 3 min read</p>'
-          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:18px;font-weight:600;line-height:1.35;">Axmed expands to Francophone West Africa</p>'
+          + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#667085;font-size:12px;font-weight:500;">Albert Ndlovu &nbsp;·&nbsp; 3 min read</p>'
+          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#101828;font-size:18px;font-weight:600;line-height:1.35;">Axmed expands to Francophone West Africa</p>'
           + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
           + '</div>'
           + '<div style="padding:16px 0;border-top:1px solid #e5e7eb;">'
-          + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:12px;font-weight:500;">James Okafor &nbsp;·&nbsp; 2 min read</p>'
-          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:18px;font-weight:600;line-height:1.35;">New supplier dashboard released this week</p>'
+          + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#667085;font-size:12px;font-weight:500;">James Okafor &nbsp;·&nbsp; 2 min read</p>'
+          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#101828;font-size:18px;font-weight:600;line-height:1.35;">New supplier dashboard released this week</p>'
           + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
           + '</div>'
           + '<div style="padding:16px 0;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;">'
-          + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#6b7280;font-size:12px;font-weight:500;">Sarah Chen &nbsp;·&nbsp; 7 min read</p>'
-          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#0a1929;font-size:18px;font-weight:600;line-height:1.35;">Interview: cold chain challenges in 2026</p>'
+          + '<p style="margin:0 0 4px;font-family:Inter,Arial,sans-serif;color:#667085;font-size:12px;font-weight:500;">Sarah Chen &nbsp;·&nbsp; 7 min read</p>'
+          + '<p style="margin:0 0 6px;font-family:Inter,Arial,sans-serif;color:#101828;font-size:18px;font-weight:600;line-height:1.35;">Interview: cold chain challenges in 2026</p>'
           + '<p style="margin:0;"><a href="#" style="color:#302AB0;text-decoration:none;font-weight:500;font-size:14px;">Read →</a></p>'
           + '</div>',
           { paddingTop: 0, paddingBottom: 32, paddingLeft: 40, paddingRight: 40 },
@@ -239,7 +244,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
 
         // Editor's sign-off
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#4a4f5f;font-size:15px;line-height:1.6;font-style:italic;">— Thanks for reading. If a colleague would benefit from this, forward it on. If this was forwarded to you, <a href="#" style="color:#302AB0;text-decoration:underline;">subscribe here</a>.</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;color:#475467;font-size:15px;line-height:1.6;font-style:italic;">— Thanks for reading. If a colleague would benefit from this, forward it on. If this was forwarded to you, <a href="#" style="color:#302AB0;text-decoration:underline;">subscribe here</a>.</p>',
           { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
           'left',
         ),
@@ -286,7 +291,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         { ...createBlock('button'), text: 'Explore the launch', align: 'center' } as Block,
         createBlock('spacer'),
         text(
-          '<p style="color:#4a4f5f;font-size:14px;">Already a customer? Your account works with the new markets automatically — no action needed.</p>',
+          '<p style="color:#475467;font-size:14px;">Already a customer? Your account works with the new markets automatically — no action needed.</p>',
           'center',
         ),
       ]),
@@ -317,7 +322,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       return wrap('Daily Commercial Digest', [
         // Top accent label (right-aligned, uppercase)
         text(
-          '<p style="color:#667085;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Daily Commercial Digest</p>',
+          '<p style="font-family:Inter,Arial,sans-serif;color:#667085;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;">Daily Commercial Digest</p>',
           'right',
         ),
 
@@ -326,12 +331,12 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
 
         // Intro paragraph
         text(
-          '<p style="font-size:16px;color:#344054;line-height:1.7;">Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, here is your daily order status digest for <strong style="color:#302AB0;"><span data-variable="digest.date" data-default="April 16th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
+          '<p style="font-family:Inter,Arial,sans-serif;font-size:16px;color:#344054;line-height:1.7;">Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, here is your daily order status digest for <strong style="font-family:Inter,Arial,sans-serif;color:#302AB0;"><span data-variable="digest.date" data-default="April 16th 2026, 6:00:36 am" class="variable-pill">Date</span></strong>. Below you will find a breakdown of active orders and pipeline progress across all organisations.</p>',
         ),
 
         // Dashboard link
         text(
-          '<p style="font-size:14px;color:#344054;line-height:1.6;">For a full picture of order status, fulfilment timelines, and supplier activity, visit the <a href="https://app.axmed.com/dashboard/commercial" style="color:#302AB0;font-weight:600;text-decoration:none;">Commercial Operations Dashboard →</a></p>',
+          '<p style="font-family:Inter,Arial,sans-serif;font-size:14px;color:#344054;line-height:1.6;">For a full picture of order status, fulfilment timelines, and supplier activity, visit the <a href="https://app.axmed.com/dashboard/commercial" style="font-family:Inter,Arial,sans-serif;color:#302AB0;font-weight:600;text-decoration:none;">Commercial Operations Dashboard →</a></p>',
         ),
 
         createBlock('spacer'),
@@ -344,17 +349,17 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           itemAlias: 'org',
           children: [
             text(
-              '<div style="background:#F8FAFF;border-radius:8px;padding:16px 20px;margin-bottom:8px;">'
+              '<div style="background:#F8FAFF;border-radius:8px;padding:16px 20px;margin-bottom:8px;font-family:Inter,Arial,sans-serif;">'
               + '<table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
               + '<td style="vertical-align:middle;">'
-              + '<span style="font-size:16px;font-weight:700;color:#1D2939;"><span data-variable="org.name" data-default="Organisation name" class="variable-pill">Org name</span></span><br>'
-              + '<span style="font-size:12px;color:#98A2B3;">ID #<span data-variable="org.id" data-default="000" class="variable-pill">ID</span></span>'
+              + '<span style="font-family:Inter,Arial,sans-serif;font-size:16px;font-weight:700;color:#101828;"><span data-variable="org.name" data-default="Organisation name" class="variable-pill">Org name</span></span><br>'
+              + '<span style="font-family:Inter,Arial,sans-serif;font-size:12px;color:#98A2B3;">ID #<span data-variable="org.id" data-default="000" class="variable-pill">ID</span></span>'
               + '</td>'
               + '<td style="text-align:right;vertical-align:middle;">'
-              + '<span style="font-size:12px;color:#667085;font-weight:600;"><span data-variable="org.orderCount" data-default="3" class="variable-pill">3</span> orders</span>&nbsp;&nbsp;'
-              + '<span style="color:#EF4444;font-weight:700;">●&thinsp;<span data-variable="org.overdue" data-default="0" class="variable-pill">0</span></span>&nbsp;'
-              + '<span style="color:#F79009;font-weight:700;">●&thinsp;<span data-variable="org.atRisk" data-default="1" class="variable-pill">1</span></span>&nbsp;'
-              + '<span style="color:#12B76A;font-weight:700;">●&thinsp;<span data-variable="org.onTrack" data-default="2" class="variable-pill">2</span></span>'
+              + '<span style="font-family:Inter,Arial,sans-serif;font-size:12px;color:#667085;font-weight:600;"><span data-variable="org.orderCount" data-default="3" class="variable-pill">3</span> orders</span>&nbsp;&nbsp;'
+              + '<span style="font-family:Inter,Arial,sans-serif;color:#EF4444;font-weight:700;">●&thinsp;<span data-variable="org.overdue" data-default="0" class="variable-pill">0</span></span>&nbsp;'
+              + '<span style="font-family:Inter,Arial,sans-serif;color:#F79009;font-weight:700;">●&thinsp;<span data-variable="org.atRisk" data-default="1" class="variable-pill">1</span></span>&nbsp;'
+              + '<span style="font-family:Inter,Arial,sans-serif;color:#12B76A;font-weight:700;">●&thinsp;<span data-variable="org.onTrack" data-default="2" class="variable-pill">2</span></span>'
               + '</td>'
               + '</tr></table>'
               + '</div>',
@@ -368,11 +373,11 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
 
         // Color legend
         text(
-          '<div style="background:#F9FAFB;border-radius:6px;padding:12px 16px;font-size:12px;color:#667085;line-height:1.8;">'
-          + '<strong style="color:#344054;">Status legend</strong><br>'
-          + '<span style="color:#EF4444;font-weight:700;">●</span> Overdue — order has exceeded its expected delivery window<br>'
-          + '<span style="color:#F79009;font-weight:700;">●</span> At risk — approaching deadline with incomplete fulfilment<br>'
-          + '<span style="color:#12B76A;font-weight:700;">●</span> On track — progressing within expected timelines'
+          '<div style="background:#F9FAFB;border-radius:6px;padding:12px 16px;font-family:Inter,Arial,sans-serif;font-size:12px;color:#667085;line-height:1.8;">'
+          + '<strong style="font-family:Inter,Arial,sans-serif;color:#344054;">Status legend</strong><br>'
+          + '<span style="font-family:Inter,Arial,sans-serif;color:#EF4444;font-weight:700;">●</span> Overdue — order has exceeded its expected delivery window<br>'
+          + '<span style="font-family:Inter,Arial,sans-serif;color:#F79009;font-weight:700;">●</span> At risk — approaching deadline with incomplete fulfilment<br>'
+          + '<span style="font-family:Inter,Arial,sans-serif;color:#12B76A;font-weight:700;">●</span> On track — progressing within expected timelines'
           + '</div>',
         ),
       ]);
