@@ -1363,3 +1363,97 @@ body {
   padding: 8px;
   min-height: 48px;
 }
+
+/* ========================================
+   Empty Canvas — Getting Started state
+   ======================================== */
+.empty-canvas {
+  min-height: calc(100vh - var(--header-height) - 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.empty-canvas__inner {
+  max-width: 680px;
+  width: 100%;
+  text-align: center;
+}
+
+.empty-canvas__title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.empty-canvas__subtitle {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin: 0 0 40px 0;
+}
+
+.empty-canvas__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.empty-canvas__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 28px 24px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.empty-canvas__card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 16px rgba(38, 28, 122, 0.08);
+  transform: translateY(-1px);
+}
+
+.empty-canvas__card--primary {
+  background: linear-gradient(135deg, #f7f5ff 0%, #fefefe 100%);
+  border-color: #d8d2ef;
+}
+
+.empty-canvas__card--primary:hover {
+  border-color: var(--color-primary);
+}
+
+.empty-canvas__icon {
+  font-size: 28px;
+  color: var(--color-primary);
+}
+
+.empty-canvas__card-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.empty-canvas__card-desc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.empty-canvas__footer {
+  padding-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .empty-canvas__cards {
+    grid-template-columns: 1fr;
+  }
+}
