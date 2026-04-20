@@ -14,16 +14,25 @@ import {
   RedoOutlined,
   DeleteOutlined,
 } from '@ant-design/icons';
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useAutosave } from '../../hooks/useAutosave';
-import ExportModal from '../Export/ExportModal';
-import LoadDraftsModal from '../Export/LoadDraftsModal';
-import EmailPreview from '../Preview/EmailPreview';
-import { TemplatePickerModal, SaveTemplateModal } from '../Templates';
-import { SampleDataPanel } from '../Properties/SampleDataPanel';
 import type { Newsletter } from '../../types/blocks';
+
+// Lazy-loaded — none of these are needed on initial page paint
+const ExportModal = lazy(() => import('../Export/ExportModal'));
+const LoadDraftsModal = lazy(() => import('../Export/LoadDraftsModal'));
+const EmailPreview = lazy(() => import('../Preview/EmailPreview'));
+const TemplatePickerModal = lazy(() =>
+  import('../Templates').then((m) => ({ default: m.TemplatePickerModal })),
+);
+const SaveTemplateModal = lazy(() =>
+  import('../Templates').then((m) => ({ default: m.SaveTemplateModal })),
+);
+const SampleDataPanel = lazy(() =>
+  import('../Properties/SampleDataPanel').then((m) => ({ default: m.SampleDataPanel })),
+);
 
 const { Header: AntHeader } = Layout;
 const { Title } = Typography;
@@ -222,63 +231,70 @@ export default function Header() {
           </Button>
         </Space>
       </AntHeader>
-      <ExportModal open={exportOpen} onClose={() => setExportOpen(false)} />
-      <Drawer
-        open={previewOpen}
-        onClose={() => setPreviewOpen(false)}
-        placement="bottom"
-        size="large"
-        title={
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <span>Preview</span>
-            <Space size="middle">
-              <Segmented
-                value={previewViewport}
-                onChange={(v) => setPreviewViewport(v as 'desktop' | 'mobile')}
-                options={[
-                  { value: 'desktop', label: 'Desktop', icon: <DesktopOutlined /> },
-                  { value: 'mobile', label: 'Mobile', icon: <MobileOutlined /> },
-                ]}
-              />
-              <Segmented
-                value={previewColorScheme}
-                onChange={(v) => setPreviewColorScheme(v as 'light' | 'dark')}
-                options={[
-                  { value: 'light', label: '☀️ Light' },
-                  { value: 'dark', label: '🌙 Dark' },
-                ]}
-              />
-            </Space>
-          </div>
-        }
-        styles={{
-          body: {
-            padding: 24,
-            background: '#eef1f5',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'flex-start',
-          },
-        }}
-      >
-        <EmailPreview viewport={previewViewport} colorScheme={previewColorScheme} />
-      </Drawer>
-      {loadOpen && (
-        <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
-      )}
-      <TemplatePickerModal open={templateOpen} onClose={() => setTemplateOpen(false)} />
-      <SaveTemplateModal
-        open={saveTemplateOpen}
-        onClose={() => setSaveTemplateOpen(false)}
-      />
-      <Drawer
-        title="Sample Data (Preview)"
-        open={dataOpen}
-        onClose={() => setDataOpen(false)}
-        size={480}
-      >
-        <SampleDataPanel />
-      </Drawer>
+      <Suspense fallback={null}>
+        {exportOpen && <ExportModal open onClose={() => setExportOpen(false)} />}
+        {previewOpen && (
+          <Drawer
+            open
+            onClose={() => setPreviewOpen(false)}
+            placement="bottom"
+            size="large"
+            title={
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                <span>Preview</span>
+                <Space size="middle">
+                  <Segmented
+                    value={previewViewport}
+                    onChange={(v) => setPreviewViewport(v as 'desktop' | 'mobile')}
+                    options={[
+                      { value: 'desktop', label: 'Desktop', icon: <DesktopOutlined /> },
+                      { value: 'mobile', label: 'Mobile', icon: <MobileOutlined /> },
+                    ]}
+                  />
+                  <Segmented
+                    value={previewColorScheme}
+                    onChange={(v) => setPreviewColorScheme(v as 'light' | 'dark')}
+                    options={[
+                      { value: 'light', label: '☀️ Light' },
+                      { value: 'dark', label: '🌙 Dark' },
+                    ]}
+                  />
+                </Space>
+              </div>
+            }
+            styles={{
+              body: {
+                padding: 24,
+                background: '#eef1f5',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+              },
+            }}
+          >
+            <EmailPreview viewport={previewViewport} colorScheme={previewColorScheme} />
+          </Drawer>
+        )}
+        {loadOpen && (
+          <LoadDraftsModal open onClose={() => setLoadOpen(false)} onLoad={handleLoad} />
+        )}
+        {templateOpen && (
+          <TemplatePickerModal open onClose={() => setTemplateOpen(false)} />
+        )}
+        {saveTemplateOpen && (
+          <SaveTemplateModal open onClose={() => setSaveTemplateOpen(false)} />
+        )}
+        {dataOpen && (
+          <Drawer
+            title="Sample Data (Preview)"
+            open
+            onClose={() => setDataOpen(false)}
+            size={480}
+          >
+            <SampleDataPanel />
+          </Drawer>
+        )}
+      </Suspense>
     </>
   );
 }
