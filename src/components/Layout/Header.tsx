@@ -80,10 +80,14 @@ export default function Header() {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const mod = e.metaKey || e.ctrlKey;
-      if (mod && e.key.toLowerCase() === 's' && !e.shiftKey) {
-        e.preventDefault();
-        handleSave();
+      if (!mod || e.key.toLowerCase() !== 's' || e.shiftKey) return;
+      const t = e.target;
+      if (t instanceof HTMLElement) {
+        const tag = t.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t.isContentEditable) return;
       }
+      e.preventDefault();
+      handleSave();
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
