@@ -91,7 +91,7 @@ export function UnresolvedVariables() {
 
   if (used.length === 0) {
     return (
-      <div style={{ marginTop: 16 }}>
+      <div style={{ padding: 16 }}>
         <div
           style={{ fontWeight: 600, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 6 }}
         >
@@ -103,7 +103,7 @@ export function UnresolvedVariables() {
   }
 
   return (
-    <div style={{ marginTop: 16 }}>
+    <div style={{ padding: 16 }}>
       <div
         style={{ fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}
       >

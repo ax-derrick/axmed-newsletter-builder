@@ -1,3 +1,4 @@
+import { Tabs } from 'antd';
 import { useEditor } from '../../context/EditorContext';
 import { NewsletterProps } from './NewsletterProps';
 import { TextProps } from './TextProps';
@@ -11,6 +12,8 @@ import { FooterProps } from './FooterProps';
 import { ConditionalProps } from './ConditionalProps';
 import { SmartTableProps } from './SmartTableProps';
 import { RepeaterProps } from './RepeaterProps';
+import { UnresolvedVariables } from './UnresolvedVariables';
+import { AccessibilityPanel } from './AccessibilityPanel';
 
 export function PropertiesPanel() {
   const { selectedBlock } = useEditor();
@@ -21,7 +24,17 @@ export function PropertiesPanel() {
         {selectedBlock ? `Block: ${selectedBlock.type}` : 'Email settings'}
       </div>
       <div className="properties-panel__body">
-        {!selectedBlock && <NewsletterProps />}
+        {!selectedBlock && (
+          <Tabs
+            defaultActiveKey="email"
+            items={[
+              { key: 'email', label: 'Email', children: <NewsletterProps /> },
+              { key: 'vars', label: 'Variables', children: <UnresolvedVariables /> },
+              { key: 'a11y', label: 'A11y', children: <AccessibilityPanel /> },
+            ]}
+            tabBarStyle={{ padding: '0 16px', marginBottom: 0 }}
+          />
+        )}
         {selectedBlock?.type === 'text' && <TextProps block={selectedBlock} />}
         {selectedBlock?.type === 'image' && <ImageProps block={selectedBlock} />}
         {selectedBlock?.type === 'button' && <ButtonProps block={selectedBlock} />}
