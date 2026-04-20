@@ -122,6 +122,8 @@ export default function Header() {
         { key: 'save-template', icon: <BookOutlined />, label: 'Save as template…' },
         { type: 'divider' },
         { key: 'export', icon: <DownloadOutlined />, label: 'Export HTML…' },
+        { type: 'divider' },
+        { key: 'clear-draft', icon: <DeleteOutlined />, label: 'Clear draft…', danger: true },
       ],
     },
     {
@@ -149,6 +151,7 @@ export default function Header() {
       case 'save': return handleSave();
       case 'save-template': return setSaveTemplateOpen(true);
       case 'export': return setExportOpen(true);
+      case 'clear-draft': return handleClearDraft();
       case 'undo': return undo();
       case 'redo': return redo();
       case 'preview': return setPreviewOpen(true);

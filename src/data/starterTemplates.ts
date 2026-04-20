@@ -50,14 +50,8 @@ function readMoreLink(text = 'Read more'): string {
 
 // Placeholder hero / article images for the Weekly Digest editorial layout.
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=600&fit=crop';
-const ARTICLE_IMAGE_1 = 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=600&fit=crop';
 const ARTICLE_IMAGE_2 = 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&h=400&fit=crop';
 const ARTICLE_IMAGE_3 = 'https://images.unsplash.com/photo-1554734867-bf3c00a49371?w=600&h=400&fit=crop';
-const HIGHLIGHT_IMAGE_1 = 'https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600&h=600&fit=crop';
-const HIGHLIGHT_IMAGE_2 = 'https://images.unsplash.com/photo-1576602976047-174e57a47881?w=600&h=600&fit=crop';
-const HEADLINE_IMAGE_1 = 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop';
-const HEADLINE_IMAGE_2 = 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop';
-const HEADLINE_IMAGE_3 = 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=600&h=400&fit=crop';
 
 function wrap(name: string, middle: Block[]): Newsletter {
   const n = createNewsletter();
