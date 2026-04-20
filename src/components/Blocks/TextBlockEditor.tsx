@@ -14,6 +14,7 @@ import type { TextBlock } from '../../types/blocks';
 import { useEditor } from '../../context/EditorContext';
 import { VariableMention } from './VariableMention';
 import { FontSize } from './FontSize';
+import { PreserveInlineStyle, PreserveInlineSpanStyle } from './PreserveInlineStyle';
 import { TextToolbar } from './TextToolbar';
 import { useRegisterEditor } from '../../hooks/useEditorRegistry';
 
@@ -36,6 +37,8 @@ export function TextBlockEditor({ block }: { block: TextBlock }) {
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       Placeholder.configure({ placeholder: 'Type text here… type {{ to insert a variable' }),
       VariableMention,
+      PreserveInlineStyle,
+      PreserveInlineSpanStyle,
     ],
     content: block.content,
     onUpdate: ({ editor }) => {

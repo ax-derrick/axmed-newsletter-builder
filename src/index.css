@@ -557,6 +557,55 @@ body {
   font-family: inherit;
 }
 
+/* Canvas text blocks match the email's default typography so unset pieces
+   render close to the preview / export. Inline styles still win where set. */
+.block-text,
+.block-text * {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+}
+.block-text p {
+  font-size: 16px;
+  line-height: 1.3;
+  color: #040b22;
+  margin: 0 0 12px;
+}
+.block-text p:last-child {
+  margin-bottom: 0;
+}
+.block-text h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #040b22;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+}
+.block-text h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #040b22;
+  letter-spacing: -0.5px;
+  margin: 0 0 10px;
+}
+.block-text h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #040b22;
+  letter-spacing: -0.3px;
+  margin: 0 0 8px;
+}
+.block-text a {
+  color: #302AB0;
+  text-decoration: underline;
+}
+.block-text ul,
+.block-text ol {
+  padding-left: 1.5em;
+  margin: 0 0 12px;
+}
+
 .canvas-block {
   position: relative;
   padding: 8px 24px;
