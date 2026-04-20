@@ -26,12 +26,12 @@ function emailShell(preheader: string, body: string): string {
     a[x-apple-data-detectors] { color: inherit !important; text-decoration: inherit !important; }
     table { border-collapse: collapse; }
 
-    /* Heading defaults — Klera reference */
-    h1, h2, h3 { font-family: Inter, Helvetica, Arial, sans-serif; color: #040b22; letter-spacing: -1px; line-height: 1.2; margin: 0; }
+    /* Heading defaults — Klera reference. mso-line-height-rule forces Outlook to honor literal line-height. */
+    h1, h2, h3 { font-family: Inter, Helvetica, Arial, sans-serif; color: #040b22; letter-spacing: -1px; line-height: 1.2; margin: 0; mso-line-height-rule: exactly; }
     h1 { font-size: 32px; font-weight: 700; }
     h2 { font-size: 24px; font-weight: 700; letter-spacing: -1px; line-height: 1.25; }
     h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.3; }
-    p  { font-family: Inter, Helvetica, Arial, sans-serif; color: #040b22; font-size: 16px; line-height: 1.3; margin: 0 0 12px 0; }
+    p  { font-family: Inter, Helvetica, Arial, sans-serif; color: #040b22; font-size: 16px; line-height: 1.3; margin: 0 0 12px 0; mso-line-height-rule: exactly; }
 
     a { text-decoration: underline; color: #302AB0; }
 
