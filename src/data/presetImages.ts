@@ -20,4 +20,9 @@ export const PRESET_IMAGES: PresetImage[] = [
     label: 'Axmed team 2',
     src: 'https://ik.imagekit.io/uxderrick/Axmed%20Email/Axmed%20Teamboard%2010%20(1).jpg?updatedAt=1776663182469',
   },
+  {
+    id: 'hero-video-thumb',
+    label: 'Hero video thumbnail',
+    src: 'https://d99153jgilzfa.cloudfront.net/images/hero-video-thumbnail.webp',
+  },
 ];

@@ -44,10 +44,6 @@ function threeCols(a: Block[], b: Block[], c: Block[], gap = 16): ColumnsBlock {
 }
 
 // Helper for consistent "read more" inline link styling used in editorial templates.
-function readMoreLink(text = 'Read more'): string {
-  return `<span style="display:inline-block;border:1px solid rgba(48,42,176,0.3);padding:8px 15px;color:#302AB0;font-size:14px;letter-spacing:0.3px;">${text}</span>`;
-}
-
 // Placeholder hero / article images for the Weekly Digest editorial layout.
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=600&fit=crop';
 const ARTICLE_IMAGE_2 = 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&h=400&fit=crop';
