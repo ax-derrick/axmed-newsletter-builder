@@ -257,32 +257,6 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       ]),
   },
   {
-    id: 'newsletter',
-    name: 'Newsletter',
-    description: 'Monthly Axmed update with highlights and team note.',
-    category: 'Newsletter',
-    build: () =>
-      wrap('Monthly Newsletter', [
-        text('<h1>This month at Axmed</h1>'),
-        text(
-          '<p>Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>, here\'s what moved on the platform in <span data-variable="digest.monthName" data-default="this month" class="variable-pill">this month</span> — new markets, new tender activity, and a note from the team.</p>',
-        ),
-        createBlock('divider'),
-        text('<h2>Highlights</h2>'),
-        text(
-          '<p>Over <strong>1,200 SKUs</strong> were quoted across seven African markets. Four new suppliers joined the network, and first-response times dropped 22% compared with last month.</p>',
-        ),
-        createBlock('divider'),
-        text('<h2>From the team</h2>'),
-        text(
-          '<p>We spent the last four weeks in Nairobi and Lagos walking through procurement workflows with our partners. Every improvement we ship starts with those conversations — thank you for making time.</p>',
-        ),
-        { ...createBlock('button'), text: 'Read the full update', align: 'left' } as Block,
-        createBlock('spacer'),
-        text('<p>— The Axmed team</p>'),
-      ]),
-  },
-  {
     id: 'transactional',
     name: 'Transactional',
     description: 'Order confirmation with item summary and tracking CTA.',
@@ -326,94 +300,6 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           '<p style="color:#4a4f5f;font-size:14px;">Already a customer? Your account works with the new markets automatically — no action needed.</p>',
           'center',
         ),
-      ]),
-  },
-  {
-    id: 'feedback-survey',
-    name: 'Feedback Survey',
-    description: 'Ask customers for quick product feedback.',
-    category: 'Announcement',
-    build: () =>
-      wrap('Feedback Survey', [
-        text('<h1 style="font-size:44px;font-weight:600;letter-spacing:-1px;line-height:1.2;">We\'d love<br>your feedback.</h1>', 'center'),
-        text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;line-height:1.3;">You\'re using Axmed, and we want to make sure it\'s working brilliantly for you. Mind answering a few quick questions?</p>', 'center'),
-        { ...createBlock('button'), text: 'Take 30 seconds', align: 'center' } as Block,
-        { ...createBlock('image'), width: 66, align: 'center' } as Block,
-        text('<h2 style="font-size:20px;font-weight:600;">You\'re helping us to:</h2>'),
-        twoCols(
-          [
-            createBlock('divider'),
-            text('<p style="color:#040b22;font-size:18px;font-weight:600;">Focus on what matters.</p>'),
-            text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;">Prioritize features you actually care about.</p>'),
-            createBlock('divider'),
-            text('<p style="color:#040b22;font-size:18px;font-weight:600;">Design with intention.</p>'),
-            text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;">Build a better experience for everyone.</p>'),
-          ],
-          [
-            createBlock('divider'),
-            text('<p style="color:#040b22;font-size:18px;font-weight:600;">Work smarter together.</p>'),
-            text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;">Improve your daily workflow.</p>'),
-            createBlock('divider'),
-            text('<p style="color:#040b22;font-size:18px;font-weight:600;">Move faster.</p>'),
-            text('<p style="color:#4a4f5f;font-size:16px;font-weight:300;">Shape what we build next, sooner.</p>'),
-          ],
-        ),
-        createBlock('spacer'),
-        text('<p style="color:#040b22;font-size:20px;font-weight:300;letter-spacing:-1px;">Thanks from our team at Axmed</p>', 'center'),
-      ]),
-  },
-  {
-    id: 'confirm-subscription',
-    name: 'Confirm Subscription',
-    description: 'Double opt-in confirmation email.',
-    category: 'Transactional',
-    build: () =>
-      wrap('Confirm your subscription', [
-        text('<h1 style="color:#ffffff;font-size:32px;font-weight:600;letter-spacing:-1px;line-height:1.2;">Confirm your<br>subscription</h1>', 'center'),
-        text('<p>Hi <span data-variable="contact.firstname" data-default="there" class="variable-pill">First name</span>,</p>'),
-        text('<p>Thanks for signing up! Before we start sending you product updates, tips, and resources, we just need to confirm it\'s really you.</p>'),
-        text('<p>If you didn\'t request this, feel free to ignore this email.</p>'),
-        { ...createBlock('button'), text: 'Confirm subscription', align: 'center' } as Block,
-      ]),
-  },
-  {
-    id: 'terms-update',
-    name: 'Terms Update',
-    description: 'Notify users of updated terms and conditions.',
-    category: 'Announcement',
-    build: () =>
-      wrap('We\'ve updated our terms', [
-        text('<h1 style="font-size:32px;font-weight:600;letter-spacing:-1px;line-height:1.2;">We\'ve updated our terms</h1>'),
-        text('<p>To keep things clear, simple, and up-to-date, we\'ve made a few changes to our Terms &amp; Conditions. Here\'s a quick overview:</p>'),
-        createBlock('divider'),
-        text('<h2 style="font-size:24px;font-weight:600;letter-spacing:-1px;">What\'s new</h2>'),
-        text('<p>We\'ve clarified how we handle your data, refined our cancellation policy, and updated sections to reflect new features.</p>'),
-        createBlock('divider'),
-        text('<h2 style="font-size:24px;font-weight:600;letter-spacing:-1px;">How this affects you</h2>'),
-        text('<p>Nothing changes about how you use Axmed day-to-day. These updates are simply meant to make things clearer and easier to understand.</p>'),
-        { ...createBlock('button'), text: 'Read the full terms', align: 'left' } as Block,
-        createBlock('spacer'),
-        text('<p>If you have questions, just hit reply — we\'re here to help.</p>'),
-      ]),
-  },
-  {
-    id: 'tender-opportunity',
-    name: 'New Tender Opportunity',
-    description: 'Alert suppliers about a matching tender with pending SKUs.',
-    category: 'Transactional',
-    build: () =>
-      wrap('New Tender Opportunity', [
-        text(
-          '<h2 style="font-size:20px;font-weight:700;color:#101828;margin:0;">New Tender Opportunity: <span data-variable="tender.skuCount" data-default="3" class="variable-pill">3</span> SKU(s) are pending quotation</h2>',
-        ),
-        text('<p>Dear <span data-variable="supplier.name" data-default="Cipla Pharmaceuticals" class="variable-pill">Supplier name</span>,</p>'),
-        text(
-          '<p>A new tender has been created that matches <span data-variable="supplier.name" data-default="your company" class="variable-pill">Supplier name</span>\'s portfolio. <strong><span data-variable="tender.skuCount" data-default="3" class="variable-pill">3</span> SKU(s)</strong> are pending quotations in this tender.</p>',
-        ),
-        text('<p>Submit your quotes for the SKU(s) and don\'t miss this chance to make your best offer!</p>'),
-        { ...createBlock('button'), text: 'Submit quotes', url: 'https://app.axmed.com/dashboard/tenders', align: 'left' } as Block,
-        createBlock('spacer'),
-        text('<p>Best regards,<br>The Axmed Team</p>'),
       ]),
   },
   {
