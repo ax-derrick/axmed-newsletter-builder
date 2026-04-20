@@ -10,6 +10,11 @@ import {
   moveBlock as moveBlockInTree,
 } from '../hooks/useBlockTree';
 import { createBlock, createNewsletter } from '../utils/blockFactory';
+import {
+  loadWorkingDraft,
+  clearWorkingDraft,
+  useWorkingDraftPersistence,
+} from '../hooks/useWorkingDraft';
 
 interface State {
   newsletter: Newsletter;
@@ -164,13 +169,15 @@ export function EditorProvider({
   children: ReactNode;
   initialNewsletter?: Newsletter;
 }) {
-  const initial = initialNewsletter ?? createNewsletter();
+  const initial = initialNewsletter ?? loadWorkingDraft() ?? createNewsletter();
   const [state, dispatch] = useReducer(reducer, {
     newsletter: initial,
     selectedBlockId: null,
     history: [initial],
     historyIndex: 0,
   });
+
+  useWorkingDraftPersistence(state.newsletter);
 
   const selectedBlock = useMemo(
     () =>
@@ -225,7 +232,10 @@ export function EditorProvider({
       (n: Newsletter) => dispatch({ type: 'LOAD', newsletter: n }),
       []
     ),
-    clear: useCallback(() => dispatch({ type: 'CLEAR' }), []),
+    clear: useCallback(() => {
+      clearWorkingDraft();
+      dispatch({ type: 'CLEAR' });
+    }, []),
     undo: useCallback(() => dispatch({ type: 'UNDO' }), []),
     redo: useCallback(() => dispatch({ type: 'REDO' }), []),
   };

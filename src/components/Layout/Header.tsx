@@ -12,6 +12,7 @@ import {
   BookOutlined,
   UndoOutlined,
   RedoOutlined,
+  DeleteOutlined,
 } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import { useEditor } from '../../context/EditorContext';
@@ -41,7 +42,7 @@ function formatRelativeTime(date: Date): string {
 }
 
 export default function Header() {
-  const { newsletter, loadNewsletter, undo, redo, canUndo, canRedo } = useEditor();
+  const { newsletter, loadNewsletter, clear, undo, redo, canUndo, canRedo } = useEditor();
   const { saveDraft } = useLocalStorage();
   const [exportOpen, setExportOpen] = useState(false);
   const [loadOpen, setLoadOpen] = useState(false);
@@ -62,6 +63,21 @@ export default function Header() {
   };
 
   const handleNew = () => setTemplateOpen(true);
+
+  const handleClearDraft = () => {
+    Modal.confirm({
+      title: 'Clear current draft?',
+      content:
+        'This wipes the auto-saved working draft and starts a fresh blank email. Saved drafts in "Load draft…" are not affected.',
+      okText: 'Clear draft',
+      okButtonProps: { danger: true },
+      cancelText: 'Cancel',
+      onOk: () => {
+        clear();
+        message.success('Draft cleared');
+      },
+    });
+  };
 
   const handleLoad = (loaded: Newsletter) => {
     if (hasContent) {
