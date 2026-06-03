@@ -51,6 +51,19 @@ export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): st
 </td></tr>`;
   }
 
+  if (ctx.syntax === 'mailchimp') {
+    const defaultStyle = `padding: 8px 40px;`;
+    const customStyle = styleCss(block);
+    return `
+<!-- MAILCHIMP: Smart table (${block.dataSource}) rendered as static header — loops not supported -->
+<tr><td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+  <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse; table-layout: fixed;">
+    ${headerHtml}
+    <tr><td colspan="${block.columns.length}" style="padding: 16px; text-align: center; color: #999; font-family: Inter, Arial, sans-serif; font-size: 14px;">(Dynamic rows — replace manually or connect via MailChimp RSS)</td></tr>
+  </table>
+</td></tr>`;
+  }
+
   const rowPlaceholder = `<tr>${block.columns
     .map(c => {
       const tag = ctx.syntax === 'hubl'

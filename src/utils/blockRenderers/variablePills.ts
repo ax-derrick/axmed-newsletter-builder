@@ -1,4 +1,21 @@
-export type TemplateSyntax = 'hubl' | 'handlebars';
+export type TemplateSyntax = 'hubl' | 'handlebars' | 'mailchimp';
+
+const MAILCHIMP_MERGE_TAGS: Record<string, string> = {
+  'contact.firstname': 'FNAME',
+  'contact.lastname': 'LNAME',
+  'contact.email': 'EMAIL',
+  'contact.company': 'COMPANY',
+  'contact.phone': 'PHONE',
+  'contact.product_type': 'PRODUCT_TYPE',
+  'contact.region': 'REGION',
+  'unsubscribe_link': 'UNSUB',
+};
+
+export function toMailchimpMergeTag(key: string): string {
+  if (key in MAILCHIMP_MERGE_TAGS) return MAILCHIMP_MERGE_TAGS[key];
+  const last = key.split('.').pop() ?? key;
+  return last.toUpperCase().replace(/[^A-Z0-9]/g, '_');
+}
 
 // Match <span ...> pills regardless of attribute order, as long as the span has
 // BOTH class="variable-pill" somewhere AND data-variable="..." somewhere.
@@ -22,6 +39,9 @@ export function serializeVariablesInHtml(html: string, syntax: TemplateSyntax): 
     const key = extractDataVariable(attrs);
     if (!key) return match;
     const defaultValue = extractAttr(attrs, 'data-default');
+    if (syntax === 'mailchimp') {
+      return `*|${toMailchimpMergeTag(key)}|*`;
+    }
     if (syntax === 'hubl') {
       return defaultValue ? `{{ ${key} | default:"${defaultValue}" }}` : `{{ ${key} }}`;
     }

@@ -3,11 +3,11 @@ import { CopyOutlined } from '@ant-design/icons';
 import { useState, useMemo } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { generateEmailHtml } from '../../utils/htmlGenerator';
-import { toHubSpot, toSendGrid } from '../../utils/exportTransformers';
-import { scanExportWarnings } from '../../utils/exportWarnings';
+import { toHubSpot, toSendGrid, toMailChimp } from '../../utils/exportTransformers';
+import { scanExportWarnings, scanMailChimpWarnings } from '../../utils/exportWarnings';
 import { buildAgentPrompt, type AgentPlatform } from '../../utils/agentPromptBuilder';
 
-type ExportTab = 'standalone' | 'hubspot' | 'sendgrid' | 'agent';
+type ExportTab = 'standalone' | 'hubspot' | 'sendgrid' | 'mailchimp' | 'agent';
 
 interface ExportModalProps {
   open: boolean;
@@ -58,36 +58,38 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
     () => generateEmailHtml(newsletter, 'handlebars'),
     [newsletter],
   );
+  const standaloneMailchimp = useMemo(
+    () => generateEmailHtml(newsletter, 'mailchimp'),
+    [newsletter],
+  );
 
   const outputs = useMemo(() => {
     const hubspotHtml = toHubSpot(standaloneHubl);
     const sendgridHtml = toSendGrid(standaloneHb);
+    const mailchimpHtml = toMailChimp(standaloneMailchimp);
     return {
       standalone: standaloneHubl,
       hubspot: hubspotHtml,
       sendgrid: sendgridHtml,
+      mailchimp: mailchimpHtml,
       agent: buildAgentPrompt(
         agentPlatform === 'hubspot' ? hubspotHtml : sendgridHtml,
         agentPlatform,
       ),
     };
-  }, [standaloneHubl, standaloneHb, agentPlatform]);
+  }, [standaloneHubl, standaloneHb, standaloneMailchimp, agentPlatform]);
 
   const html = outputs[tab];
   const highlighted = useMemo(() => highlightHtml(html), [html]);
   const lines = useMemo(() => html.split('\n').length, [html]);
   const sizeKB = useMemo(() => new Blob([html]).size / 1024, [html]);
 
-  const warnings = useMemo(
-    () =>
-      tab !== 'standalone'
-        ? scanExportWarnings(newsletter.blocks, {
-            subject: newsletter.subject,
-            preheader: newsletter.preheader,
-          })
-        : [],
-    [newsletter.blocks, newsletter.subject, newsletter.preheader, tab],
-  );
+  const warnings = useMemo(() => {
+    if (tab === 'standalone' || tab === 'agent') return [];
+    const meta = { subject: newsletter.subject, preheader: newsletter.preheader };
+    if (tab === 'mailchimp') return scanMailChimpWarnings(newsletter.blocks, meta);
+    return scanExportWarnings(newsletter.blocks, meta);
+  }, [newsletter.blocks, newsletter.subject, newsletter.preheader, tab]);
 
   async function copy() {
     await navigator.clipboard.writeText(html);
@@ -146,6 +148,7 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
             { label: 'Standalone', value: 'standalone' },
             { label: 'HubSpot', value: 'hubspot' },
             { label: 'SendGrid', value: 'sendgrid' },
+            { label: 'MailChimp', value: 'mailchimp' },
             { label: '🤖 AI Agent', value: 'agent' },
           ]}
         />
@@ -162,6 +165,23 @@ export function ExportModal({ open, onClose }: ExportModalProps) {
               HubSpot → Marketing → Email → Design Manager → <strong>New Custom Module</strong>.
               Don't paste into a full template — module fragments don't include <code>standard_header_includes</code>.
               Custom variables like <code>tender.*</code> and <code>digest.*</code> must be declared as Module fields or pre-rendered server-side.
+            </span>
+          }
+        />
+      )}
+
+      {tab === 'mailchimp' && (
+        <Alert
+          type="info"
+          showIcon
+          style={{ marginBottom: 12, fontSize: 12 }}
+          message="Paste into MailChimp → Campaigns → Email → Code your own"
+          description={
+            <span>
+              Variables are converted to MailChimp merge tags (<code>*|FNAME|*</code>, <code>*|EMAIL|*</code>, etc.).
+              Custom merge tags like <code>*|PRODUCT_TYPE|*</code> must be created in your audience first under{' '}
+              <strong>Audience → Manage contacts → Settings → Audience fields and *|MERGE|* tags</strong>.
+              Repeater and smart table blocks are not supported — check any warnings below.
             </span>
           }
         />

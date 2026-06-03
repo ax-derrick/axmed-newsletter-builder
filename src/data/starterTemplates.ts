@@ -297,6 +297,119 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       ]),
   },
   {
+    id: 'tech-update',
+    name: 'Tech Update',
+    description: 'Platform release notes organized by company goals — highlights section + full notes.',
+    category: 'Product Update',
+    build: () =>
+      wrap('Tech Update', [
+        // Greeting
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:16px;color:#101828;line-height:1.7;">Hi Axmates!</p>',
+          { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Intro
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:16px;color:#344054;line-height:1.7;">We are happy to announce a few fresh updates that are already on our platform and they are captured below.</p>',
+          { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Context — release note format explanation
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#475467;line-height:1.7;">Release notes are now organized around our quarterly company goals. Every change is framed by the business outcome it drives, making it easier to see how the platform is evolving and where we\'re headed.</p>',
+          { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        { id: uuid(), type: 'divider', color: '#302AB0', thickness: 2 } satisfies Block,
+        { id: uuid(), type: 'spacer', height: 24 } satisfies Block,
+
+        // ── Summary & highlights ────────────────────────────────────────────
+        textBlockStyled(
+          '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#101828;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-0.3px;">Summary and highlights</h2>',
+          { paddingTop: 0, paddingBottom: 20, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Highlight 1
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;"><strong>Feature highlight one</strong> — Replace this with a brief, plain-language description of the most impactful change in this release.</p>',
+          { paddingTop: 0, paddingBottom: 10, paddingLeft: 40, paddingRight: 40 },
+        ),
+        imageBlock(preset('hero-video-thumb'), 'Feature screenshot', 100, 'left', { paddingTop: 0, paddingBottom: 20, paddingLeft: 40, paddingRight: 40 }, 240),
+
+        // Highlight 2
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;"><strong>Feature highlight two</strong> — Replace this with a brief, plain-language description of the second most notable change.</p>',
+          { paddingTop: 0, paddingBottom: 10, paddingLeft: 40, paddingRight: 40 },
+        ),
+        imageBlock(preset('hero-video-thumb'), 'Feature screenshot', 100, 'left', { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 }, 240),
+
+        { id: uuid(), type: 'divider', color: '#e5e7eb', thickness: 1 } satisfies Block,
+        { id: uuid(), type: 'spacer', height: 24 } satisfies Block,
+
+        // ── Full Release Notes ──────────────────────────────────────────────
+        textBlockStyled(
+          '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#101828;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-0.3px;">Full Release Notes</h2>',
+          { paddingTop: 0, paddingBottom: 20, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Goal 1
+        textBlockStyled(
+          '<h3 style="margin:0;font-family:Inter,Arial,sans-serif;color:#302AB0;font-size:16px;font-weight:700;line-height:1.4;">Goal 1: Establish Marketplace as Single Source of Truth</h3>',
+          { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
+        ),
+        textBlockStyled(
+          '<ul style="margin:0;padding-left:20px;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;">'
+          + '<li style="margin-bottom:8px;"><strong>Fixed:</strong> Buyer PO numbers were blank in the admin panel. The "Buyer PO #" field now reads from the correct source, giving admins accurate order data.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Add your next item here.</strong> Describe the change in one or two sentences — what was broken or missing, and what it does now.</li>'
+          + '</ul>',
+          { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Goal 4
+        textBlockStyled(
+          '<h3 style="margin:0;font-family:Inter,Arial,sans-serif;color:#302AB0;font-size:16px;font-weight:700;line-height:1.4;">Goal 4: Make Core Workflows Operational &amp; Enforced</h3>',
+          { paddingTop: 0, paddingBottom: 8, paddingLeft: 40, paddingRight: 40 },
+        ),
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:14px;color:#667085;font-style:italic;line-height:1.6;">eQMS — Phase 1</p>',
+          { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
+        ),
+        textBlockStyled(
+          '<ul style="margin:0;padding-left:20px;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;">'
+          + '<li style="margin-bottom:8px;"><strong>Buyers now have a guided support hub.</strong> Clicking Support prompts a choice between quality complaint, adverse event, or general support — routing issues correctly from the first touchpoint.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Buyers can submit product quality complaints on-platform.</strong> A structured form pre-linked to their orders triggers an automatic notification to the quality team.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Admins can manage quality complaints end-to-end.</strong> Full workflow in the admin panel: create, review, update status, add notes, and track sign-off with a full audit trail.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Add more items here.</strong> Each bullet should cover one discrete change — one line of bold context, one line of outcome.</li>'
+          + '</ul>',
+          { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Goal 5
+        textBlockStyled(
+          '<h3 style="margin:0;font-family:Inter,Arial,sans-serif;color:#302AB0;font-size:16px;font-weight:700;line-height:1.4;">Goal 5: Platform-Led Commercial Execution</h3>',
+          { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
+        ),
+        textBlockStyled(
+          '<ul style="margin:0;padding-left:20px;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;">'
+          + '<li style="margin-bottom:8px;"><strong>Fixed:</strong> PO submission was blocked when other items in the same order had moved to Confirmation. Buyers and deal owners can now submit POs per line item independently.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Fixed:</strong> Suppliers couldn\'t edit bids when other items in the cycle had moved to Evaluation. The Edit Bid button now appears for any item still in Quotation phase.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Admins can now submit Purchase Orders on behalf of a buyer.</strong> From the admin panel, admins select order items, enter the PO number, and confirm — attributed to the buyer\'s organisation and fully audited.</li>'
+          + '</ul>',
+          { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        { id: uuid(), type: 'divider', color: '#e5e7eb', thickness: 1 } satisfies Block,
+        { id: uuid(), type: 'spacer', height: 24 } satisfies Block,
+
+        // Closing
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;">Do not hesitate to get in touch with us if you have any questions.</p>',
+          { paddingTop: 0, paddingBottom: 8, paddingLeft: 40, paddingRight: 40 },
+        ),
+      ]),
+  },
+  {
     id: 'commercial-digest',
     name: 'Daily Commercial Digest',
     description: 'Order status digest grouped by organisation with pipeline table.',

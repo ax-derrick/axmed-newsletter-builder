@@ -70,7 +70,7 @@ function emailShell(preheader: string, body: string): string {
 
 export function generateEmailHtml(
   newsletter: Newsletter,
-  syntax: TemplateSyntax = 'hubl'
+  syntax: TemplateSyntax = 'hubl',
 ): string {
   const ctx: RenderContext = {
     mode: 'email',

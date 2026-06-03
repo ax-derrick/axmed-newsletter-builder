@@ -28,6 +28,10 @@ export function renderRepeater(block: RepeaterBlock, ctx: RenderContext): string
 
   const inner = renderBlocks(block.children, ctx);
 
+  if (ctx.syntax === 'mailchimp') {
+    return `<!-- MAILCHIMP: Repeater (${block.dataSource}) rendered as single static iteration -->\n${inner}\n<!-- /MAILCHIMP REPEATER -->`;
+  }
+
   if (ctx.syntax === 'hubl') {
     return `{% for ${block.itemAlias} in ${block.dataSource} %}\n${inner}\n{% endfor %}`;
   }

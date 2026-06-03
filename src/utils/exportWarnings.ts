@@ -87,3 +87,49 @@ export function scanExportWarnings(
   if (newsletter?.preheader) scanRawString(newsletter.preheader, 'Preheader', warnings);
   return warnings;
 }
+
+function scanMailChimpBlock(block: Block, warnings: ExportWarning[]): void {
+  if (block.type === 'repeater') {
+    warnings.push({
+      blockId: block.id,
+      severity: 'warning',
+      message: 'Repeater blocks are not supported by MailChimp — rendered as a single static iteration',
+    });
+    block.children.forEach((child) => scanMailChimpBlock(child, warnings));
+  }
+  if (block.type === 'smart-table') {
+    warnings.push({
+      blockId: block.id,
+      severity: 'warning',
+      message: 'Smart table blocks are not supported by MailChimp — header rendered as static, rows removed',
+    });
+  }
+  if (block.type === 'conditional') {
+    block.branches.forEach((br) => {
+      const op = br.condition.operator;
+      if (op === 'equals' || op === 'not_equals' || op === 'contains') {
+        warnings.push({
+          blockId: block.id,
+          severity: 'warning',
+          message: `Conditional operator "${op}" is not supported by MailChimp — branch content shown statically`,
+        });
+      }
+      br.blocks.forEach((child) => scanMailChimpBlock(child, warnings));
+    });
+    block.elseBlocks.forEach((child) => scanMailChimpBlock(child, warnings));
+  }
+  if (block.type === 'columns') {
+    block.columns.forEach((col) => col.children.forEach((child) => scanMailChimpBlock(child, warnings)));
+  }
+}
+
+export function scanMailChimpWarnings(
+  blocks: Block[],
+  newsletter?: Pick<Newsletter, 'subject' | 'preheader'>,
+): ExportWarning[] {
+  const warnings: ExportWarning[] = [];
+  blocks.forEach((block) => scanMailChimpBlock(block, warnings));
+  if (newsletter?.subject) scanRawString(newsletter.subject, 'Subject', warnings);
+  if (newsletter?.preheader) scanRawString(newsletter.preheader, 'Preheader', warnings);
+  return warnings;
+}

@@ -28,3 +28,7 @@ export function toHubSpot(html: string): string {
 export function toSendGrid(html: string): string {
   return inlineAndStrip(html);
 }
+
+export function toMailChimp(html: string): string {
+  return inlineAndStrip(html);
+}
