@@ -13,6 +13,7 @@ import { ConditionalProps } from './ConditionalProps';
 import { SmartTableProps } from './SmartTableProps';
 import { RepeaterProps } from './RepeaterProps';
 import { HtmlProps } from './HtmlProps';
+import { VideoProps } from './VideoProps';
 import { UnresolvedVariables } from './UnresolvedVariables';
 import { AccessibilityPanel } from './AccessibilityPanel';
 import { StyleFields } from './StyleFields';
@@ -49,6 +50,7 @@ export function PropertiesPanel() {
         {selectedBlock?.type === 'smart-table' && <SmartTableProps block={selectedBlock} />}
         {selectedBlock?.type === 'repeater' && <RepeaterProps block={selectedBlock} />}
         {selectedBlock?.type === 'html' && <HtmlProps block={selectedBlock} />}
+        {selectedBlock?.type === 'video' && <VideoProps block={selectedBlock} />}
         {selectedBlock && <StyleFields block={selectedBlock} />}
       </div>
     </div>

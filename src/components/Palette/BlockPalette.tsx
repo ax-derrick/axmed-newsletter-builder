@@ -10,6 +10,7 @@ import {
   TableOutlined,
   RetweetOutlined,
   CodeOutlined,
+  PlayCircleOutlined,
 } from '@ant-design/icons';
 import { PaletteItem } from './PaletteItem';
 
@@ -27,6 +28,7 @@ export function BlockPalette() {
               <div className="palette__grid">
                 <PaletteItem blockType="text" icon={<FontSizeOutlined />} label="Text" />
                 <PaletteItem blockType="image" icon={<PictureOutlined />} label="Image" />
+                <PaletteItem blockType="video" icon={<PlayCircleOutlined />} label="Video" />
                 <PaletteItem blockType="button" icon={<LinkOutlined />} label="Button" />
               </div>
             ),
