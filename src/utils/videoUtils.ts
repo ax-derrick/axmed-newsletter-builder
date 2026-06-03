@@ -17,7 +17,7 @@ export type VideoSource = VideoInfo | SharePointInfo;
 const YT_REGEX =
   /(?:youtube\.com\/(?:watch\?(?:[^&]*&)*v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
 
-const SP_REGEX = /(?:sharepoint\.com|microsoftstream\.com|teams\.microsoft\.com)/i;
+const SP_REGEX = /^https?:\/\/[^/]*(?:sharepoint\.com|microsoftstream\.com|teams\.microsoft\.com)/i;
 
 export function detectVideo(url: string): VideoInfo | null {
   const yt = YT_REGEX.exec(url);

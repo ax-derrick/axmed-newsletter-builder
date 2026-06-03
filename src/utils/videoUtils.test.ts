@@ -76,4 +76,12 @@ describe('detectVideoSource', () => {
   it('returns null for unrecognised input', () => {
     expect(detectVideoSource('https://example.com')).toBeNull();
   });
+  it('extracts URL from YouTube iframe embed code then detects YouTube', () => {
+    const embed = `<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" width="560" height="315"></iframe>`;
+    const r = detectVideoSource(embed);
+    expect(r?.type).toBe('youtube');
+    if (r?.type === 'youtube') {
+      expect(r.videoId).toBe('dQw4w9WgXcQ');
+    }
+  });
 });
