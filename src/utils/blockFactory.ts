@@ -15,6 +15,7 @@ import type {
   SmartTableBlock,
   SpacerBlock,
   TextBlock,
+  VideoBlock,
 } from '../types/blocks';
 import { NEWSLETTER_VERSION } from '../types/blocks';
 
@@ -40,6 +41,17 @@ export function createBlock(type: BlockType): Block {
         maxHeight: 240,
         fit: 'cover',
       } satisfies ImageBlock;
+    case 'video':
+      return {
+        id: uuid(),
+        type: 'video',
+        src: '',
+        title: '',
+        thumbnailUrl: '',
+        align: 'center',
+        width: 100,
+        height: 280,
+      } satisfies VideoBlock;
     case 'button':
       return {
         id: uuid(),
