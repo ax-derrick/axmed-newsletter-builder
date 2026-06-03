@@ -2,12 +2,10 @@ import { Form, Input, Slider, Radio, InputNumber, Switch } from 'antd';
 import type { ImageBlock } from '../../types/blocks';
 import { useEditor } from '../../context/EditorContext';
 import { PRESET_IMAGES } from '../../data/presetImages';
-import { detectVideo } from '../../utils/videoUtils';
 
 export function ImageProps({ block }: { block: ImageBlock }) {
   const { updateBlock } = useEditor();
   const set = (u: Partial<ImageBlock>) => updateBlock(block.id, u);
-  const video = detectVideo(block.src);
   return (
     <Form layout="vertical" size="small">
       <Form.Item label="Presets">
@@ -30,12 +28,8 @@ export function ImageProps({ block }: { block: ImageBlock }) {
           })}
         </div>
       </Form.Item>
-      <Form.Item
-        label="Image or video URL"
-        help={video ? '▶ YouTube video detected — renders as thumbnail in email' : undefined}
-        validateStatus={video ? 'success' : undefined}
-      >
-        <Input value={block.src} onChange={(e) => set({ src: e.target.value })} placeholder="https://… or YouTube URL" />
+      <Form.Item label="Image URL">
+        <Input value={block.src} onChange={(e) => set({ src: e.target.value })} />
       </Form.Item>
       <Form.Item label="Alt text"><Input value={block.alt} onChange={(e) => set({ alt: e.target.value })} /></Form.Item>
       <Form.Item label={`Width: ${block.width}%`}>
