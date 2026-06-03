@@ -3,8 +3,22 @@ import type { RenderContext } from './index';
 import { resolveTemplateString } from './variablePills';
 import { styleCss } from './styleAttrs';
 
+/** Convert raw HubL footer field values to MailChimp merge tags. */
+function mailchimpFooterField(s: string): string {
+  // Address fields — MailChimp provides a single pre-formatted address tag
+  if (/site_settings\.company_street_address/.test(s)) return '*|LIST:ADDRESS|*';
+  return s
+    .replace(/\{\{\s*site_settings\.company_name\s*(?:\|[^}]*)?\s*\}\}/g, '*|LIST:COMPANY|*')
+    .replace(/\{\{\s*unsubscribe_link\s*(?:\|[^}]*)?\s*\}\}/g, '*|UNSUB|*')
+    .replace(/\{\{\s*[^}]+\}\}/g, ''); // strip any remaining unknown HubL tokens
+}
+
 export function renderFooter(block: FooterBlock, ctx: RenderContext): string {
-  const resolve = (s: string) => (ctx.mode === 'preview' ? resolveTemplateString(s, ctx.sampleData) : s);
+  const resolve = (s: string) => {
+    if (ctx.mode === 'preview') return resolveTemplateString(s, ctx.sampleData);
+    if (ctx.syntax === 'mailchimp') return mailchimpFooterField(s);
+    return s;
+  };
 
   const companyName = resolve(block.companyName);
   const address = resolve(block.address);

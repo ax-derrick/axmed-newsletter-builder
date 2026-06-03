@@ -297,6 +297,82 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       ]),
   },
   {
+    id: 'release-notes',
+    name: 'Release Notes',
+    description: 'Versioned platform release notes — editorial header, hero image, goal-organised changes.',
+    category: 'Product Update',
+    build: () =>
+      wrap('Release Notes', [
+        // Masthead — version + draft badge
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:700;color:#302AB0;letter-spacing:2px;text-transform:uppercase;">release_v1.0.78 &nbsp;·&nbsp; 02 June 2026 &nbsp;·&nbsp; <span style="font-family:inherit;background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:4px;letter-spacing:0;text-transform:none;font-size:11px;">DRAFT</span></p>',
+          { paddingTop: 8, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Big headline
+        textBlockStyled(
+          '<h1 style="margin:0;font-family:Inter,Arial,sans-serif;color:#101828;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-1.2px;">What\'s new on Axmed.</h1>',
+          { paddingTop: 0, paddingBottom: 8, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Intro sentence
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:16px;color:#475467;line-height:1.65;">Hi Axmates! Here\'s everything that shipped this cycle — organized by the company goals they serve.</p>',
+          { paddingTop: 0, paddingBottom: 20, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        // Hero image
+        imageBlock(preset('stock-hero'), 'Axmed platform update', 100, 'center', { paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 }, 280),
+
+        { id: uuid(), type: 'divider', color: '#302AB0', thickness: 2 } satisfies Block,
+        { id: uuid(), type: 'spacer', height: 28 } satisfies Block,
+
+        // ── Goal 1 ─────────────────────────────────────────────────────────
+        imageBlock(preset('financing'), 'Marketplace and data', 100, 'center', { paddingTop: 0, paddingBottom: 16, paddingLeft: 40, paddingRight: 40 }, 180),
+
+        textBlockStyled(
+          '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#101828;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-0.3px;">Goal 1: Establish Marketplace as Single Source of Truth</h2>',
+          { paddingTop: 0, paddingBottom: 14, paddingLeft: 40, paddingRight: 40 },
+        ),
+        textBlockStyled(
+          '<ul style="margin:0;padding-left:20px;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.75;">'
+          + '<li style="margin-bottom:10px;"><strong>Supplier PO construction is now fully editable before issuance.</strong> PO number and effective date can be corrected or backfilled on any Draft or Cleared by Commercial PO.</li>'
+          + '<li style="margin-bottom:10px;"><strong>Post-quotation bids can be recorded retroactively.</strong> Ops can now log bids from suppliers who quoted outside the platform, so every tender\'s full bid picture is captured in LUMA. Any SKU not yet in the supplier\'s portfolio is added automatically — no separate step needed.</li>'
+          + '<li style="margin-bottom:10px;"><strong>Pitchfork now requires destination country and applicable date for non-USD price submissions.</strong> Both fields are used to convert prices to USD for the Pricing Ledger, ensuring exchange rate conversions are accurate and traceable.</li>'
+          + '<li style="margin-bottom:0;"><strong>Fixed:</strong> Duplicate SKU entries were appearing in the Sonar EMA view. The source of the duplication has been identified and resolved.</li>'
+          + '</ul>',
+          { paddingTop: 0, paddingBottom: 28, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        { id: uuid(), type: 'divider', color: '#e5e7eb', thickness: 1 } satisfies Block,
+        { id: uuid(), type: 'spacer', height: 28 } satisfies Block,
+
+        // ── Goal 4 ─────────────────────────────────────────────────────────
+        imageBlock(preset('nurse-lifenet'), 'Core workflows and eQMS', 100, 'center', { paddingTop: 0, paddingBottom: 16, paddingLeft: 40, paddingRight: 40 }, 180),
+
+        textBlockStyled(
+          '<h2 style="margin:0;font-family:Inter,Arial,sans-serif;color:#101828;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-0.3px;">Goal 4: Make Core Workflows Operational &amp; Enforced</h2>',
+          { paddingTop: 0, paddingBottom: 14, paddingLeft: 40, paddingRight: 40 },
+        ),
+        textBlockStyled(
+          '<ul style="margin:0;padding-left:20px;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.75;">'
+          + '<li style="margin-bottom:10px;"><strong>Buyers can confirm goods receipt on the platform.</strong> Delivered shipments now have a "Confirm Receipt" action. Any flagged issue automatically surfaces a link to raise a Quality Complaint — no off-platform steps needed.</li>'
+          + '<li style="margin-bottom:0;"><strong>eQMS: supplier recall notifications and adverse event tracking improved.</strong> Suppliers are now emailed when a recall touches their account. Adverse events now track authority reporting (admin-only), and the order detail page links directly to the QC / AE / Support action menu.</li>'
+          + '</ul>',
+          { paddingTop: 0, paddingBottom: 28, paddingLeft: 40, paddingRight: 40 },
+        ),
+
+        { id: uuid(), type: 'divider', color: '#e5e7eb', thickness: 1 } satisfies Block,
+        { id: uuid(), type: 'spacer', height: 20 } satisfies Block,
+
+        // Closing
+        textBlockStyled(
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#475467;line-height:1.7;">Do not hesitate to get in touch with us if you have any questions.</p>',
+          { paddingTop: 0, paddingBottom: 8, paddingLeft: 40, paddingRight: 40 },
+        ),
+      ]),
+  },
+  {
     id: 'tech-update',
     name: 'Tech Update',
     description: 'Platform release notes organized by company goals — highlights section + full notes.',
@@ -332,17 +408,17 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
 
         // Highlight 1
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;"><strong>Feature highlight one</strong> — Replace this with a brief, plain-language description of the most impactful change in this release.</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;"><strong>Supplier PO construction is now fully editable before issuance</strong> — PO number and effective date can be corrected or backfilled on any Draft or Cleared by Commercial PO.</p>',
           { paddingTop: 0, paddingBottom: 10, paddingLeft: 40, paddingRight: 40 },
         ),
-        imageBlock(preset('hero-video-thumb'), 'Feature screenshot', 100, 'left', { paddingTop: 0, paddingBottom: 20, paddingLeft: 40, paddingRight: 40 }, 240),
+        imageBlock(preset('hero-video-thumb'), 'Supplier PO screenshot', 100, 'left', { paddingTop: 0, paddingBottom: 20, paddingLeft: 40, paddingRight: 40 }, 240),
 
         // Highlight 2
         textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;"><strong>Feature highlight two</strong> — Replace this with a brief, plain-language description of the second most notable change.</p>',
+          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;"><strong>Buyers can confirm goods receipt on the platform</strong> — Delivered shipments now have a "Confirm Receipt" action. Any flagged issue automatically surfaces a link to raise a Quality Complaint.</p>',
           { paddingTop: 0, paddingBottom: 10, paddingLeft: 40, paddingRight: 40 },
         ),
-        imageBlock(preset('hero-video-thumb'), 'Feature screenshot', 100, 'left', { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 }, 240),
+        imageBlock(preset('hero-video-thumb'), 'Goods receipt screenshot', 100, 'left', { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 }, 240),
 
         { id: uuid(), type: 'divider', color: '#e5e7eb', thickness: 1 } satisfies Block,
         { id: uuid(), type: 'spacer', height: 24 } satisfies Block,
@@ -360,8 +436,10 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         ),
         textBlockStyled(
           '<ul style="margin:0;padding-left:20px;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;">'
-          + '<li style="margin-bottom:8px;"><strong>Fixed:</strong> Buyer PO numbers were blank in the admin panel. The "Buyer PO #" field now reads from the correct source, giving admins accurate order data.</li>'
-          + '<li style="margin-bottom:8px;"><strong>Add your next item here.</strong> Describe the change in one or two sentences — what was broken or missing, and what it does now.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Supplier PO construction is now fully editable before issuance.</strong> PO number and effective date can be corrected or backfilled on any Draft or Cleared by Commercial PO.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Post-quotation bids can be recorded retroactively.</strong> Ops can now log bids from suppliers who quoted outside the platform, so every tender\'s full bid picture is captured in LUMA. Any SKU not yet in the supplier\'s portfolio is added automatically, keeping supply-side coverage up to date without a separate step.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Pitchfork now requires destination country and applicable date for non-USD price submissions.</strong> Both fields are used to convert prices to USD for the Pricing Ledger, ensuring exchange rate conversions are accurate and traceable.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Fixed:</strong> Duplicate SKU entries were appearing in the Sonar EMA view. The source of the duplication has been identified and resolved.</li>'
           + '</ul>',
           { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
         ),
@@ -369,32 +447,12 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         // Goal 4
         textBlockStyled(
           '<h3 style="margin:0;font-family:Inter,Arial,sans-serif;color:#302AB0;font-size:16px;font-weight:700;line-height:1.4;">Goal 4: Make Core Workflows Operational &amp; Enforced</h3>',
-          { paddingTop: 0, paddingBottom: 8, paddingLeft: 40, paddingRight: 40 },
-        ),
-        textBlockStyled(
-          '<p style="margin:0;font-family:Inter,Arial,sans-serif;font-size:14px;color:#667085;font-style:italic;line-height:1.6;">eQMS — Phase 1</p>',
           { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
         ),
         textBlockStyled(
           '<ul style="margin:0;padding-left:20px;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;">'
-          + '<li style="margin-bottom:8px;"><strong>Buyers now have a guided support hub.</strong> Clicking Support prompts a choice between quality complaint, adverse event, or general support — routing issues correctly from the first touchpoint.</li>'
-          + '<li style="margin-bottom:8px;"><strong>Buyers can submit product quality complaints on-platform.</strong> A structured form pre-linked to their orders triggers an automatic notification to the quality team.</li>'
-          + '<li style="margin-bottom:8px;"><strong>Admins can manage quality complaints end-to-end.</strong> Full workflow in the admin panel: create, review, update status, add notes, and track sign-off with a full audit trail.</li>'
-          + '<li style="margin-bottom:8px;"><strong>Add more items here.</strong> Each bullet should cover one discrete change — one line of bold context, one line of outcome.</li>'
-          + '</ul>',
-          { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
-        ),
-
-        // Goal 5
-        textBlockStyled(
-          '<h3 style="margin:0;font-family:Inter,Arial,sans-serif;color:#302AB0;font-size:16px;font-weight:700;line-height:1.4;">Goal 5: Platform-Led Commercial Execution</h3>',
-          { paddingTop: 0, paddingBottom: 12, paddingLeft: 40, paddingRight: 40 },
-        ),
-        textBlockStyled(
-          '<ul style="margin:0;padding-left:20px;font-family:Inter,Arial,sans-serif;font-size:15px;color:#344054;line-height:1.7;">'
-          + '<li style="margin-bottom:8px;"><strong>Fixed:</strong> PO submission was blocked when other items in the same order had moved to Confirmation. Buyers and deal owners can now submit POs per line item independently.</li>'
-          + '<li style="margin-bottom:8px;"><strong>Fixed:</strong> Suppliers couldn\'t edit bids when other items in the cycle had moved to Evaluation. The Edit Bid button now appears for any item still in Quotation phase.</li>'
-          + '<li style="margin-bottom:8px;"><strong>Admins can now submit Purchase Orders on behalf of a buyer.</strong> From the admin panel, admins select order items, enter the PO number, and confirm — attributed to the buyer\'s organisation and fully audited.</li>'
+          + '<li style="margin-bottom:8px;"><strong>Buyers can confirm goods receipt on the platform.</strong> Delivered shipments now have a "Confirm Receipt" action. Any flagged issue automatically surfaces a link to raise a Quality Complaint — no off-platform steps needed.</li>'
+          + '<li style="margin-bottom:8px;"><strong>eQMS: supplier recall notifications and adverse event tracking improved.</strong> Suppliers are now emailed when a recall touches their account. Adverse events now track authority reporting (admin-only), and the order detail page links directly to the QC / AE / Support action menu.</li>'
           + '</ul>',
           { paddingTop: 0, paddingBottom: 24, paddingLeft: 40, paddingRight: 40 },
         ),

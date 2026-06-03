@@ -30,5 +30,11 @@ export function toSendGrid(html: string): string {
 }
 
 export function toMailChimp(html: string): string {
-  return inlineAndStrip(html);
+  const stripped = inlineAndStrip(html);
+  // Belt-and-suspenders: catch any raw HubL tokens that slipped through other renderers
+  return stripped
+    .replace(/\{\{\s*unsubscribe_link\s*(?:\|[^}]*)?\s*\}\}/g, '*|UNSUB|*')
+    .replace(/\{\{\s*site_settings\.company_name\s*(?:\|[^}]*)?\s*\}\}/g, '*|LIST:COMPANY|*')
+    .replace(/\{\{\s*site_settings\.[^}]+\}\}/g, '*|LIST:ADDRESS|*')
+    .replace(/\{\{\s*[^}|\s]+(?:\s*\|[^}]*)?\s*\}\}/g, '');
 }
