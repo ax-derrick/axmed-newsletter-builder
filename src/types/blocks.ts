@@ -4,6 +4,7 @@
 export type BlockType =
   | 'text'
   | 'image'
+  | 'video'
   | 'button'
   | 'divider'
   | 'spacer'
@@ -49,6 +50,16 @@ export interface ImageBlock extends BaseBlock {
   maxHeight?: number;
   /** How the image fills the container when maxHeight is set. Defaults to 'cover'. */
   fit?: 'cover' | 'contain';
+}
+
+export interface VideoBlock extends BaseBlock {
+  type: 'video';
+  src: string;           // YouTube URL, SharePoint URL, or raw <iframe> embed code
+  title?: string;        // optional label shown in email card and as iframe title
+  thumbnailUrl?: string; // optional custom thumbnail override
+  align: Alignment;
+  width: number;         // percentage (10–100)
+  height: number;        // px — iframe height in canvas, thumbnail crop height in email
 }
 
 export interface ButtonBlock extends BaseBlock {
@@ -164,6 +175,7 @@ export interface HtmlBlock extends BaseBlock {
 export type Block =
   | TextBlock
   | ImageBlock
+  | VideoBlock
   | ButtonBlock
   | DividerBlock
   | SpacerBlock
