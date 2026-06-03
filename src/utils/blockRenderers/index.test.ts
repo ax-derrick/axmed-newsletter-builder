@@ -112,3 +112,67 @@ describe('block.style applied by renderers', () => {
     expect(html).not.toContain('border-radius:');
   });
 });
+
+describe('renderBlock — video', () => {
+  const videoCtx = { mode: 'email' as const, syntax: 'hubl' as const, sampleData: {}, depth: 0 };
+
+  it('renders YouTube URL as linked thumbnail with watch badge', () => {
+    const block: Block = {
+      id: 'v1', type: 'video',
+      src: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      align: 'center', width: 100, height: 280,
+    };
+    const html = renderBlock(block, videoCtx);
+    expect(html).toContain('img.youtube.com/vi/dQw4w9WgXcQ');
+    expect(html).toContain('href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"');
+    expect(html).toContain('Watch video');
+  });
+
+  it('renders SharePoint URL as branded placeholder card', () => {
+    const block: Block = {
+      id: 'v2', type: 'video',
+      src: 'https://axmedrx1-my.sharepoint.com/embed/foo',
+      title: 'eQMS walkthrough',
+      align: 'center', width: 100, height: 280,
+    };
+    const html = renderBlock(block, videoCtx);
+    expect(html).toContain('href="https://axmedrx1-my.sharepoint.com/embed/foo"');
+    expect(html).toContain('eQMS walkthrough');
+    expect(html).toContain('Watch video');
+    expect(html).not.toContain('<iframe');
+  });
+
+  it('renders SharePoint embed code as branded card using extracted URL', () => {
+    const embedCode = `<iframe src="https://axmedrx1-my.sharepoint.com/embed/bar" width="640" height="360"></iframe>`;
+    const block: Block = {
+      id: 'v3', type: 'video',
+      src: embedCode,
+      align: 'center', width: 100, height: 280,
+    };
+    const html = renderBlock(block, videoCtx);
+    expect(html).toContain('href="https://axmedrx1-my.sharepoint.com/embed/bar"');
+    expect(html).not.toContain('<iframe');
+  });
+
+  it('uses custom thumbnailUrl when provided', () => {
+    const block: Block = {
+      id: 'v4', type: 'video',
+      src: 'https://axmedrx1-my.sharepoint.com/embed/foo',
+      thumbnailUrl: 'https://example.com/thumb.jpg',
+      title: 'Demo',
+      align: 'center', width: 100, height: 280,
+    };
+    const html = renderBlock(block, videoCtx);
+    expect(html).toContain('src="https://example.com/thumb.jpg"');
+    expect(html).toContain('Watch video');
+  });
+
+  it('renders fallback placeholder when src is empty', () => {
+    const block: Block = {
+      id: 'v5', type: 'video',
+      src: '', align: 'center', width: 100, height: 280,
+    };
+    const html = renderBlock(block, videoCtx);
+    expect(html).toContain('no URL set');
+  });
+});

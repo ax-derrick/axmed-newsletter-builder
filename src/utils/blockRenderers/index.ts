@@ -12,6 +12,7 @@ import { renderConditional } from './conditionalRenderer';
 import { renderSmartTable } from './smartTableRenderer';
 import { renderRepeater } from './repeaterRenderer';
 import { renderHtml } from './htmlRenderer';
+import { renderVideo } from './videoRenderer';
 
 export interface RenderContext {
   mode: 'email' | 'preview';
@@ -33,6 +34,7 @@ export function renderBlock(block: Block, ctx: RenderContext): string {
     case 'conditional': return renderConditional(block, ctx);
     case 'smart-table': return renderSmartTable(block, ctx);
     case 'repeater': return renderRepeater(block, ctx);
+    case 'video': return renderVideo(block);
     case 'html': return renderHtml(block);
   }
 }
