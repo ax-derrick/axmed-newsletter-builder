@@ -24,7 +24,7 @@ export function renderImage(block: ImageBlock): string {
 
   return `
 <tr>
-  <td align="${block.align}" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+  <td align="${block.align}" class="email-block" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
     ${linked}
   </td>
 </tr>`;

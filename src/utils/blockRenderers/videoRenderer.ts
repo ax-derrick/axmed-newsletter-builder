@@ -21,7 +21,7 @@ export function renderVideo(block: VideoBlock): string {
       </div>
       <div style="margin-top:8px; font-family:Inter,Arial,sans-serif; font-size:13px; color:#302AB0; font-weight:600;">&#9654;&nbsp; Watch video</div>
     </a>`;
-    return `\n<tr>\n  <td align="${block.align}" style="${tdStyle}">\n    ${inner}\n  </td>\n</tr>`;
+    return `\n<tr>\n  <td align="${block.align}" class="email-block" style="${tdStyle}">\n    ${inner}\n  </td>\n</tr>`;
   }
 
   const source = detectVideoSource(block.src);
@@ -33,7 +33,7 @@ export function renderVideo(block: VideoBlock): string {
       </div>
       <div style="margin-top:8px; font-family:Inter,Arial,sans-serif; font-size:13px; color:#302AB0; font-weight:600;">&#9654;&nbsp; Watch video</div>
     </a>`;
-    return `\n<tr>\n  <td align="${block.align}" style="${tdStyle}">\n    ${inner}\n  </td>\n</tr>`;
+    return `\n<tr>\n  <td align="${block.align}" class="email-block" style="${tdStyle}">\n    ${inner}\n  </td>\n</tr>`;
   }
 
   if (source?.type === 'sharepoint') {
@@ -48,8 +48,8 @@ export function renderVideo(block: VideoBlock): string {
         </tr>
       </table>
     </a>`;
-    return `\n<tr>\n  <td align="${block.align}" style="${tdStyle}">\n    ${card}\n  </td>\n</tr>`;
+    return `\n<tr>\n  <td align="${block.align}" class="email-block" style="${tdStyle}">\n    ${card}\n  </td>\n</tr>`;
   }
 
-  return `\n<tr>\n  <td align="${block.align}" style="${tdStyle}">\n    <div style="padding:24px; background:#f5f5f5; text-align:center; font-family:Inter,Arial,sans-serif; font-size:13px; color:#999; border-radius:6px;">Video — no URL set</div>\n  </td>\n</tr>`;
+  return `\n<tr>\n  <td align="${block.align}" class="email-block" style="${tdStyle}">\n    <div style="padding:24px; background:#f5f5f5; text-align:center; font-family:Inter,Arial,sans-serif; font-size:13px; color:#999; border-radius:6px;">Video — no URL set</div>\n  </td>\n</tr>`;
 }

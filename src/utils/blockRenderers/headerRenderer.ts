@@ -5,7 +5,7 @@ export function renderHeader(block: HeaderBlock): string {
   const browserStrip = block.browserViewUrl
     ? `
 <tr>
-  <td style="padding: 8px 8px 0 8px;">
+  <td class="email-block" style="padding: 8px 8px 0 8px;">
     <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background: #f9f9fb; border-radius: 8px;">
       <tr>
         <td align="center" style="padding: 10px; font-family: Inter, Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; color: #040b22;">
@@ -28,8 +28,10 @@ export function renderHeader(block: HeaderBlock): string {
   const logo = block.logoUrl
     ? `
 <tr>
-  <td align="${align}" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
-    <img src="${block.logoUrl}" alt="${block.logoAlt}" width="${block.logoWidth}" style="border: 0; display: block; margin: ${marginMap[align]};" />
+  <td align="${align}" class="email-block" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+    <span class="email-logo-surface" style="display: inline-block; margin: ${marginMap[align]}; line-height: 0;">
+      <img src="${block.logoUrl}" alt="${block.logoAlt}" width="${block.logoWidth}" style="border: 0; display: block;" />
+    </span>
   </td>
 </tr>`
     : '';

@@ -8,7 +8,7 @@ export function renderHtml(block: HtmlBlock): string {
   const customStyle = styleCss(block);
   return `
 <tr>
-  <td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+  <td class="email-block" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
     ${block.content}
   </td>
 </tr>`;

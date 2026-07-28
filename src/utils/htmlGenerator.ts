@@ -38,7 +38,8 @@ function emailShell(preheader: string, body: string): string {
     @media only screen and (max-width: 620px) {
       .email-container { width: 100% !important; max-width: 100% !important; border-radius: 0 !important; }
       .email-col { display: block !important; max-width: 100% !important; width: 100% !important; }
-      .email-stack td { padding-left: 20px !important; padding-right: 20px !important; }
+      .email-block { padding-left: 20px !important; padding-right: 20px !important; }
+      .email-btn__table { width: 100% !important; }
       .email-btn a { display: block !important; width: 100% !important; box-sizing: border-box !important; }
       h1 { font-size: 24px !important; line-height: 1.2 !important; }
       h2 { font-size: 20px !important; line-height: 1.25 !important; }

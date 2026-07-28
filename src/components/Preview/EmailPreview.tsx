@@ -1,19 +1,18 @@
 import { useRef, useEffect } from 'react';
 import { useEditor } from '../../context/EditorContext';
 import { generateEmailHtml } from '../../utils/htmlGenerator';
+import { preparePreviewHtml, type PreviewColorScheme } from './previewHtml';
 
 type Viewport = 'desktop' | 'mobile';
-type ColorScheme = 'light' | 'dark';
 
 /**
  * Renders the full email HTML inside an iframe so that responsive media queries
  * fire based on the iframe's own viewport width — not the parent page's width.
  *
- * For dark mode preview, we inject a <style> block that forces
- * prefers-color-scheme: dark to match, since iframes inherit the parent's
- * color scheme preference but we want explicit user control.
+ * Dark mode uses a preview-only stylesheet so exported email HTML can remain
+ * intentionally light-only while the in-app preview stays readable.
  */
-function EmailIframe({ html, colorScheme, className }: { html: string; colorScheme: ColorScheme; className?: string }) {
+function EmailIframe({ html, colorScheme, className }: { html: string; colorScheme: PreviewColorScheme; className?: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -22,23 +21,7 @@ function EmailIframe({ html, colorScheme, className }: { html: string; colorSche
     const doc = iframe.contentDocument;
     if (!doc) return;
 
-    // prefers-color-scheme always follows OS — we can't override it via CSS.
-    // Instead: strip the dark-mode @media block for light, or unwrap it for dark.
-    const darkBlockRegex = /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{([\s\S]*?)\}\s*\n?\s*<\/style>/;
-    let injected = html;
-    if (colorScheme === 'light') {
-      // Remove the entire dark mode @media block so it never applies
-      injected = injected.replace(darkBlockRegex, '</style>');
-    } else {
-      // Replace the @media wrapper with unconditional rules so dark styles always apply
-      injected = injected.replace(darkBlockRegex, (_match, innerCss: string) => `${innerCss}\n</style>`);
-      // Strip inline background:#ffffff and background-color:#ffffff on the container
-      // so the dark CSS class rule can take effect
-      injected = injected.replace(/background:\s*#fff(?:fff)?/gi, 'background: transparent');
-      injected = injected.replace(/background-color:\s*#fff(?:fff)?/gi, 'background-color: transparent');
-      // Also darken the outer body background
-      injected = injected.replace(/background:\s*#f5f5f5/gi, 'background: #1a1a2e');
-    }
+    const injected = preparePreviewHtml(html, colorScheme);
 
     doc.open();
     doc.write(injected);
@@ -58,7 +41,7 @@ function EmailIframe({ html, colorScheme, className }: { html: string; colorSche
 
 interface Props {
   viewport?: Viewport;
-  colorScheme?: ColorScheme;
+  colorScheme?: PreviewColorScheme;
 }
 
 export function EmailPreview({ viewport = 'desktop', colorScheme = 'light' }: Props) {

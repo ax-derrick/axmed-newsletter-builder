@@ -6,8 +6,8 @@ export function renderDivider(block: DividerBlock): string {
   const customStyle = styleCss(block);
   return `
 <tr>
-  <td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
-    <div style="border-top: ${block.thickness}px solid ${block.color};"></div>
+  <td class="email-block" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+    <div class="email-divider" style="border-top: ${block.thickness}px solid ${block.color};"></div>
   </td>
 </tr>`;
 }

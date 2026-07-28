@@ -43,7 +43,7 @@ export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): st
     const defaultStylePreview = `padding: 8px 40px;`;
     const customStylePreview = styleCss(block);
     return `
-<tr><td style="${defaultStylePreview}${customStylePreview ? ';' + customStylePreview : ''}">
+<tr><td class="email-block" style="${defaultStylePreview}${customStylePreview ? ';' + customStylePreview : ''}">
   <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse; table-layout: fixed;">
     ${headerHtml}
     ${rowsHtml || `<tr><td colspan="${block.columns.length}" style="padding: 16px; text-align: center; color: #999;">(No rows in sample data)</td></tr>`}
@@ -56,7 +56,7 @@ export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): st
     const customStyle = styleCss(block);
     return `
 <!-- MAILCHIMP: Smart table (${block.dataSource}) rendered as static header — loops not supported -->
-<tr><td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+<tr><td class="email-block" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
   <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse; table-layout: fixed;">
     ${headerHtml}
     <tr><td colspan="${block.columns.length}" style="padding: 16px; text-align: center; color: #999; font-family: Inter, Arial, sans-serif; font-size: 14px;">(Dynamic rows — replace manually or connect via MailChimp RSS)</td></tr>
@@ -81,7 +81,7 @@ export function renderSmartTable(block: SmartTableBlock, ctx: RenderContext): st
   const defaultStyle = `padding: 8px 40px;`;
   const customStyle = styleCss(block);
   return `
-<tr><td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+<tr><td class="email-block" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
   <table cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse; table-layout: fixed;">
     ${headerHtml}
     ${loopOpen}

@@ -45,7 +45,7 @@ export function renderFooter(block: FooterBlock, ctx: RenderContext): string {
   const customStyle = styleCss(block);
   return `
 <tr>
-  <td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+  <td class="email-block" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
     <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
       <tr>
         <td align="left" style="vertical-align:middle;">

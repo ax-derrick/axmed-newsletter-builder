@@ -28,7 +28,7 @@ export function renderColumns(block: ColumnsBlock, ctx: RenderContext): string {
   const customStyle = styleCss(block);
   return `
 <tr>
-  <td style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
+  <td class="email-block" style="${defaultStyle}${customStyle ? ';' + customStyle : ''}">
     ${columnHtml}
     <!--[if mso]></td></tr></table><![endif]-->
   </td>

@@ -21,12 +21,26 @@ describe('renderBlock (email mode, HubL)', () => {
     expect(html).toContain('<a');
     expect(html).toContain('href="https://x.com"');
     expect(html).toContain('background-color: #302AB0');
+    expect(html).toContain('class="email-cta"');
+  });
+
+  it('does not stack a minimum link height on top of the button cell padding', () => {
+    const block: Block = {
+      id: 'b1', type: 'button', text: 'Go', url: 'https://x.com',
+      bgColor: '#302AB0', textColor: '#fff', borderRadius: 32, align: 'center',
+    };
+    const html = renderBlock(block, ctx);
+
+    expect(html).not.toContain('min-height: 44px');
+    expect(html).toContain('padding: 0 28px');
+    expect(html).toContain('line-height: 44px');
   });
 
   it('renders divider as hr row', () => {
     const block: Block = { id: 'd1', type: 'divider', color: '#e0e0e0', thickness: 2 };
     const html = renderBlock(block, ctx);
     expect(html).toContain('border-top: 2px solid #e0e0e0');
+    expect(html).toContain('class="email-divider"');
   });
 
   it('renders spacer as empty td with height', () => {
@@ -48,6 +62,7 @@ describe('renderBlock (email mode, HubL)', () => {
     const html = renderBlock(block, ctx);
     expect(html).toContain('src="logo.png"');
     expect(html).toContain('width="120"');
+    expect(html).toContain('class="email-logo-surface"');
   });
 
   it('renders footer block', () => {
